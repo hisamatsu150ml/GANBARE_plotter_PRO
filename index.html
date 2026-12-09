@@ -91,6 +91,7 @@ h1 span{background:var(--paper);padding:0 .15em;box-decoration-break:clone;-webk
 .tabs{display:flex;gap:4px}
 .tab{flex:1 1 0;height:48px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill,var(--bg));font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:520px){.tab{font-size:14px;letter-spacing:-.02em}}
 </style>
 <header class="top"><div class="in">
   <div class="hbtns"><div class="cmw"><button class="cbtn" id="cmBtn" aria-haspopup="true" aria-expanded="false" aria-label="カラーモードを選ぶ" title="カラーモード"><i></i></button>
@@ -118,6 +119,7 @@ h1 span{background:var(--paper);padding:0 .15em;box-decoration-break:clone;-webk
     <button class="tab" role="tab" id="t-kikaku" aria-selected="true" data-tab="kikaku">企画型</button>
     <button class="tab" role="tab" id="t-p2" aria-selected="false" data-tab="p2">キャラ型</button>
     <button class="tab" role="tab" id="t-rel" aria-selected="false" data-tab="rel">相関図</button>
+    <button class="tab" role="tab" id="t-ext" aria-selected="false" data-tab="ext">追加データ</button>
   </div>
 </div></header>
 
@@ -222,6 +224,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .epu input{width:20px;height:20px;accent-color:var(--red);margin:0}
 </style>
 <div id="p2" role="tabpanel" aria-labelledby="t-p2" hidden></div>
+<div id="ext" role="tabpanel" aria-labelledby="t-ext" hidden></div>
 <style>
 .relmob{display:none}
 .relmsg{font-size:18px;margin:6px 0 10px;padding:12px 14px;border:2px solid var(--red);border-radius:8px;color:var(--red)}
@@ -491,6 +494,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
   <section class="st" id="hw6"><div><h3><i>6</i>各話の展開とページ数（キャラ型）</h3>
    <ul><li>最初は1〜5話。<kbd>＋話を追加</kbd> で最大30話まで増やせます。</li>
    <li>話数構成（読切では台割構成）は<b>企画型のタブにもあり、キャラ型と同じ内容</b>です。どちらで書いても両方に入ります。</li>
+   <li>31話以上が必要なときは、相関図の右の<b>「追加データ」タブ</b>で31〜60話を書けます（最初は40話まで並び、＋で60話まで）。5話・6話ごとの小計、合計、1話からの通算が出ます。タブの中のボタンで、追加データだけをPDF・テキストに書き出せます（上の全体の出力には入りません）。</li>
    <li>各話の欄には<b>その話で消化する課題や展開</b>を100字以内で簡潔に。タイトルではなく「何が起きるか」を書くのがコツです。</li>
    <li>右（スマホでは下）にページ数を入れると、<b>合計が自動で計算</b>されます。</li>
    <li>「5話ごと」「6話ごと」のチェックで、小計の単位を選べます（チェックなしなら小計は出ません）。</li>
@@ -556,7 +560,7 @@ const TAGS=['主人公','ヒーロー','ヒロイン','相棒','攻め','受け'
 const bc=()=>({tags:[],name:'',kana:'',age:'',look:[''],pers:[''],detail:'',fp:[''],sp:[''],call:[''],refs:['']});
 const bm=()=>({name:'',kana:'',detail:''});
 const blankC=()=>({title:'',subtitle:'',genre:'',chars:[bc(),bc()],mobs:[bm()],extras:[''],when:'現代',where:'日本',place:'',synopsis:'',parts:Array.from({length:3},()=>({t:'',p:'',h:''})),eps:Array.from({length:5},()=>({t:'',p:''})),epU:'',memo:''});
-const NEW={chars:()=>({name:'',kana:'',age:'',detail:'',refs:['']}),'c.chars':bc,'c.mobs':bm,'c.eps':()=>({t:'',p:''}),'c.parts':()=>({t:'',p:'',h:''})};
+const NEW={chars:()=>({name:'',kana:'',age:'',detail:'',refs:['']}),'c.chars':bc,'c.mobs':bm,'c.eps':()=>({t:'',p:''}),xeps:()=>({t:'',p:''}),'c.parts':()=>({t:'',p:'',h:''})};
 const RTYPES=['ab','ba','both','line','dash'];
 function cleanRel(v){
   const o={pos:{},edges:[],extra:[],sub:{},groups:[],moved:!!(v&&v.moved)};if(!v||typeof v!=='object')return o;
@@ -567,7 +571,7 @@ function cleanRel(v){
   if(v.sub&&typeof v.sub==='object')Object.keys(v.sub).slice(0,100).forEach(n=>{if(typeof v.sub[n]==='string')o.sub[String(n).slice(0,40)]=v.sub[n].slice(0,10)});
   return o;
 }
-const blank=()=>({rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
+const blank=()=>({xeps:Array.from({length:10},()=>({t:'',p:''})),xepU:'',rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const len=s=>[...String(s||'')].length;
@@ -618,7 +622,7 @@ try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function make(k){const id=newId();store[id]={id,updated:0,k:k||blank()};return id}
 const autoU=n=>(n===10||n===15)?'5':(n===12||n===18)?'6':'';
-function fix(p){const b=blank();p.k=Object.assign(b,p.k||{});p.k.rel=cleanRel(p.k.rel);const oc=p.k.c||{};p.k.c=Object.assign(blankC(),oc);if(!('epU' in oc))p.k.c.epU=autoU(p.k.c.eps.length);[...p.k.chars,...p.k.c.chars].forEach(c=>{if(c&&!Array.isArray(c.refs))c.refs=['']});markCuts(p.k);return p}
+function fix(p){const b=blank();p.k=Object.assign(b,p.k||{});p.k.rel=cleanRel(p.k.rel);const oc=p.k.c||{};p.k.c=Object.assign(blankC(),oc);if(!('epU' in oc))p.k.c.epU=autoU(p.k.c.eps.length);[...p.k.chars,...p.k.c.chars].forEach(c=>{if(c&&!Array.isArray(c.refs))c.refs=['']});markCuts(p.k);{const x=p.k.xeps;while(x.length>10&&!T(x[x.length-1].t)&&!T(x[x.length-1].p))x.pop()}return p}
 /* 省略して写した欄（末尾が「……」で、もう片方の長い文章の書き出しと同じもの）に印を付ける。印のある欄は書き直しても、もう片方へ写さない */
 function markCuts(k){const c=k.cut&&typeof k.cut==='object'&&!Array.isArray(k.cut)?k.cut:{},L=s=>[...String(s||'')].length,cutOf=(sh,lo,max)=>{sh=String(sh||'');lo=String(lo||'');return sh.endsWith('……')&&L(lo)>max&&lo.startsWith(sh.slice(0,-2))};
   const o={};Object.keys(c).forEach(x=>{if(c[x]===true&&/^(c\.title|synopsis|chars\.\d+\.detail)$/.test(x))o[x]=true});
@@ -752,7 +756,50 @@ function renderK(){
   +(k.format==='読切'?sec('台割構成','キャラ型の台割構成と共通です（どちらで書いても両方に入ります）。各パートの展開を簡潔に（150字）。右にページ数',cParts()):sec('話数構成','キャラ型の話数構成と共通です（どちらで書いても両方に入ります）。各話の展開を簡潔に（100字）。右にページ数',cEps()))
   ;
 }
-function render(){renderK();renderC();if(curTab==='rel')renderRel()}
+function render(){renderK();renderC();renderX();if(curTab==='rel')renderRel()}
+/* ---- 追加データ：話数構成の31話〜60話（全体の出力には入れない） ---- */
+const xRange=(s,t)=>t-s>1?`${s+31}〜${t+30}話`:`${t+30}話`;
+const xUnit=()=>{const u=K().xepU;return u==='5'?5:u==='6'?6:0};
+const xHas=()=>K().xeps.some(e=>T(e.t)||T(e.p));
+function xSum(){
+  const k=K(),e=k.xeps,n=e.length,pg=e.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),u=xUnit(),o=[],mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  epGroups(n,u).forEach(([s,t])=>o.push(`<div><span>${xRange(s,t)}</span><b>${sm(pg.slice(s,t))}P</b></div>`));
+  o.push(`<div class="tot"><span>31〜${n+30}話 合計</span><b>${sm(pg)}P</b></div>`);
+  o.push(`<div><span>1〜${n+30}話 通算<small style="font-weight:400;color:var(--sub)">（話数構成の${k.c.eps.length}話分を含む）</small></span><b>${mp+sm(pg)}P</b></div>`);
+  return o.join('')+(u?'':'<p class="hint" style="margin:6px 0 0">上の「5話ごと」「6話ごと」にチェックすると小計が出ます</p>');
+}
+function renderX(){
+  const k=K(),a=k.xeps,u=k.xepU;
+  $('ext').innerHTML=sec('追加データ：話数構成（31話〜）','話数構成が30話を超えるときだけ使う欄です。31〜40話が最初から並び、＋で60話まで増やせます。上の「PDFで保存」「テキストで保存」には入りません。',
+    `<div class="relbar" style="margin:0 0 10px"><button class="btn" data-xout="pdf">追加データのみPDF出力</button><button class="btn" data-xout="txt">追加データのみテキスト出力</button></div>`
+    +`<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-xepu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-xepu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`
+    +a.map((e,i)=>`<div class="ep"><span class="epn">${i+31}話</span>${txt('xeps.'+i+'.t',100,'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xeps.${i}.p" value="${esc(e.p)}" aria-label="${i+31}話のページ数"><span>P</span></label>${i>=10&&i===a.length-1?`<button class="x" data-del="xeps.${i}" aria-label="${i+31}話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+    +(a.length<30?`<button class="add" data-add="xeps">＋話を追加<small>${a.length+30}/60</small></button>`:'')
+    +`<div class="sum" data-sum="xep">${xSum()}</div>`);
+}
+function toTextX(){
+  const k=K(),L=[],e=k.xeps,n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  L.push('【漫画原案企画書（追加データ）】','タイトル：'+nameOf(store[cur]));if(T(k.author))L.push('作家名：'+T(k.author));
+  L.push('','■話数構成（31話〜）');ep.forEach((x,i)=>{if(!(T(x.t)||T(x.p)))return;L.push(`${i+31}話（${pg[i]}P）${T(x.t)?'：'+T(x.t):''}`)});
+  if(sm(pg)){epGroups(n,xUnit()).forEach(([s,t])=>L.push(`${xRange(s,t)} 計${sm(pg.slice(s,t))}P`));L.push(`31〜${n+30}話 合計${sm(pg)}P`);if(mp)L.push(`1〜${n+30}話 通算${mp+sm(pg)}P（話数構成の${k.c.eps.length}話分を含む）`)}
+  return L.join('\n').trim()+'\n';
+}
+function sheetX(){
+  const k=K(),e=k.xeps,n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),rows=ep.map((x,i)=>[x,i]).filter(([x])=>T(x.t)||T(x.p)),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  let sub='';if(sm(pg))epGroups(n,xUnit()).forEach(([s,t])=>{sub+=`<tr><th>小計</th><td>${xRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
+  const tb=`<table class="sh-t sheps">${rows.map(([x,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>${i+31}話</th><td${j?'':' style="border-top:0"'}>${T(x.t)?esc(T(x.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':''}</td></tr>`).join('')}${sm(pg)?`<tfoot>${sub}<tr class="tot"><th>合計</th><td>${n>1?`31〜${n+30}話`:'31話'}</td><td class="p">${sm(pg)}P</td></tr>${mp?`<tr><th>通算</th><td>1〜${n+30}話（話数構成の${k.c.eps.length}話分を含む）</td><td class="p">${mp+sm(pg)}P</td></tr>`:''}</tfoot>`:''}</table>`;
+  const t=nameOf(store[cur]);
+  return head('追加データ',t,'','',k,'')+`<div class="sh-body">${row('minmax(0,1fr)',box('話数構成（31話〜）',tb,1),'mv')}</div>`+foot(t);
+}
+async function xOut(kind,btn){
+  if(!dl){stat('この画面ではファイルを保存できません');return}
+  if(!xHas()){stat('追加データの話数構成に、まだ何も書いていません');return}
+  const nm=nameOf(store[cur]);
+  if(kind==='txt'){save('txt',toTextX(),'追加データ',nm);return}
+  if(btn.disabled)return;const t0=btn.textContent;btn.disabled=true;btn.textContent='PDFを作成中…';stat('PDFを作成しています…');
+  try{const blob=await makePDF({x:true});if(!blob){stat('追加データの話数構成に、まだ何も書いていません');return}await save('pdf',blob,'追加データ',nm)}catch(e){stat('PDFを作成できませんでした')}finally{btn.disabled=false;btn.textContent=t0}
+}
+
 function renderPick(){
   $('pick').innerHTML=ids().map(id=>`<option value="${id}"${id===cur?' selected':''}>${esc(nameOf(store[id]))}</option>`).join('');
 }
@@ -769,6 +816,7 @@ form.addEventListener('input',e=>{
   if(el.type==='range'){const g=p.split('.')[0];form.querySelector(`[data-gm="${g}"]`).textContent=v+'%';form.querySelector(`[data-gw="${g}"]`).textContent=(100-v)+'%';form.querySelector(`[data-gf="${g}"]`).style.width=v+'%'}
   if(/\.(min|max)$/.test(p)){const g=K()[p.split('.')[0]];if(g.min>g.max){if(p.endsWith('min'))g.max=g.min;else g.min=g.max;render()}}
   if(/^c\.eps\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=ep]').forEach(x=>x.innerHTML=epSum());
+  if(/^(c\.eps|xeps)\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=xep]').forEach(x=>x.innerHTML=xSum());
   if(/^c\.parts\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=pt]').forEach(x=>x.innerHTML=ptSum());
   if(p.startsWith('titles')||p==='c.title'|/^c\.chars\.\d+\.name$/.test(p))renderPick();
   touch();
@@ -781,12 +829,13 @@ form.addEventListener('click',e=>{
   else if(b.dataset.set){const [p,v]=b.dataset.set.split('|');set(p,get(p)===v?'':v);syncFrom(p,get(p));render()}
   else if(b.dataset.tag){const [i,t]=b.dataset.tag.split('|'),a=k.c.chars[+i].tags,x=a.indexOf(t);x<0?a.push(t):a.splice(x,1);render()}
   else if(b.dataset.rst){k[b.dataset.rst].male=50;render()}
+  else if(b.dataset.xout){xOut(b.dataset.xout,b);return}
   else if(b.dataset.hrt){const e=k.c.parts[+b.dataset.hrt];if(!e)return;e.h=e.h==='1'?'':'1';b.setAttribute('aria-pressed',e.h==='1');document.querySelectorAll('[data-sum=pt]').forEach(x=>x.innerHTML=ptSum())}
   else return;
   renderPick();touch();
 });
 
-form.addEventListener('change',e=>{const u=e.target.dataset&&e.target.dataset.epu;if(!u)return;const pane=$(e.target.closest('[role=tabpanel]')?.id)||form;K().c.epU=e.target.checked?u:'';render();pane.querySelector(`[data-epu="${u}"]`)?.focus();touch()});
+form.addEventListener('change',e=>{const xu=e.target.dataset&&e.target.dataset.xepu;if(xu){K().xepU=e.target.checked?xu:'';renderX();$('ext').querySelector(`[data-xepu="${xu}"]`)?.focus();touch();return}const u=e.target.dataset&&e.target.dataset.epu;if(!u)return;const pane=$(e.target.closest('[role=tabpanel]')?.id)||form;K().c.epU=e.target.checked?u:'';render();pane.querySelector(`[data-epu="${u}"]`)?.focus();touch()});
 /* ---- 保存 ---- */
 let tm=null,chain=Promise.resolve();
 const stat=t=>$('stat').textContent=t;
@@ -955,7 +1004,7 @@ function sheetC(){
 async function makePDF(sel){
   if(!window.html2canvas||!window.jspdf)await Promise.all([lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
   /* 出力する順番は 企画型 → キャラ型 → 相関図。チェックのないもの・何も書いていない型は飛ばして詰める */
-  const kinds=[];if(sel.k&&hasK())kinds.push('k');if(sel.c&&hasC())kinds.push('c');
+  const kinds=[];if(sel.k&&hasK())kinds.push('k');if(sel.c&&hasC())kinds.push('c');if(sel.x&&xHas())kinds.push('x');
   const wantRel=relOn(sel);
   if(!kinds.length&&!wantRel)return null;
   const host=document.createElement('div');host.className='pdfhost';document.body.appendChild(host);
@@ -967,7 +1016,7 @@ async function makePDF(sel){
   const fitH2=el=>{const b=el.querySelector('.sh-h2t b'),i=el.querySelector('.sh-h2t i');let f=20;b.style.fontSize=f+'px';
     while(f>8&&b.scrollWidth>b.clientWidth+.5){f-=.5;b.style.fontSize=f+'px'}
     if(i){let g=f/2;i.style.fontSize=g+'px';while(g>5&&i.scrollWidth>i.clientWidth+.5){g-=.5;i.style.fontSize=g+'px'}}};
-  const docs=kinds.map(kd=>({sh:mk(kd==='c'?sheetC():sheetK({both:kinds.includes('c')})),typ:kd==='c'?'キャラ型':'企画型'}));
+  const docs=kinds.map(kd=>({sh:mk(kd==='c'?sheetC():kd==='x'?sheetX():sheetK({both:kinds.includes('c')})),typ:kd==='c'?'キャラ型':kd==='x'?'追加データ':'企画型'}));
   await fontsOk();
   /* 相関図は、最後の型のあとに続けて置く */
   if(wantRel){const img=await relImage();const body=docs[docs.length-1].sh.querySelector('.sh-body');body.insertAdjacentHTML('beforeend',relBlock(img));try{await body.lastElementChild.querySelector('img').decode()}catch(e){}}
@@ -1070,6 +1119,7 @@ function cleanItem(p){
   markCuts(k);
   for(const key of ['labels','titles','works','why','what','genres','chars'])if(!k[key].length)k[key]=d[key];
   for(const key of ['chars','mobs','extras','eps','parts'])if(!k.c[key].length)k.c[key]=d.c[key];
+  if(!k.xeps.length)k.xeps=d.xeps;if(!['5','6',''].includes(k.xepU))k.xepU='';
   if(k.c.chars.length<2)k.c.chars.push(bc());
   const id=typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)?p.id:newId();
   return {id,updated:Number.isFinite(+p.updated)?+p.updated:Date.now(),k};
@@ -1380,7 +1430,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hw.hidden)closeHel
 hw.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hw.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}));
 /* ---- タブ ---- */
 let curTab='kikaku';
-function tab(t){if(curTab!==t&&$('form').innerHTML)render();curTab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('form').hidden=t!=='kikaku';$('p2').hidden=t!=='p2';$('rel').hidden=t!=='rel';if(t==='rel')renderRel(true);try{localStorage.setItem(LS+'.tab',t)}catch(e){}}
+function tab(t){if(curTab!==t&&$('form').innerHTML)render();curTab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('form').hidden=t!=='kikaku';$('p2').hidden=t!=='p2';$('rel').hidden=t!=='rel';$('ext').hidden=t!=='ext';if(t==='rel')renderRel(true);try{localStorage.setItem(LS+'.tab',t)}catch(e){}}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
 let t0='kikaku';try{t0=localStorage.getItem(LS+'.tab')||'kikaku'}catch(e){}
 
