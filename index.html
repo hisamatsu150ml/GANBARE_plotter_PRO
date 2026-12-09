@@ -91,6 +91,10 @@ h1 span{background:var(--paper);padding:0 .15em;box-decoration-break:clone;-webk
 .tabs{display:flex;gap:4px}
 .tab{flex:1 1 0;height:48px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill,var(--bg));font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.ep.xe{grid-template-columns:78px minmax(0,1fr) 96px 44px}
+.xst{display:flex;align-items:center;gap:3px}
+.xst input{width:54px;min-height:36px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);padding:0 4px;font:inherit;font-weight:900;color:var(--red);text-align:right}
+@media(max-width:600px){.ep.xe{grid-template-columns:70px minmax(0,1fr) 84px 44px}}
 @media(max-width:520px){.tab{font-size:14px;letter-spacing:-.02em}}
 </style>
 <header class="top"><div class="in">
@@ -494,7 +498,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
   <section class="st" id="hw6"><div><h3><i>6</i>各話の展開とページ数（キャラ型）</h3>
    <ul><li>最初は1〜5話。<kbd>＋話を追加</kbd> で最大30話まで増やせます。</li>
    <li>話数構成（読切では台割構成）は<b>企画型のタブにもあり、キャラ型と同じ内容</b>です。どちらで書いても両方に入ります。</li>
-   <li>31話以上が必要なときは、相関図の右の<b>「追加データ」タブ</b>で31〜60話を書けます（最初は40話まで並び、＋で60話まで）。5話・6話ごとの小計、合計、1話からの通算が出ます。タブの中のボタンで、追加データだけをPDF・テキストに書き出せます（上の全体の出力には入りません）。</li>
+   <li>30話を超えるときなどは、相関図の右の<b>「追加データ」タブ</b>に別の話数構成を書けます。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます（最初は10話分、＋でさらに20話分まで）。5話・6話ごとの小計と合計が出ます。タブの中のボタンで、追加データだけをPDF・テキストに書き出せます（上の全体の出力には入りません）。</li>
    <li>各話の欄には<b>その話で消化する課題や展開</b>を100字以内で簡潔に。タイトルではなく「何が起きるか」を書くのがコツです。</li>
    <li>右（スマホでは下）にページ数を入れると、<b>合計が自動で計算</b>されます。</li>
    <li>「5話ごと」「6話ごと」のチェックで、小計の単位を選べます（チェックなしなら小計は出ません）。</li>
@@ -571,7 +575,7 @@ function cleanRel(v){
   if(v.sub&&typeof v.sub==='object')Object.keys(v.sub).slice(0,100).forEach(n=>{if(typeof v.sub[n]==='string')o.sub[String(n).slice(0,40)]=v.sub[n].slice(0,10)});
   return o;
 }
-const blank=()=>({xeps:Array.from({length:10},()=>({t:'',p:''})),xepU:'',rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
+const blank=()=>({xStart:'31',xeps:Array.from({length:10},()=>({t:'',p:''})),xepU:'',rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const len=s=>[...String(s||'')].length;
@@ -757,39 +761,47 @@ function renderK(){
   ;
 }
 function render(){renderK();renderC();renderX();if(curTab==='rel')renderRel()}
-/* ---- 追加データ：話数構成の31話〜60話（全体の出力には入れない） ---- */
-const xRange=(s,t)=>t-s>1?`${s+31}〜${t+30}話`:`${t+30}話`;
+/* ---- 追加データ：始まりの話数を決めて書ける話数構成（10話分＋追加で20話分。全体の出力には入れない） ---- */
+const xs=()=>{const n=parseInt(K().xStart);return n>=1&&n<=999?n:31};
+const xRange=(s,t)=>{const o=xs();return t-s>1?`${s+o}〜${t+o-1}話`:`${t+o-1}話`};
 const xUnit=()=>{const u=K().xepU;return u==='5'?5:u==='6'?6:0};
 const xHas=()=>K().xeps.some(e=>T(e.t)||T(e.p));
+/* 1話からの通算は、追加データがふつうの話数構成のすぐ次の話から始まるときだけ出す */
+const xCont=()=>xs()===K().c.eps.length+1;
+/* 小計の区切りの中に、書いてある話が1つでもあるか（全部空の区切りは出力しない） */
+const xGrpHas=(s,t)=>K().xeps.slice(s,t).some(e=>T(e.t)||T(e.p));
 function xSum(){
-  const k=K(),e=k.xeps,n=e.length,pg=e.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),u=xUnit(),o=[],mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
-  epGroups(n,u).forEach(([s,t])=>o.push(`<div><span>${xRange(s,t)}</span><b>${sm(pg.slice(s,t))}P</b></div>`));
-  o.push(`<div class="tot"><span>31〜${n+30}話 合計</span><b>${sm(pg)}P</b></div>`);
-  o.push(`<div><span>1〜${n+30}話 通算<small style="font-weight:400;color:var(--sub)">（話数構成の${k.c.eps.length}話分を含む）</small></span><b>${mp+sm(pg)}P</b></div>`);
-  return o.join('')+(u?'':'<p class="hint" style="margin:6px 0 0">上の「5話ごと」「6話ごと」にチェックすると小計が出ます</p>');
+  const k=K(),e=k.xeps,n=e.length,o=xs(),pg=e.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),u=xUnit(),out=[],mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  epGroups(n,u).forEach(([s,t])=>out.push(`<div><span>${xRange(s,t)}</span><b>${sm(pg.slice(s,t))}P</b></div>`));
+  out.push(`<div class="tot"><span>${n>1?`${o}〜${n+o-1}話`:`${o}話`} 合計</span><b>${sm(pg)}P</b></div>`);
+  if(xCont())out.push(`<div><span>1〜${n+o-1}話 通算<small style="font-weight:400;color:var(--sub)">（話数構成の${k.c.eps.length}話分を含む）</small></span><b>${mp+sm(pg)}P</b></div>`);
+  return out.join('')+(u?'':'<p class="hint" style="margin:6px 0 0">上の「5話ごと」「6話ごと」にチェックすると小計が出ます</p>');
 }
+function xRefresh(){const o=xs();document.querySelectorAll('#ext [data-xi]').forEach(el=>{el.textContent=(o+ +el.dataset.xi)+'話'});document.querySelectorAll('[data-sum=xep]').forEach(x=>x.innerHTML=xSum())}
 function renderX(){
-  const k=K(),a=k.xeps,u=k.xepU;
-  $('ext').innerHTML=sec('追加データ：話数構成（31話〜）','話数構成が30話を超えるときだけ使う欄です。31〜40話が最初から並び、＋で60話まで増やせます。上の「PDFで保存」「テキストで保存」には入りません。',
+  const k=K(),a=k.xeps,u=k.xepU,o=xs();
+  $('ext').innerHTML=sec('追加データ：話数構成','30話を超えるときなどに使う、別の話数構成です。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます。最初は10話分が並び、＋でさらに20話分（計30話分）まで増やせます。上の「PDFで保存」「テキストで保存」には入りません。',
     `<div class="relbar" style="margin:0 0 10px"><button class="btn" data-xout="pdf">追加データのみPDF出力</button><button class="btn" data-xout="txt">追加データのみテキスト出力</button></div>`
     +`<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-xepu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-xepu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`
-    +a.map((e,i)=>`<div class="ep"><span class="epn">${i+31}話</span>${txt('xeps.'+i+'.t',100,'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xeps.${i}.p" value="${esc(e.p)}" aria-label="${i+31}話のページ数"><span>P</span></label>${i>=10&&i===a.length-1?`<button class="x" data-del="xeps.${i}" aria-label="${i+31}話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
-    +(a.length<30?`<button class="add" data-add="xeps">＋話を追加<small>${a.length+30}/60</small></button>`:'')
+    +a.map((e,i)=>`<div class="ep xe"><span class="epn">${i?`<span data-xi="${i}">${o+i}話</span>`:`<label class="xst"><input type="number" inputmode="numeric" min="1" max="999" data-p="xStart" value="${esc(k.xStart)}" aria-label="始まりの話数">話</label>`}</span>${txt('xeps.'+i+'.t',200,'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xeps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}つ目の話のページ数"><span>P</span></label>${i>=10&&i===a.length-1?`<button class="x" data-del="xeps.${i}" aria-label="いちばん下の話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+    +(a.length<30?`<button class="add" data-add="xeps">＋話を追加<small>${a.length}/30話分</small></button>`:'')
     +`<div class="sum" data-sum="xep">${xSum()}</div>`);
 }
 function toTextX(){
-  const k=K(),L=[],e=k.xeps,n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  const k=K(),L=[],e=k.xeps,o=xs(),n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
   L.push('【漫画原案企画書（追加データ）】','タイトル：'+nameOf(store[cur]));if(T(k.author))L.push('作家名：'+T(k.author));
-  L.push('','■話数構成（31話〜）');ep.forEach((x,i)=>{if(!(T(x.t)||T(x.p)))return;L.push(`${i+31}話（${pg[i]}P）${T(x.t)?'：'+T(x.t):''}`)});
-  if(sm(pg)){epGroups(n,xUnit()).forEach(([s,t])=>L.push(`${xRange(s,t)} 計${sm(pg.slice(s,t))}P`));L.push(`31〜${n+30}話 合計${sm(pg)}P`);if(mp)L.push(`1〜${n+30}話 通算${mp+sm(pg)}P（話数構成の${k.c.eps.length}話分を含む）`)}
+  L.push('',`■話数構成（${o}話〜）`);const allP=ep.every((x,i)=>!(T(x.t)||T(x.p))||pg[i]>0);/* 書いた話すべてにページ数があるときだけ小計・合計を出す */
+  ep.forEach((x,i)=>{if(!(T(x.t)||T(x.p)))return;L.push(`${i+o}話（${pg[i]?pg[i]+'P':'-'}）${T(x.t)?'：'+T(x.t):''}`)});
+  if(allP&&sm(pg)){epGroups(n,xUnit()).forEach(([s,t])=>{if(xGrpHas(s,t))L.push(`${xRange(s,t)} 計${sm(pg.slice(s,t))}P`)});L.push(`${n>1?`${o}〜${n+o-1}話`:`${o}話`} 合計${sm(pg)}P`);if(xCont()&&mp)L.push(`1〜${n+o-1}話 通算${mp+sm(pg)}P（話数構成の${k.c.eps.length}話分を含む）`)}
   return L.join('\n').trim()+'\n';
 }
 function sheetX(){
-  const k=K(),e=k.xeps,n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),rows=ep.map((x,i)=>[x,i]).filter(([x])=>T(x.t)||T(x.p)),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
-  let sub='';if(sm(pg))epGroups(n,xUnit()).forEach(([s,t])=>{sub+=`<tr><th>小計</th><td>${xRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
-  const tb=`<table class="sh-t sheps">${rows.map(([x,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>${i+31}話</th><td${j?'':' style="border-top:0"'}>${T(x.t)?esc(T(x.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':''}</td></tr>`).join('')}${sm(pg)?`<tfoot>${sub}<tr class="tot"><th>合計</th><td>${n>1?`31〜${n+30}話`:'31話'}</td><td class="p">${sm(pg)}P</td></tr>${mp?`<tr><th>通算</th><td>1〜${n+30}話（話数構成の${k.c.eps.length}話分を含む）</td><td class="p">${mp+sm(pg)}P</td></tr>`:''}</tfoot>`:''}</table>`;
+  const k=K(),e=k.xeps,o=xs(),n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),rows=ep.map((x,i)=>[x,i]).filter(([x])=>T(x.t)||T(x.p)),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
+  const allP=rows.every(([x,i])=>pg[i]>0);/* 書いた話すべてにページ数があるときだけ小計・合計を出す */
+  let sub='';if(allP&&sm(pg))epGroups(n,xUnit()).forEach(([s,t])=>{if(xGrpHas(s,t))sub+=`<tr><th>小計</th><td>${xRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
+  const tb=`<table class="sh-t sheps">${rows.map(([x,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>${i+o}話</th><td${j?'':' style="border-top:0"'}>${T(x.t)?esc(T(x.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':'-'}</td></tr>`).join('')}${allP&&sm(pg)?`<tfoot>${sub}<tr class="tot"><th>合計</th><td>${n>1?`${o}〜${n+o-1}話`:`${o}話`}</td><td class="p">${sm(pg)}P</td></tr>${xCont()&&mp?`<tr><th>通算</th><td>1〜${n+o-1}話（話数構成の${k.c.eps.length}話分を含む）</td><td class="p">${mp+sm(pg)}P</td></tr>`:''}</tfoot>`:''}</table>`;
   const t=nameOf(store[cur]);
-  return head('追加データ',t,'','',k,'')+`<div class="sh-body">${row('minmax(0,1fr)',box('話数構成（31話〜）',tb,1),'mv')}</div>`+foot(t);
+  return head('追加データ',t,'','',k,'')+`<div class="sh-body">${row('minmax(0,1fr)',box(`話数構成（${o}話〜）`,tb,1),'mv')}</div>`+foot(t);
 }
 async function xOut(kind,btn){
   if(!dl){stat('この画面ではファイルを保存できません');return}
@@ -799,7 +811,6 @@ async function xOut(kind,btn){
   if(btn.disabled)return;const t0=btn.textContent;btn.disabled=true;btn.textContent='PDFを作成中…';stat('PDFを作成しています…');
   try{const blob=await makePDF({x:true});if(!blob){stat('追加データの話数構成に、まだ何も書いていません');return}await save('pdf',blob,'追加データ',nm)}catch(e){stat('PDFを作成できませんでした')}finally{btn.disabled=false;btn.textContent=t0}
 }
-
 function renderPick(){
   $('pick').innerHTML=ids().map(id=>`<option value="${id}"${id===cur?' selected':''}>${esc(nameOf(store[id]))}</option>`).join('');
 }
@@ -817,6 +828,7 @@ form.addEventListener('input',e=>{
   if(/\.(min|max)$/.test(p)){const g=K()[p.split('.')[0]];if(g.min>g.max){if(p.endsWith('min'))g.max=g.min;else g.min=g.max;render()}}
   if(/^c\.eps\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=ep]').forEach(x=>x.innerHTML=epSum());
   if(/^(c\.eps|xeps)\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=xep]').forEach(x=>x.innerHTML=xSum());
+  if(p==='xStart')xRefresh();
   if(/^c\.parts\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=pt]').forEach(x=>x.innerHTML=ptSum());
   if(p.startsWith('titles')||p==='c.title'|/^c\.chars\.\d+\.name$/.test(p))renderPick();
   touch();
@@ -866,9 +878,10 @@ function tidyL(L){/* 中身のない見出しを消し、空行を詰める */
 }
 const lastIdx=a=>{let n=0;a.forEach((e,i)=>{if(T(e.t)||T(e.p))n=i+1});return n};
 /* 話数構成（連載）または台割構成（読切）のテキスト。企画型とキャラ型で共通 */
-function epText(k,L,h){const c=k.c;
-  if(k.format==='読切'){h('台割構成');const n=lastIdx(c.parts),pa=c.parts.slice(0,n),S=ptStat(pa);pa.forEach((e,i)=>{if(!(T(e.t)||T(e.p)))return;L.push(`第${i+1}部（${S.pg[i]}P${e.h==='1'?'♥':''}）${T(e.t)?'：'+T(e.t):''}`)});if(S.tot)L.push(`全${n}部 合計${S.tot}P`+(S.any?`（♥小計${S.hs}P／全体の${S.pct}%）`:''))}
-  else{h('話数構成');const n=lastIdx(c.eps),ep=c.eps.slice(0,n),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0);ep.forEach((e,i)=>{if(!(T(e.t)||T(e.p)))return;L.push(`${i+1}話（${pg[i]}P）${T(e.t)?'：'+T(e.t):''}`)});if(sm(pg)){epGroups(n,epUnit()).forEach(([s,t])=>L.push(`${epRange(s,t)} 計${sm(pg.slice(s,t))}P`));L.push(`全${n}話 合計${sm(pg)}P`)}}
+function epText(k,L,h){const c=k.c,has=e=>T(e.t)||T(e.p);
+  /* ページ数のない話・部は「-」。書いた話・部すべてにページ数があるときだけ小計・合計を出す */
+  if(k.format==='読切'){h('台割構成');const n=lastIdx(c.parts),pa=c.parts.slice(0,n),S=ptStat(pa),allP=pa.every((e,i)=>!has(e)||S.pg[i]>0);pa.forEach((e,i)=>{if(!has(e))return;L.push(`第${i+1}部（${S.pg[i]?S.pg[i]+'P':'-'}${e.h==='1'&&S.pg[i]?'♥':''}）${T(e.t)?'：'+T(e.t):''}`)});if(allP&&S.tot)L.push(`全${n}部 合計${S.tot}P`+(S.any?`（♥小計${S.hs}P／全体の${S.pct}%）`:''))}
+  else{h('話数構成');const n=lastIdx(c.eps),ep=c.eps.slice(0,n),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),allP=ep.every((e,i)=>!has(e)||pg[i]>0);ep.forEach((e,i)=>{if(!has(e))return;L.push(`${i+1}話（${pg[i]?pg[i]+'P':'-'}）${T(e.t)?'：'+T(e.t):''}`)});if(allP&&sm(pg)){epGroups(n,epUnit()).forEach(([s,t])=>{if(ep.slice(s,t).some(has))L.push(`${epRange(s,t)} 計${sm(pg.slice(s,t))}P`)});L.push(`全${n}話 合計${sm(pg)}P`)}}
 }
 function toTextK(both){
   const k=K(),L=[],h=t=>L.push('','■'+t),f=a=>(a||[]).filter(s=>String(s).trim()),P=(...a)=>a.forEach(x=>{if(T(x))L.push(T(x))});
@@ -969,15 +982,18 @@ function sheetK(o){
 }
 /* 話数構成（連載）または台割構成（読切）の表。企画型とキャラ型で共通 */
 function epBox(k){
-  const c=k.c;
+  /* ページ数のない話・部は「-」。書いた話・部すべてにページ数があるときだけ小計・合計を出す（追加データと同じ決まり） */
+  const c=k.c,has=e=>T(e.t)||T(e.p);
   if(k.format==='読切'){
-    const pn=lastIdx(c.parts),pa=c.parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>T(e.t)||T(e.p));if(!prows.length)return '';
-    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'';return e.h==='1'&&t?`<span class="sh-hp">${HEART(36,32,'#ffb8c6')}<b>${t}</b></span>`:t};
-    return box('台割構成',`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+1}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>全${pn}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
+    const pn=lastIdx(c.parts),pa=c.parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!prows.length)return '';
+    const allP=prows.every(([e,i])=>ppg[i]>0);
+    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(36,32,'#ffb8c6')}<b>${t}</b></span>`:t};
+    return box('台割構成',`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+1}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${allP&&PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>全${pn}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
   }
-  const en=lastIdx(c.eps),ep=c.eps.slice(0,en),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),erows=ep.map((e,i)=>[e,i]).filter(([e])=>T(e.t)||T(e.p));if(!erows.length)return '';
-  let sub='';if(sm(pg))epGroups(en,epUnit()).forEach(([s,t])=>{sub+=`<tr><th>小計</th><td>${epRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
-  return box('話数構成',`<table class="sh-t sheps">${erows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>${i+1}話</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':''}</td></tr>`).join('')}${sm(pg)?`<tfoot>${sub}<tr class="tot"><th>合計</th><td>全${en}話</td><td class="p">${sm(pg)}P</td></tr></tfoot>`:''}</table>`,1);
+  const en=lastIdx(c.eps),ep=c.eps.slice(0,en),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),erows=ep.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!erows.length)return '';
+  const allP=erows.every(([e,i])=>pg[i]>0);
+  let sub='';if(allP&&sm(pg))epGroups(en,epUnit()).forEach(([s,t])=>{if(ep.slice(s,t).some(has))sub+=`<tr><th>小計</th><td>${epRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
+  return box('話数構成',`<table class="sh-t sheps">${erows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>${i+1}話</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':'-'}</td></tr>`).join('')}${allP&&sm(pg)?`<tfoot>${sub}<tr class="tot"><th>合計</th><td>全${en}話</td><td class="p">${sm(pg)}P</td></tr></tfoot>`:''}</table>`,1);
 }
 function sheetC(){
   const k=K(),c=k.c,cs=c.chars.filter(ccHas),n=cs.length;
