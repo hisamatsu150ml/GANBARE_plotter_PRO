@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫画原案企画書 PRO</title>
+<meta name="description" content="漫画の原案企画書を、企画型・キャラ型・相関図の3つの書式で書いてA4のPDFに書き出せるアプリ。自動保存・バックアップ対応のフル機能版。">
+<meta property="og:title" content="漫画原案企画書 PRO">
+<meta property="og:description" content="企画型・キャラ型・相関図を書いて、そのままA4のPDFに。持ち込み・提案に必要な機能を、ひとつ残らず。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 編集部の机に置かれた企画シート。実務的で、少しだけ漫画っぽい勢い
+   IDEA: 漫画原稿用紙＋編集者の赤ペン。見出しは網点トーンの上にスミ文字
+   PICTURE: 入力フォームそのもの。男女比は左右に動くレバー付きゲージ
+   COLOUR and TYPE: 白い紙・スミ黒・赤ペン#d92b1c／Dela Gothic Oneは表題だけ、見出しはZen Maru Gothic Black＋Zen Kaku Gothic New本文
+   LAYOUT: 中央1カラム(最大860px)、上部に固定の道具帯とタブ、各項目は罫線で区切った枠 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121214);--paper:light-dark(#fff,#1c1c20);--ink:light-dark(#141414,#f1eee6);--sub:light-dark(#5d5a54,#a7a39a);--line:light-dark(#d9d4c8,#34343a);--red:light-dark(#d92b1c,#ff5a47);--blue:light-dark(#1f4fb8,#6f9bff);--tone:light-dark(#00000022,#ffffff1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-cm=hc]{color-scheme:light;--bg:#000;--paper:#fff;--fill:#e6e6e6;--ink:#000;--sub:#444;--line:#000;--red:#FF2D2D;--blue:#0047FF;--tone:#00000030}
+:root[data-cm=hc] .hwb>.hint{color:#ddd}
+:root[data-cm=neon]{color-scheme:dark;--bg:#0B0B12;--paper:#16161F;--fill:#20202c;--ink:#F4F4F8;--sub:#9B9BAB;--line:#2D2D3B;--red:#FF2E88;--blue:#2EE6D6;--tone:#ffffff22}
+:root[data-cm=night]{color-scheme:dark;--bg:#0F1115;--paper:#1A1D24;--fill:#23262f;--ink:#ECEAE4;--sub:#9A9AA2;--line:#34373F;--red:#FF6B4A;--blue:#7AA2FF;--tone:#ffffff1f}
+:root[data-cm=shonen]{color-scheme:light;--bg:#FFD400;--paper:#fff;--ink:#111;--sub:#5A5A5A;--line:#D9CF9A;--red:#E60012;--blue:#0050C8;--tone:#00000024}
+:root[data-cm=rougo]{color-scheme:light;--bg:#24262B;--paper:#F1EEE4;--fill:#E3DDCC;--ink:#141414;--sub:#5e5a50;--line:#cbc4b0;--red:#DF560C;--blue:#305BDF;--tone:#ffffff26}
+:root[data-cm=rougo] .top{background-color:#305BDF;border-bottom:0}
+:root[data-cm=rougo] .tab[aria-selected=true]{background:#24262B;color:#F1EEE4;border-color:#24262B}
+:root[data-cm=rougo] .top h1{color:#141414;text-shadow:2px 2px 0 #fff}
+:root[data-cm=rougo] .top .stat,:root[data-cm=rougo] .hwb>.hint{color:#F1EEE4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,.dela{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;letter-spacing:.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{let m=localStorage.getItem('mangaKikaku.v1.cm');document.documentElement.dataset.cm=['hc','neon','night','shonen','rougo'].includes(m)?m:'hc'}catch(e){document.documentElement.dataset.cm='hc'}</script></head><body>
+
+<style>
+.top{background:var(--paper);border-bottom:2px solid var(--ink);background-image:repeating-linear-gradient(-45deg,var(--tone) 0 1.4px,transparent 1.4px 6px)}
+.top .in{position:relative;max-width:860px;margin:auto;padding:22px max(4vw,16px) 0}
+.top h1{padding-right:112px;min-height:52px}.lead{padding-right:0}
+.top h1{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;font-size:min(66px,calc((100vw - 2*max(4vw,16px) - 112px) / 9.6));line-height:1.1;letter-spacing:.02em;margin-bottom:10px;white-space:nowrap}
+@media(min-width:900px){.top h1{font-size:66px}}
+.top h1 span{background:none;padding:0}
+.top h1 .pro{display:inline-block;font-size:.36em;line-height:1;vertical-align:.95em;margin-left:.3em;padding:.16em .42em .2em;background:var(--red);color:#fff;border:.09em solid var(--ink);border-radius:.18em;box-shadow:.08em .1em 0 var(--ink);transform:rotate(-6deg);letter-spacing:.06em;text-shadow:none}
+.hbtns{position:absolute;right:max(4vw,16px);top:18px;display:flex;gap:8px;z-index:5}
+.cmw{position:relative}
+.cbtn{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.cbtn i{width:26px;height:26px;border-radius:50%;background:conic-gradient(#fff 0 20%,#FF2E88 0 40%,#1A1D24 0 60%,#FFD400 0 80%,#305BDF 0);border:2px solid var(--ink)}
+.cbtn:hover,.cbtn[aria-expanded=true]{background:var(--fill,var(--bg))}
+.cmm{position:absolute;right:0;top:58px;width:220px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);padding:6px}
+.cmm[hidden]{display:none}
+.cmm p{margin:4px 8px 6px;font-size:13px;color:var(--sub);font-weight:700}
+.cmo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:none;border-radius:6px;padding:4px 8px;text-align:left;font-weight:700;font-size:15px}
+.cmo:hover{background:var(--fill,var(--bg))}
+.cmo s{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);text-decoration:none}
+.cmo em{margin-left:auto;font-style:normal;color:var(--red);visibility:hidden}
+.cmo[aria-checked=true]{background:var(--fill,var(--bg))}.cmo[aria-checked=true] em{visibility:visible}
+.cmo small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.qbtn{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--ink)}
+.qbtn:hover{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 var(--ink)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 4px}
+h1 span{background:var(--paper);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{margin:0 0 14px;color:var(--sub);font-size:14px}
+.lead b{background:var(--paper);color:var(--ink);padding:0 4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar select{flex:1 1 220px;height:44px;border:2px solid var(--ink);background:var(--paper);border-radius:6px;padding:0 10px;font-size:16px}
+.btn{height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--paper);border-radius:6px;font-weight:700;font-size:15px;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.warn{border-color:var(--red);color:var(--red)}
+.btn.warn.arm{background:var(--red);color:#fff}
+.exp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.exp .btn{flex:1 1 auto}
+.exp.smp{margin-top:-2px;align-items:center}
+.relchk{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.relchk input{width:18px;height:18px;accent-color:var(--red)}
+@media not all and (hover:hover) and (pointer:fine) and (min-width:768px){.relchk{display:none}}
+.exp.smp .btn{flex:0 1 auto;height:34px;padding:0 12px;font-size:13px;font-weight:500;border-width:1.5px}
+.exp.smp .btn::before{content:"";display:inline-block;width:9px;height:12px;border:1.5px solid currentColor;border-radius:1px;margin-right:6px;vertical-align:-1px}
+.exp.bk .btn{height:40px;font-size:14px;border-width:1.5px;border-style:dashed}
+.stat{font-size:13px;color:var(--sub);width:100%}
+.tabs{display:flex;gap:4px}
+.tab{flex:1 1 0;height:48px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill,var(--bg));font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+</style>
+<header class="top"><div class="in">
+  <div class="hbtns"><div class="cmw"><button class="cbtn" id="cmBtn" aria-haspopup="true" aria-expanded="false" aria-label="カラーモードを選ぶ" title="カラーモード"><i></i></button>
+   <div class="cmm" id="cmM" role="menu" hidden><p>カラーモード</p>
+    <button class="cmo" role="menuitemradio" aria-checked="false" data-cm="hc"><s style="background:linear-gradient(135deg,#fff 0 50%,#000 50% 80%,#FF2D2D 80%)"></s><span>ニッポン<small>黒白はっきり、見やすさ重視</small></span><em>✓</em></button>
+    <button class="cmo" role="menuitemradio" aria-checked="false" data-cm="neon"><s style="background:linear-gradient(135deg,#16161F 0 50%,#2EE6D6 50% 75%,#FF2E88 75%)"></s><span>ネオン<small>暗い画面に蛍光ピンク</small></span><em>✓</em></button>
+    <button class="cmo" role="menuitemradio" aria-checked="false" data-cm="night"><s style="background:linear-gradient(135deg,#1A1D24 0 50%,#ECEAE4 50% 80%,#FF6B4A 80%)"></s><span>ナイトインク<small>目にやさしい暗い画面</small></span><em>✓</em></button>
+    <button class="cmo" role="menuitemradio" aria-checked="false" data-cm="shonen"><s style="background:linear-gradient(135deg,#FFD400 0 45%,#111 45% 75%,#E60012 75%)"></s><span>ピカピ<small>黄色地に赤青の原色</small></span><em>✓</em></button>
+    <button class="cmo" role="menuitemradio" aria-checked="false" data-cm="rougo"><s style="background:linear-gradient(135deg,#305BDF 0 45%,#DF560C 45% 58%,#F1EEE4 58% 80%,#24262B 80%)"></s><span>ニューロウゴ<small>青とオレンジの帯にクリームの紙</small></span><em>✓</em></button>
+   </div></div>
+  <button class="qbtn" id="qBtn" aria-label="使い方を見る" title="使い方">？</button></div>
+  <h1><span>漫画</span> <span>原案企画書</span><span class="pro" aria-label="プロ版">PRO</span></h1>
+  <p class="lead"><b>書いたそばから自動保存。企画書はいくつでも作れます。</b></p>
+  <div class="bar">
+    <select id="pick" aria-label="企画書を選ぶ"></select>
+    <button class="btn pri" id="newP">＋新規</button>
+    <button class="btn" id="dupP">複製</button>
+    <button class="btn warn" id="delP">削除</button>
+    <div class="exp"><button class="btn pri" id="pdfP" hidden>PDFで保存</button><button class="btn" id="txtP" hidden>テキストで保存</button><button class="btn" id="expP">コピー用に表示</button></div>
+    <div class="exp smp"><button class="btn" data-smp="kikaku">企画型出力見本</button><button class="btn" data-smp="chara">キャラ型出力見本</button><label class="relchk"><input type="checkbox" id="relInc"> 相関図をPDF出力に含める</label></div>
+    <div class="exp bk"><button class="btn" id="bkP" hidden>バックアップ</button><button class="btn" id="rsP">復元</button><input type="file" id="rsF" accept=".json,application/json" hidden></div>
+    <div class="stat" id="stat">この端末に保存しています</div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-kikaku" aria-selected="true" data-tab="kikaku">企画型</button>
+    <button class="tab" role="tab" id="t-p2" aria-selected="false" data-tab="p2">キャラ型</button>
+    <button class="tab" role="tab" id="t-rel" aria-selected="false" data-tab="rel">相関図</button>
+  </div>
+</div></header>
+
+<style>
+main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
+.sec{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:18px clamp(14px,3vw,24px) 20px;margin-bottom:18px}
+.sec h2{font-size:20px;margin:0 0 2px;line-height:1.3}
+.hint{margin:0 0 12px;color:var(--sub);font-size:14px}
+.f{position:relative;margin-top:8px}
+.f input,.f textarea,.f select,.sel{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:6px;padding:10px 12px;font-size:16px;min-height:44px}
+.f textarea{min-height:110px;resize:vertical;line-height:1.7;padding-bottom:26px}
+.f input{padding-right:64px}
+.f input:focus,.f textarea:focus,.sel:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--tone)}
+.cnt{position:absolute;right:10px;bottom:8px;font-size:13px;color:var(--sub);pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f input+.cnt{bottom:auto;top:50%;transform:translateY(-50%)}
+.cnt.full{color:var(--red);font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.row>.f{flex:1;margin-top:0}
+.li{margin-top:8px}
+.num{flex:none;width:28px;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--red);text-align:center}
+.x{flex:none;width:44px;height:44px;border:1.5px solid var(--line);background:none;border-radius:6px;font-size:20px;color:var(--sub)}
+.x:hover{border-color:var(--red);color:var(--red)}
+.add{margin-top:10px;height:44px;padding:0 14px;border:1.5px dashed var(--ink);background:none;border-radius:6px;font-weight:700}
+.add small{font-weight:400;color:var(--sub);margin-left:6px}
+.lab{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.lab:first-child{margin-top:0}
+.lab em{font-style:normal;color:var(--red);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;margin-right:6px}
+.seg{display:flex;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;width:min(360px,100%)}
+.seg button{flex:1;height:48px;border:0;background:var(--paper);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:18px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<div id="form" role="tabpanel" aria-labelledby="t-kikaku"></div>
+
+<style>
+.gauge{margin-top:6px}
+.gl{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.gl b{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+.gl .m{color:var(--blue)}.gl .w{color:var(--red)}
+.track{position:relative;height:44px;margin:6px 0 4px}
+.track .bg{position:absolute;inset:12px 0;border-radius:10px;background:var(--red);overflow:hidden;border:2px solid var(--ink)}
+.track .fill{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.track .mid{position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.5}
+.track input{position:absolute;inset:0;width:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;height:44px}
+.track input::-webkit-slider-runnable-track{height:44px;background:none}
+.track input::-moz-range-track{background:none}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:44px;border-radius:6px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.track input::-moz-range-thumb{width:16px;height:38px;border-radius:6px;background:var(--paper);border:3px solid var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.ages{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:700}
+.ages .sel{width:auto;min-width:96px}
+.rst{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;min-height:44px}
+</style>
+
+<style>
+.ch{border:1.5px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
+.ch.hero{border:2px solid var(--red)}
+.chh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chh .dela{font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.chh .sp{flex:1}
+.mini{height:44px;padding:0 12px;border:1.5px solid var(--line);background:none;border-radius:6px;font-size:14px}
+.cg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr);gap:8px}
+@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cg .f:first-child,.cg .f:nth-child(2){grid-column:1/-1}}
+.cg .f{margin-top:0}
+.cg input{padding-right:52px}
+.row.sub{margin-top:8px}.row.sub>span{flex:none;font-weight:700;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:none;border-radius:99px;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lab small{font-weight:400;color:var(--sub)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr)}}
+.ep.pt{grid-template-columns:60px minmax(0,1fr) 96px 44px}
+.ep{display:grid;grid-template-columns:44px minmax(0,1fr) 96px 44px;gap:8px;align-items:start;margin-top:10px}
+.ep .epn{padding-top:10px}
+.ep textarea{min-height:0;height:auto}
+.ep .f{margin-top:0}
+.epn{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--red);white-space:nowrap}
+.pg{position:relative;display:block}
+.pg input{width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--paper);border-radius:6px;padding:0 28px 0 10px;font-size:16px;text-align:right}
+.pg span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-weight:700}
+@media(max-width:600px){.ep{grid-template-columns:36px minmax(0,1fr) 84px 44px;gap:6px}.ep.pt{grid-template-columns:52px minmax(0,1fr) 84px 44px}.ep .f{grid-column:2/-1}.ep .pg,.ep .pgw{grid-column:3}.ep>.x,.ep>.xs{grid-column:4}}
+.pg input::-webkit-inner-spin-button,.pg input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.pg input{-moz-appearance:textfield}
+.sum{margin-top:14px;border-top:2px solid var(--ink);padding-top:10px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}
+.sum b{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.sum .tot b{color:var(--red);font-size:26px}
+.sum .tot .tr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.sum .hpc{font-style:normal;color:var(--red);font-size:15px;font-weight:700;white-space:nowrap}
+.sum .hpc svg{vertical-align:-2px}
+.pgw{display:flex;flex-direction:column;gap:6px}
+.hrt{height:34px;border:1.5px solid var(--line);border-radius:6px;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0}
+.hrt:hover{border-color:var(--red);color:var(--red)}
+.hrt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.epu{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-weight:700;font-size:15px;margin:0 0 2px}
+.epu label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.epu input{width:20px;height:20px;accent-color:var(--red);margin:0}
+</style>
+<div id="p2" role="tabpanel" aria-labelledby="t-p2" hidden></div>
+<style>
+.relmob{display:none}
+.relmsg{font-size:18px;margin:6px 0 10px;padding:12px 14px;border:2px solid var(--red);border-radius:8px;color:var(--red)}
+.relmsg2{margin:0 0 14px;line-height:1.8}
+@media not all and (hover:hover) and (pointer:fine) and (min-width:768px){.relmob{display:block}.relpc{display:none}}
+.relbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.relbar .hint{flex:1 1 100%;margin:0 0 4px;line-height:1.75}
+#relPdf{margin-left:auto}
+.howbtn{height:38px!important;margin-top:8px;font-size:14px;border-color:var(--red)!important;color:var(--red)}
+.relbar .btn{height:40px;font-size:14px}
+.relbar .btn small{font-weight:400;font-size:12px}
+.relbar .btn:disabled{opacity:.45;cursor:not-allowed}
+.rpan .lab{margin-top:8px;font-size:13px}
+.relst{min-height:24px;font-weight:700;font-size:14px;color:var(--red);margin:0 0 8px}
+.rwrap{overflow:hidden;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-sizing:content-box}
+.rfield{position:relative;width:820px;height:580px;background:var(--paper);overflow:hidden;touch-action:none}
+.rbox{--rc0:#141414;--rc1:#d92b1c;--rc2:#1f4fb8;--rc3:#2f8f4e}
+:root[data-cm=night] .rbox{--rc0:#f1eee6;--rc1:#ff5a47;--rc2:#6f9bff;--rc3:#5fd08a}
+:root[data-cm=rougo] .rbox{--rc0:#24262B;--rc1:#DF560C;--rc2:#305BDF;--rc3:#3E8E5E}
+:root[data-cm=neon] .rbox{--rc0:#F4F4F8;--rc1:#FF2E88;--rc2:#2EE6D6;--rc3:#9BE15D}
+:root .rbox.pdfcap{--rc0:#141414;--rc1:#d92b1c;--rc2:#1f4fb8;--rc3:#2f8f4e;--rc4:#7B3FB5;--ink:#141414;--paper:#fff;--sub:#5d5a54;--fill:#f4f1ea;--line:#d9d4c8;--red:#d92b1c;--blue:#1f4fb8;color:#141414}
+.rg0{--rc:var(--rc0)}.rg1{--rc:var(--rc1)}.rg2{--rc:var(--rc2)}.rg3{--rc:var(--rc3)}.rg4{--rc:var(--rc4)}
+.rbox{--rc4:#7B3FB5}:root[data-cm=night] .rbox,:root[data-cm=neon] .rbox{--rc4:#B98CFF}
+.rfield svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rfield svg .rh{pointer-events:stroke}
+.rfield .rl{stroke:var(--rc,var(--ink));stroke-width:2.5;fill:none}
+.rfield .rl.dash{stroke-dasharray:7 6}
+.rfield .ra{fill:var(--rc,var(--ink))}
+.rfield .rh{stroke:transparent;stroke-width:22;fill:none;cursor:pointer}
+.rfield .on .rl{stroke-width:4.5}
+.rfield .bold .rl{stroke-width:5}.rfield .bold.on .rl{stroke-width:7}
+.rcols .rbold{width:auto;min-width:44px;height:34px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;margin-left:6px;padding:0 10px}
+.rcols .rbold[aria-pressed=true]{background:var(--ink);color:var(--paper);outline:none}
+.rn{position:absolute;transform:translate(-50%,-50%);min-width:96px;max-width:170px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;font-weight:700;font-size:15px;line-height:1.3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;overflow-wrap:anywhere}
+.rn small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+.rn.hero{border-color:var(--red);box-shadow:0 3px 0 var(--red)}
+.rn.hero small{color:var(--red)}
+.rn.mob{background:var(--fill,var(--bg));border:2px dashed var(--sub);box-shadow:none;color:var(--sub);font-size:13px;min-width:80px}
+.rn.cus{background:color-mix(in srgb,var(--blue) 12%,var(--paper));border:2px dashed var(--blue);box-shadow:none;color:color-mix(in srgb,var(--blue) 70%,var(--ink));font-size:13px;min-width:80px}
+.rn.cus small{color:var(--blue);font-size:10.5px;font-weight:500}
+.rn .ph{color:var(--sub);font-weight:500}
+.rn small{font-size:11px}
+.rn.sel{outline:4px solid var(--red);outline-offset:3px}
+.rn.drag{cursor:grabbing;z-index:5}
+.rlab{position:absolute;z-index:1;color:var(--rc,var(--ink));font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;cursor:pointer;padding:2px 4px;text-shadow:0 0 2px var(--paper),0 0 2px var(--paper),0 0 3px var(--paper),1px 1px 0 var(--paper),-1px -1px 0 var(--paper),1px -1px 0 var(--paper),-1px 1px 0 var(--paper)}
+.rbox{position:relative}
+.rgp{position:absolute;z-index:0;border-radius:18px;background:color-mix(in srgb,var(--rc) 13%,transparent);border:1.5px solid color-mix(in srgb,var(--rc) 35%,transparent);pointer-events:none}
+.rgp.draft{border:2px dashed var(--sub);background:color-mix(in srgb,var(--sub) 10%,transparent)}
+.rgp.on{border:2px solid var(--rc)}
+.rgl{position:absolute;left:8px;top:-25px;pointer-events:auto;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;font-size:14px;color:var(--rc);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.rgl:hover{background:color-mix(in srgb,var(--rc) 15%,transparent)}
+.rgl .ph{opacity:.6;font-weight:700}
+.rgh{position:absolute;right:-6px;bottom:-6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--rc);pointer-events:auto;cursor:nwse-resize;touch-action:none}
+.rfield{cursor:crosshair}
+.rpan{position:absolute;top:12px;right:12px;z-index:8;width:300px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);padding:12px}
+.rpan[hidden]{display:none}
+.rpan h3{font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
+.rtypes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.rtypes button{height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);font-size:20px;font-weight:700;padding:0}
+.rtypes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rtypes small{display:block;font-size:10px;font-weight:700;line-height:1}
+.rpan .f{margin-top:0}
+.rcols{display:flex;gap:6px;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--sub)}
+.rcols button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--rc);padding:0}
+.rcols button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.rpan .row{margin-top:10px;justify-content:space-between}
+.rempty{padding:40px 20px;text-align:center;color:var(--sub)}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin-top:8px}
+.rleg span::before{content:"";display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--ink);background:var(--paper)}
+.rleg .lh::before{border-color:var(--red)}.rleg .lg::before{border:1.5px solid color-mix(in srgb,var(--blue) 35%,transparent);background:color-mix(in srgb,var(--blue) 13%,transparent);border-radius:6px}.rleg .lc::before{border:2px dashed var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--paper))}.rleg .lm::before{border:2px dashed var(--sub);background:var(--fill,var(--bg))}
+</style>
+<div id="rel" role="tabpanel" aria-labelledby="t-rel" hidden>
+<section class="sec relmob"><h2>キャラクター相関図</h2>
+ <p class="relmsg"><b>相関図機能はPC版でのみ利用可能です。</b></p>
+ <p class="relmsg2">このアプリケーションはブラウザ依存のためスマホ版からPC版で同じ作品を作業する際は、バックアップデータをとってから復元をつかって移行してください。</p>
+ <button class="btn" id="relBk">バックアップを取る</button>
+</section>
+<section class="sec relpc">
+ <h2>キャラクター相関図</h2>
+ <div class="relbar"><p class="hint">箱はドラッグで移動。<br>人物を2人つづけてタップすると線でつながります（同じ2人の間は向きごとに1本、計2本まで）。<br>線をタップすると詳細が設定できます。<br>何もないところをドラッグすると、囲みが作れます。<br><button class="btn howbtn" id="relHowB">👉How to</button></p>
+  <button class="btn pri" id="relAdd">＋人物を追加</button><button class="btn" id="relReset">配置をリセット</button><button class="btn warn" id="relClear">線をすべて消す</button><button class="btn warn" id="relGClear">囲いをすべて消す</button><button class="btn" id="relPdf">相関図のみPDF出力</button></div>
+ <p class="relst" id="relSt" aria-live="polite"></p>
+ <div class="rbox" id="relBox"><div class="rwrap" id="relWrap"><div class="rfield" id="relF"></div></div><div class="rpan" id="relPan" hidden></div><div class="rpan" id="relNode" hidden></div></div>
+ <div class="rleg"><span class="lh">主人公</span><span>メインキャラ</span><span class="lm">モブ</span><span class="lc">追加した人物</span><span class="lg">グループの囲み</span></div>
+</section></div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.dlg{background:var(--paper);border:2px solid var(--ink);border-radius:10px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;padding:18px}
+.dlg h2{margin:0 0 8px;font-size:20px}
+.rhow{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:4px 2px}
+.rhow figure{margin:0}
+.rhow img{display:block;width:100%;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.rhow figcaption{font-size:14px;line-height:1.6;margin-top:6px}
+.rhow b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px}
+@media(max-width:600px){.rhow{grid-template-columns:minmax(0,1fr)}}
+.dlg textarea{flex:1;min-height:50vh;width:100%;border:1.5px solid var(--line);border-radius:6px;padding:12px;font-size:14px;line-height:1.7;background:var(--fill,var(--bg))}
+.dlg .bar{margin:12px 0 0}
+
+.pdfhost{position:fixed;left:-12000px;top:0;color:#141414;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.sheet{--fs:14px;--pk:#141414;--pr:#d92b1c;--pb:#1f4fb8;--pth:#f2eee6;--pp:#fff;--phd:#141414;--pl:#141414;--phero:#fff1ef;width:794px;min-height:1123px;background:var(--pp);color:var(--pk);display:flex;flex-direction:column;font-size:var(--fs);line-height:1.55}
+.sheet *{box-sizing:border-box}
+.sh-h{position:relative;background:var(--phd);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;padding:22px 32px 20px;overflow:hidden}
+.sh-tone{position:absolute;right:-30px;top:-20px;width:360px;height:220px;background-image:radial-gradient(#ffffff38 1.6px,transparent 1.8px);background-size:8px 8px;transform:skewX(-14deg)}
+.sh-hl,.sh-hr{position:relative}
+.sh-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sh-tag{border:1.5px solid #fff;border-radius:99px;padding:1px 10px;font-weight:700;font-size:11px}
+.sh-tag.r{background:var(--pr);border-color:var(--pr)}
+.sh-title{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:30px;line-height:1.15;letter-spacing:.02em;overflow-wrap:anywhere}
+.sh-sub{margin-top:6px;font-weight:700;font-size:15px}
+.sh-alt{margin-top:6px;font-size:11px;color:#ccc}
+.sh-meta{width:100%;border-collapse:collapse;font-size:11px;background:transparent}
+.sh-meta th{text-align:left;font-weight:700;color:#aaa;padding:3px 8px 3px 0;white-space:nowrap;vertical-align:top;width:68px}
+.sh-meta td{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.28);overflow-wrap:anywhere}
+.sh-catch{margin:16px 32px 0;border:2.5px solid var(--pk);border-left:12px solid var(--pr);padding:8px 14px;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:18px;line-height:1.35}
+.sh-body{padding:4px 32px 0;display:flex;flex-direction:column}
+.sh-row{display:grid;gap:12px;margin-top:12px}
+.sh-b{border:1.5px solid var(--pk);min-width:0}
+.sh-l{display:inline-block;background:var(--pl);color:#fff;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:11px;letter-spacing:.04em;padding:3px 10px 4px}
+.sh-c{padding:6px 10px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-c.np{padding:0}
+.sh-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.sh-t th,.sh-t td{border-top:1px solid var(--pk);padding:4px 8px;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.sh-t th{background:var(--pth);font-weight:700;white-space:nowrap;font-size:.92em}
+.sh-t td+th,.sh-t th+td,.sh-t td+td{border-left:1px solid var(--pk)}
+.sh-t thead th{border-top:0;background:var(--pth)}
+.nil{color:#b5b0a6}
+.sh-role{display:inline-block;background:var(--pr);color:#fff;font-weight:700;font-size:10px;border-radius:99px;padding:0 7px;margin:0 3px 2px 0;white-space:nowrap}
+.sh-g{margin:2px 0 8px}
+.sh-gl{display:flex;justify-content:space-between;font-size:.92em;margin-bottom:3px}
+.sh-gb{display:flex;height:20px;border:1.5px solid var(--pk);font-size:10px;font-weight:700;color:#fff;line-height:17px}
+.sh-gb i{font-style:normal;background:var(--pb);padding-left:6px;white-space:nowrap;overflow:hidden}
+.sh-gb em{font-style:normal;background:var(--pr);flex:1;text-align:right;padding-right:6px;white-space:nowrap;overflow:hidden}
+.sh-list{margin:0;padding:0;list-style:none;columns:2;column-gap:14px}
+.sh-list li{break-inside:avoid;padding-left:1em;text-indent:-1em}
+.sh-list li::before{content:"・"}
+.sh-cc{border:1.5px solid var(--pk);min-width:0;display:flex;flex-direction:column}
+.sh-cch{padding:8px 10px 6px;border-bottom:1.5px solid var(--pk)}
+.sh-cch.hero{background:var(--phero)}
+.sh-cn{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px;line-height:1.2;margin-top:2px}
+.sh-ck{font-size:.92em;color:#555}
+.sh-cc .sh-t th{width:66px}
+.sh-cd{padding:6px 10px 8px;border-top:1px solid var(--pk);white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-height:84px}
+.sh-cd::before{content:"詳細";display:block;font-size:.85em;font-weight:700;color:#777;margin-bottom:2px}
+.sh-3 td{padding:4px 8px 5px}
+.sh-3 small{display:block;font-size:.8em;font-weight:700;color:#777;line-height:1.3}
+.sh-body{flex:1}
+.sh-row.grow{flex:1 1 auto}
+/* 舞台とサブキャラクターのように横に並ぶ表は、高さをそろえて行を均等に広げる（下に空白を残さない） */
+.sh-row.eqh>.sh-b{display:flex;flex-direction:column}
+.sh-row.eqh .sh-c{flex:1;display:flex;flex-direction:column}
+.sh-row.eqh .sh-t{flex:1;height:100%}
+.sh-row.grow>.sh-b{display:flex;flex-direction:column}
+.sh-row.grow .sh-c{flex:1}
+.sh-syn .sh-c{min-height:96px}
+.sh-big{font-size:1.07em;line-height:1.8}
+.tight .sh-cd,.tight .sh-syn .sh-c{min-height:0}
+.sh-t.sheps th,.sh-t.sheps td{padding-top:2px;padding-bottom:2px;line-height:1.4}
+.sh-t.sheps th{width:44px;text-align:center;color:var(--pr);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900}
+.sh-t.sheps.pts th{width:64px}
+.sh-t.sheps.pts td{padding-top:5px;padding-bottom:5px;line-height:1.6}
+.sh-t.sheps td.p{width:66px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-t.sheps tfoot td,.sh-t.sheps tfoot th{border-top:1.5px solid var(--pk);font-weight:700;background:var(--pp)}
+.sh-t.sheps tfoot .tot td{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--pr);font-size:1.15em}
+.sh-hp{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:32px;vertical-align:top}
+.sh-hp svg{position:absolute;left:2px;top:0}
+.sh-hp b{position:relative;font-weight:900}
+.sh-hpc{float:right;font-size:.8em;color:var(--pr);white-space:nowrap}
+.sh-hpc svg{vertical-align:-1px}
+.sh-h2{display:flex;align-items:center;gap:12px;background:var(--phd);color:#fff;padding:14px 32px;background-image:radial-gradient(#ffffff38 1.6px,transparent 1.8px);background-size:8px 8px}
+.sh-h2t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sh-h2t b{display:block;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.sh-h2t i{display:block;font-style:normal;font-weight:700;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.sh-cont{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;font-size:16px;color:#fff;white-space:nowrap;border:2px solid #fff;border-radius:99px;padding:1px 14px;letter-spacing:.04em}
+.sh-h.haspg{padding-top:46px}
+.sh-pg1{position:absolute;top:12px;right:32px;z-index:2;background:#141414}
+.sh-pg{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;font-size:15px;line-height:1.2;color:#141414;background:#fff;border-radius:99px;padding:0 12px;letter-spacing:.04em;margin-left:4px}
+.sh-f{margin-top:auto;padding:14px 32px 16px;display:flex;justify-content:space-between;font-size:10px;color:#777}
+.sh-f b{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--pk)}
+
+</style>
+
+<style>
+.hw{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.hw[hidden]{display:none}
+.hwt{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:2px solid var(--ink);background-image:repeating-linear-gradient(-45deg,var(--tone) 0 1.4px,transparent 1.4px 6px)}
+.hwt .in{max-width:760px;margin:auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.hwt h2{font-size:clamp(20px,4vw,26px);margin:0;flex:1;line-height:1.2}
+.hwt h2 span{background:var(--paper);padding:0 .15em}
+.hwb{max-width:760px;margin:auto;padding:20px max(4vw,16px) 80px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toc a{color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;background:var(--paper);min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover{background:var(--ink);color:var(--paper)}
+.intro{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+.intro p{margin:0}
+.st{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:20px clamp(14px,3vw,24px);margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start;scroll-margin-top:84px}
+.st.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){.st{grid-template-columns:minmax(0,1fr)}}
+.st h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:21px;line-height:1.3;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+.st h3 i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.st p{margin:0 0 10px}
+.st ul{margin:0;padding-left:1.2em}
+.st li{margin:6px 0}
+.st b{background:linear-gradient(transparent 62%,#ffece8 62%)}
+:root[data-cm=night] .st b{background:linear-gradient(transparent 62%,#4a2420 62%)}
+:root[data-cm=neon] .st b{background:linear-gradient(transparent 62%,#4a1838 62%)}
+:root[data-cm=rougo] .st b{background:linear-gradient(transparent 62%,#f7dccb 62%)}
+:root[data-cm=shonen] .st b{background:linear-gradient(transparent 62%,#ffe680 62%)}
+.st kbd{font:inherit;font-weight:700;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;background:var(--fill,var(--bg));white-space:nowrap}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);background:#fff}
+.shot figcaption{font-size:13px;color:var(--sub);margin-top:8px}
+.faq dt{font-weight:700;margin-top:12px}
+.faq dd{margin:4px 0 0}
+.hwback{display:block;margin:28px auto 0}
+</style>
+<div class="hw" id="howto" role="dialog" aria-modal="true" aria-labelledby="hwT" hidden>
+ <div class="hwt"><div class="in"><h2 id="hwT"><span>使い方ガイド</span></h2><button class="btn" id="hwX">✕ 閉じる</button></div></div>
+ <div class="hwb">
+  <div class="intro"><p>漫画の原案企画書を、決まった項目に沿って埋めていくアプリです。<b>書いたそばから自動で保存</b>されるので、保存ボタンを押す必要はありません。気になるところから読んでください。</p></div>
+  <nav class="toc" aria-label="目次"><a href="#hw1">企画書の管理</a><a href="#hw2">2つの型</a><a href="#hw3">入力のしかた</a><a href="#hw4">想定読者</a><a href="#hw5">キャラクター</a><a href="#hw6">話数とページ数</a><a href="#hw7">保存と書き出し</a><a href="#hw8">よくある質問</a></nav>
+
+  <section class="st" id="hw1"><div><h3><i>1</i>企画書を作る・切り替える</h3>
+   <p>いちばん上の道具帯で、企画書そのものを管理します。企画書はいくつでも作れます。</p>
+   <ul><li><kbd>＋新規</kbd> 白紙の企画書を作ります。作家名・メールアドレス・電話番号は引き継がれます。</li>
+   <li><kbd>複製</kbd> いま開いている企画書を丸ごとコピー。別案を試したいときに。</li>
+   <li><kbd>削除</kbd> 誤操作防止のため、<b>2回続けて押すと</b>消えます。</li>
+   <li>右上の<b>丸いボタン（？の左）</b>で、画面の配色を「ニッポン」「ネオン」「ナイトインク」「ピカピ」「ニューロウゴ」から選べます。PDFの色は変わりません。</li>
+   <li>左のプルダウンで、保存してある企画書を切り替えます。名前はタイトル案から自動でつきます。</li></ul></div>
+   <figure class="shot"><img src="howto/1-bar.jpg" alt="道具帯：企画書のプルダウン、新規・複製・削除、PDF・テキスト保存のボタン" loading="lazy"><figcaption>道具帯。右上の「？」でいつでもこのガイドを開けます</figcaption></figure></section>
+
+  <section class="st" id="hw2"><div><h3><i>2</i>「企画型」「キャラ型」「相関図」を選ぶ</h3>
+   <p>タブで2つのフォーマットを切り替えます。同じ企画書の中に両方書いておけます。</p>
+   <ul><li><b>企画型</b>…フックのある企画概要、ウリ、想定読者、5W1H、テーマなど、編集部への売り込み向け。</li>
+   <li><b>キャラ型</b>…キャラクターの容姿・性格・呼び方、舞台、各話の展開とページ数など、キャラで勝負する企画向け。</li>
+   <li><b>相関図</b>（PC版のみ）…入力したキャラクターの名前が箱になって並びます（主人公は真ん中、モブは点線の箱）。箱はドラッグで動かせて、2人つづけてタップすると線でつながります（同じ2人の間は向きごとに1本、計2本まで）。「＋人物を追加」で企画書にない人物を10人まで置けます（名前・説明は各10字）。人物の箱を選ぶと肩書きを書き換えられます（メインキャラも可）。何もないところをドラッグすると、「同級生」などの名前（10字）を付けた囲みでグループを作れます。線をタップすると矢印の向き（→・←・↔・線・点線）・5色から選べる色・太さ・10字までのメモを設定できます。<kbd>線をすべて消す</kbd>／<kbd>囲いをすべて消す</kbd>でまとめて消せます（2回続けて押すと消えます）。</li>
+   <li>作家情報（作家名・メール・電話番号）・想定レーベル・連載／読切は<b>両方のタブで共通</b>です。片方で書けばもう片方にも入ります。</li></ul></div>
+   <figure class="shot"><img src="howto/2-tabs.jpg" alt="企画型とキャラ型のタブ" loading="lazy"><figcaption>黒くなっているタブが表示中の型です</figcaption></figure></section>
+
+  <section class="st" id="hw3"><div><h3><i>3</i>入力のしかた</h3>
+   <ul><li>各欄の右下（右端）の数字は<b>いまの文字数／上限</b>です。上限に届くと赤くなり、それ以上は入りません。</li>
+   <li><kbd>＋〇〇を追加</kbd> で欄を増やせます。横の小さな数字は「いまの数／最大数」です。</li>
+   <li><kbd>×</kbd> でその欄を消せます。最後の1つは消えません。</li>
+   <li>連載／読切などのボタンは、<b>もう一度押すと選択が外れます</b>。</li></ul></div>
+   <figure class="shot"><img src="howto/3-input.jpg" alt="タイトル案の入力欄。文字数カウンターと削除ボタン" loading="lazy"><figcaption>例：タイトル案は3つまで増やせます</figcaption></figure></section>
+
+  <section class="st" id="hw4"><div><h3><i>4</i>想定読者を決める（企画型）</h3>
+   <p>「連載中想定読者」と「販売時想定購入者」の2つを書き分けます。</p>
+   <ul><li>ゲージの<b>レバーを左右に動かす</b>と男女比が変わります。右に動かすほど男性（青）、左ほど女性（赤）が多くなります。</li>
+   <li>年齢層はプルダウンで「〇〜〇才」を選びます。下限が上限を超えると自動で合わせます。</li>
+   <li><kbd>半々に戻す</kbd> で50:50にリセットできます。</li></ul></div>
+   <figure class="shot"><img src="howto/4-gauge.jpg" alt="男女比ゲージと年齢層のプルダウン" loading="lazy"><figcaption>男性62%・女性38%、15〜29才の例</figcaption></figure></section>
+
+  <section class="st" id="hw5"><div><h3><i>5</i>キャラクターを書く</h3>
+   <p><b>企画型</b>：5人まで。いちばん上のキャラに「✓主人公」がつきます。2番目以降の <kbd>主人公にする</kbd>／<kbd>↑上へ</kbd> で並べ替えられます。</p>
+   <p><b>キャラ型</b>：常に2人分あり、6人まで。名前の上のボタンで<b>主人公・ヒーロー・ヒロイン・相棒・攻め・受け・当て馬</b>のラベルを貼れます（複数可）。容姿・性格は5つまで、一人称・二人称・相手の呼び方は2つまで書けます。</p>
+   <p>どちらの型も、各キャラの下に<b>既存作品のリファレンスキャラクター</b>を3人まで（各20字）書けます。</p></div>
+   <div style="display:grid;gap:14px"><figure class="shot"><img src="howto/6-cchar.jpg" alt="キャラ型のキャラクター欄とラベルボタン" loading="lazy"><figcaption>キャラ型：赤いボタンが貼ってあるラベル</figcaption></figure>
+   <figure class="shot"><img src="howto/5-kchar.jpg" alt="企画型のキャラクター欄。主人公マーク付き" loading="lazy"><figcaption>企画型：一番上が主人公</figcaption></figure></div></section>
+
+  <section class="st" id="hw6"><div><h3><i>6</i>各話の展開とページ数（キャラ型）</h3>
+   <ul><li>最初は1〜5話。<kbd>＋話を追加</kbd> で最大30話まで増やせます。</li>
+   <li>各話の欄には<b>その話で消化する課題や展開</b>を100字以内で簡潔に。タイトルではなく「何が起きるか」を書くのがコツです。</li>
+   <li>右（スマホでは下）にページ数を入れると、<b>合計が自動で計算</b>されます。</li>
+   <li>「5話ごと」「6話ごと」のチェックで、小計の単位を選べます（チェックなしなら小計は出ません）。</li>
+   <li>上で<b>「読切」を選ぶと「台割構成」に切り替わります</b>。第1部〜第3部（最大第10部）に各150字以内で展開を書き、ページ数の合計が出ます。</li>
+   <li>台割のページ数の下の<kbd>♥</kbd>を押すと、PDFでその部のページ数にハートが付きます。ハートを付けた部のページ数の小計と、全体に占める割合（％）が合計の横に出ます。</li></ul></div>
+   <figure class="shot"><img src="howto/7-eps.jpg" alt="各話の入力欄とページ数の合計表示" loading="lazy"><figcaption>全10話・合計264ページの例</figcaption></figure></section>
+
+  <section class="st wide" id="hw7"><div><h3><i>7</i>保存と書き出し</h3>
+   <ul><li><kbd>PDFで保存</kbd> A4サイズの表形式PDFを作ります（数秒かかります）。本文は印刷しても読みやすい10.5pt以上。1枚に収まらないときは、企画型はあらすじ、キャラ型は話数（台割）構成と作品メモを2枚目に分けます。ファイル名は「タイトル_企画型【企画書】.pdf」のようになります。ヘッダーには作家名・メール・電話番号・想定レーベル・作成日が入ります。</li>
+   <li><kbd>企画型出力見本</kbd>／<kbd>キャラ型出力見本</kbd> PDFがどんな見た目になるか、見本をその場で確認できます。</li>
+   <li><kbd>テキストで保存</kbd> .txtファイルで保存します。メールに貼ったり、別のソフトで清書するときに。</li>
+   <li>相関図タブの<kbd>相関図のみPDF出力</kbd>で、相関図だけのPDFを保存できます。</li>
+   <li><b>相関図をPDF出力に含める</b>（PC版）にチェックすると、作ってある相関図（図のみ）を企画型・キャラ型のPDFの最後に付けます。入りきらないときは別のページになります。</li>
+   <li><kbd>コピー用に表示</kbd> 全文を画面に出して、そのままコピーできます。</li>
+   <li><kbd>バックアップ</kbd> 保存してある<b>すべての企画書</b>を1つのファイル（.json）にまとめて保存します。</li>
+   <li><kbd>復元</kbd> バックアップファイルを選ぶと、企画書を読み込み直せます。別の端末やブラウザに引っ越すときにも使えます。</li>
+   <li>どれも<b>いま開いているタブの型</b>で書き出します。空欄の項目はPDFでは「（未記入）」と入ります。</li></ul></div></section>
+
+  <section class="st wide" id="hw8"><div><h3><i>8</i>よくある質問</h3>
+   <dl class="faq"><dt>書いた内容はどこに保存されますか？</dt><dd>いま開いているブラウザの中に保存され、ほかの人には見えません。別の端末やブラウザで続きを書くときは「バックアップ」で保存したファイルを、移った先で「復元」してください。ブラウザの閲覧履歴やサイトデータを消すと企画書も消えるので、こまめにバックアップを取っておくと安心です。</dd>
+   <dt>PDFの文字が選択できません。</dt><dd>PDFは画面を画像にして作っているため、文字の選択や検索はできません。文字が必要なときは「テキストで保存」をお使いください。</dd>
+   <dt>保存ボタンが出てこない／保存できません。</dt><dd>一部のアプリ（Androidアプリなど）ではファイルを保存できないことがあります。ブラウザかパソコンで開いてください。「コピー用に表示」はどこでも使えます。</dd>
+   <dt>消した企画書は戻せますか？</dt><dd>削除した企画書そのものは戻せませんが、その前に「バックアップ」を取っていれば「復元」で読み込み直せます。こまめにバックアップしておくと安心です。</dd></dl></div></section>
+  <p class="hint" style="text-align:center">ガイド内の画面はサンプル入力の例です。</p>
+  <button class="btn pri hwback" id="hwX2">企画書に戻る</button>
+ </div>
+</div>
+<div class="ov" id="relHow" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rhT" style="max-width:760px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 id="rhT" style="flex:1;margin:0">相関図の使い方</h2><button class="btn" id="rhX">✕ 閉じる</button></div>
+  <div class="rhow">
+   <figure><img src="howto/rel-1.jpg" alt="人物の箱をドラッグして動かす"><figcaption><b>1. 動かす</b>人物の箱をドラッグすると、好きな場所に動かせます。</figcaption></figure>
+   <figure><img src="howto/rel-2.jpg" alt="2人をつづけてタップして線でつなぐ"><figcaption><b>2. つなぐ</b>人物を2人つづけてタップすると、矢印の線が引けます。逆の順でタップすると反対向きの線がもう1本引けます。</figcaption></figure>
+   <figure><img src="howto/rel-3.jpg" alt="線の設定パネル"><figcaption><b>3. 線を設定する</b>線をタップすると、矢印の向き・色（5色）・太さ（「太」で2倍）・関係のメモ（10字）を設定できます。</figcaption></figure>
+   <figure><img src="howto/rel-4.jpg" alt="何もないところをドラッグして囲む"><figcaption><b>4. 囲む</b>何もないところをドラッグすると囲みができます。「同級生」など名前（10字）と色を付けられます。「囲いをすべて消す」でまとめて消せます。</figcaption></figure>
+   <figure><img src="howto/rel-5.jpg" alt="人物の追加ボタン"><figcaption><b>5. 人物を足す</b>「＋人物を追加」で企画書にない人物を10人まで置けます。人物の箱を選ぶと肩書きも書き換えられます。</figcaption></figure>
+   <figure><img src="howto/rel-6.jpg" alt="相関図をPDF出力に含めるチェック"><figcaption><b>6. 企画書PDFに入れる</b>上の「相関図をPDF出力に含める」にチェックすると、企画型・キャラ型のPDFの最後に相関図が付きます。</figcaption></figure>
+  </div>
+</div></div>
+<div class="ov" id="smD" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="smT" style="max-width:760px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h2 id="smT" style="flex:1;margin:0"></h2><button class="btn" id="smX">✕ 閉じる</button></div>
+  <p class="hint" style="margin:0 0 10px">「PDFで保存」で出力されるA4の見本です。「相関図をPDF出力に含める」にチェックした例で、最後に相関図が付いています。ページが分かれるときは右上に「2 / 3」のようにページ番号が入ります（中身はサンプル入力の例）。</p>
+  <div style="overflow:auto;flex:1;min-height:0;border:2px solid var(--ink);border-radius:6px;background:#fff"><img id="smI" alt="" style="display:block;width:100%;height:auto"></div>
+</div></div>
+<div class="ov" id="rsD" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rsT" style="max-width:520px">
+  <h2 id="rsT">バックアップから復元</h2>
+  <p id="rsI" style="margin:0 0 10px"></p>
+  <ul id="rsL" style="margin:0 0 12px;padding-left:1.2em;max-height:30vh;overflow:auto"></ul>
+  <p class="hint" style="margin:0">「追加して復元」…いまの企画書は残したまま、バックアップの企画書を加えます。同じ企画書があるときは、更新が新しい方を残します。<br>「すべて置き換え」…いまの企画書をすべて消して、バックアップの内容にします。</p>
+  <div class="bar"><button class="btn pri" id="rsM">追加して復元</button><button class="btn warn" id="rsR">すべて置き換え</button><button class="btn" id="rsC">やめる</button></div>
+</div></div>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <h2 id="dt">コピー用テキスト</h2>
+  <textarea id="outT" readonly aria-label="書き出したテキスト"></textarea>
+  <div class="bar"><button class="btn pri" id="cpy">コピー</button><button class="btn" id="cls">閉じる</button><span class="stat" id="dstat" style="width:auto"></span></div>
+</div></div>
+
+<script>
+{
+const LS='mangaKikaku.v1';
+const GEN=['少年マンガ','少女マンガ','青年漫画','女性漫画','TL','BL','百合','アダルト','エッセイ'];
+const AGES=[];for(let a=5;a<=80;a++)AGES.push(a);
+const TAGS=['主人公','ヒーロー','ヒロイン','相棒','攻め','受け','当て馬'];
+const bc=()=>({tags:[],name:'',kana:'',age:'',look:[''],pers:[''],detail:'',fp:[''],sp:[''],call:[''],refs:['']});
+const bm=()=>({name:'',kana:'',detail:''});
+const blankC=()=>({title:'',subtitle:'',genre:'',chars:[bc(),bc()],mobs:[bm()],extras:[''],when:'現代',where:'日本',place:'',synopsis:'',parts:Array.from({length:3},()=>({t:'',p:'',h:''})),eps:Array.from({length:5},()=>({t:'',p:''})),epU:'',memo:''});
+const NEW={chars:()=>({name:'',kana:'',age:'',detail:'',refs:['']}),'c.chars':bc,'c.mobs':bm,'c.eps':()=>({t:'',p:''}),'c.parts':()=>({t:'',p:'',h:''})};
+const RTYPES=['ab','ba','both','line','dash'];
+function cleanRel(v){
+  const o={pos:{},edges:[],extra:[],sub:{},groups:[],moved:!!(v&&v.moved)};if(!v||typeof v!=='object')return o;
+  if(v.pos&&typeof v.pos==='object')Object.keys(v.pos).slice(0,200).forEach(n=>{const p=v.pos[n];if(p&&Number.isFinite(+p.x)&&Number.isFinite(+p.y))o.pos[String(n).slice(0,40)]={x:+p.x,y:+p.y}});
+  if(Array.isArray(v.edges))v.edges.slice(0,300).forEach(e=>{if(e&&typeof e.a==='string'&&typeof e.b==='string'&&e.a!==e.b)o.edges.push({a:e.a.slice(0,40),b:e.b.slice(0,40),type:RTYPES.includes(e.type)?e.type:'line',c:[0,1,2,3,4].includes(e.c)?e.c:0,bold:e.bold===true,label:typeof e.label==='string'?e.label.slice(0,10):''})});
+  if(Array.isArray(v.groups))v.groups.slice(0,30).forEach(g=>{if(g&&typeof g.id==='string'&&/^[\w-]{1,30}$/.test(g.id)&&[g.x,g.y,g.w,g.h].every(n=>Number.isFinite(+n)))o.groups.push({id:g.id,x:+g.x,y:+g.y,w:Math.max(40,+g.w),h:Math.max(40,+g.h),label:typeof g.label==='string'?g.label.slice(0,10):'',c:[0,1,2,3,4].includes(g.c)?g.c:2})});
+  if(Array.isArray(v.extra))v.extra.slice(0,10).forEach(x=>{if(x&&typeof x.id==='string'&&/^[\w-]{1,30}$/.test(x.id))o.extra.push({id:x.id,name:typeof x.name==='string'?x.name.slice(0,10):'',desc:typeof x.desc==='string'?x.desc.slice(0,10):''})});
+  if(v.sub&&typeof v.sub==='object')Object.keys(v.sub).slice(0,100).forEach(n=>{if(typeof v.sub[n]==='string')o.sub[String(n).slice(0,40)]=v.sub[n].slice(0,10)});
+  return o;
+}
+const blank=()=>({rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const len=s=>[...String(s||'')].length;
+const HEART=(w,h,fill)=>`<svg viewBox="0 0 32 29" width="${w}" height="${h}" aria-hidden="true"><path fill="${fill}" d="M16 28.5C6 21 0 15.5 0 8.5 0 3.6 3.8 0 8.6 0c3.2 0 5.8 1.7 7.4 4.3C17.6 1.7 20.2 0 23.4 0 28.2 0 32 3.6 32 8.5c0 7-6 12.5-16 20z"/></svg>`;
+let store={},cur=null,DB=null,dl=null;
+try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function make(k){const id=newId();store[id]={id,updated:0,k:k||blank()};return id}
+const autoU=n=>(n===10||n===15)?'5':(n===12||n===18)?'6':'';
+function fix(p){const b=blank();p.k=Object.assign(b,p.k||{});p.k.rel=cleanRel(p.k.rel);const oc=p.k.c||{};p.k.c=Object.assign(blankC(),oc);if(!('epU' in oc))p.k.c.epU=autoU(p.k.c.eps.length);[...p.k.chars,...p.k.c.chars].forEach(c=>{if(c&&!Array.isArray(c.refs))c.refs=['']});return p}
+Object.values(store).forEach(fix);
+const ids=()=>Object.keys(store).sort((a,b)=>(store[b].updated||0)-(store[a].updated||0));
+cur=ids()[0]||make();
+const K=()=>store[cur].k;
+const nameOf=p=>{const t=p.k.titles.find(t=>t.trim());if(t)return t.trim();if(p.k.c.title.trim())return p.k.c.title.trim();const n=p.k.c.chars.find(c=>c.name.trim());return n?n.name.trim()+'（キャラ型）':'無題の企画'};
+
+function get(path){return path.split('.').reduce((o,k)=>o?.[k],K())}
+function set(path,v){const ks=path.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],K());o[last]=v}
+
+/* ---- 部品 ---- */
+const cnt=(p,max)=>`<span class="cnt${len(get(p))>=max?' full':''}" data-c="${p}" data-m="${max}">${len(get(p))}/${max}</span>`;
+const inp=(p,max,ph)=>`<div class="f"><input data-p="${p}" maxlength="${max}" value="${esc(get(p))}" placeholder="${esc(ph)}">${cnt(p,max)}</div>`;
+const txt=(p,max,ph,rows)=>`<div class="f"><textarea data-p="${p}" maxlength="${max}" rows="${rows||4}" placeholder="${esc(ph)}">${esc(get(p))}</textarea>${cnt(p,max)}</div>`;
+const freeInp=(p,ph)=>`<div class="f"><input data-p="${p}" value="${esc(get(p))}" placeholder="${esc(ph)}" style="padding-right:12px"></div>`;
+function list(key,max,maxlen,phs,unit,off=0){
+  const a=get(key);
+  const items=a.map((_,i)=>`<div class="row li">${max===1&&a.length===1?'':`<span class="num">${i+1+off}</span>`}${maxlen?inp(key+'.'+i,maxlen,phs[i]||phs[0]):freeInp(key+'.'+i,phs[i]||phs[0])}${a.length>1?`<button class="x" data-del="${key}.${i}" aria-label="${i+1}つ目を消す">×</button>`:''}</div>`).join('');
+  return items+(a.length<max?`<button class="add" data-add="${key}">＋${unit}を追加<small>${a.length+off}/${max+off}</small></button>`:'');
+}
+const sec=(title,hint,body)=>`<section class="sec"><h2>${title}</h2>${hint?`<p class="hint">${hint}</p>`:''}${body}</section>`;
+function ageSel(p){const v=get(p);return `<select class="sel" data-p="${p}" aria-label="年齢">${AGES.map(a=>`<option value="${a}"${a==v?' selected':''}>${a}${a==80?'+':''}</option>`).join('')}</select>`}
+function gauge(key){
+  const g=K()[key];
+  return `<div class="gauge"><div class="gl"><span class="m">男性 <b data-gm="${key}">${g.male}%</b></span><span class="w"><b data-gw="${key}">${100-g.male}%</b> 女性</span></div>
+  <div class="track"><div class="bg"><div class="fill" data-gf="${key}" style="width:${g.male}%"></div></div><div class="mid"></div>
+  <input type="range" min="0" max="100" step="1" value="${g.male}" data-p="${key}.male" aria-label="男女比（右に動かすほど男性が多い）"></div>
+  <div class="ticks"><span>女性のみ</span><span>半々</span><span>男性のみ</span></div>
+  <div class="ages">年齢層 ${ageSel(key+'.min')} 〜 ${ageSel(key+'.max')} 才 <button class="rst" data-rst="${key}">半々に戻す</button></div></div>`;
+}
+function chars(){
+  const a=K().chars;
+  return a.map((c,i)=>`<div class="ch${i===0?' hero':''}"><div class="chh">${i===0?'<span class="badge">✓ 主人公</span>':`<span class="dela">キャラ${i+1}</span>`}<span class="sp"></span>
+    ${i>0?`<button class="mini" data-up="${i}">${i===1?'主人公にする':'↑上へ'}</button>`:''}${a.length>1?`<button class="x" data-del="chars.${i}" aria-label="キャラ${i+1}を消す">×</button>`:''}</div>
+    <div class="cg">${inp(`chars.${i}.name`,20,'名前')}${inp(`chars.${i}.kana`,30,'よみがな')}${inp(`chars.${i}.age`,6,'年齢')}</div>
+    ${txt(`chars.${i}.detail`,280,i===0?'性格・目的・弱点・秘密など':'主人公との関係・役割など',5)}${refL(`chars.${i}`)}</div>`).join('')
+  +(a.length<5?`<button class="add" data-add="chars">＋キャラクターを追加<small>${a.length}/5</small></button>`:'');
+}
+const fmtSec=()=>sec('掲載形式','',seg('format',['連載','読切']));
+const seg=(p,arr)=>`<div class="seg" role="radiogroup">${arr.map(v=>`<button role="radio" aria-checked="${get(p)===v}" data-set="${p}|${v}">${v}</button>`).join('')}</div>`;
+const authSec=()=>sec('作家情報','両方のタブ共通です',`<div class="grid2"><div><span class="lab">作家名</span>${inp('author',40,'ペンネーム')}</div><div><span class="lab">メールアドレス</span><div class="f"><input type="email" inputmode="email" autocomplete="email" data-p="email" maxlength="100" value="${esc(get('email'))}" placeholder="name@example.com" style="padding-right:12px"></div></div><div><span class="lab">電話番号</span><div class="f"><input type="tel" inputmode="tel" autocomplete="tel" data-p="tel" maxlength="15" value="${esc(get('tel'))}" placeholder="090-0000-0000">${cnt('tel',15)}</div></div></div>`);
+const refL=P=>`<span class="lab">既存作品のリファレンスキャラクター<small>（3人まで）</small></span>${list(P+'.refs',3,20,['例：〇〇（作品名）の△△'],'リファレンス')}`;
+const labSec=()=>sec('想定レーベル','持ち込み・提案を想定している編集部や出版社',list('labels',2,0,['例：週刊〇〇編集部','例：〇〇コミックス（Web連載）'],'レーベル'));
+function cChars(){
+  const a=K().c.chars;
+  return a.map((c,i)=>{const P='c.chars.'+i;return `<div class="ch${c.tags.includes('主人公')?' hero':''}"><div class="chh"><span class="dela">キャラ${i+1}</span><span class="sp"></span>${i>=2?`<button class="x" data-del="c.chars.${i}" aria-label="キャラ${i+1}を消す">×</button>`:''}</div>
+    <div class="chips">${TAGS.map(t=>`<button class="chip" aria-pressed="${c.tags.includes(t)}" data-tag="${i}|${t}">${c.tags.includes(t)?'✓ ':''}${t}</button>`).join('')}</div>
+    <div class="cg">${inp(P+'.name',20,'名前')}${inp(P+'.kana',30,'ふりがな')}${inp(P+'.age',6,'年齢')}</div>
+    <div class="grid2"><div><span class="lab">容姿</span>${list(P+'.look',5,15,['例：長身','例：褐色肌','例：糸目'],'容姿')}</div>
+    <div><span class="lab">性格</span>${list(P+'.pers',5,15,['例：寡黙','例：穏やか'],'性格')}</div></div>
+    <span class="lab">詳細</span>${txt(P+'.detail',500,'属性、過去などの予備情報',5)}
+    <div class="g3"><div><span class="lab">一人称</span>${list(P+'.fp',2,10,['例：俺'],'一人称')}</div>
+    <div><span class="lab">二人称<small>（相方以外）</small></span>${list(P+'.sp',2,10,['例：お前'],'二人称')}</div>
+    <div><span class="lab">相手の呼び方</span>${list(P+'.call',2,10,['例：先輩'],'呼び方')}</div></div>${refL(P)}</div>`}).join('')
+  +(a.length<6?`<button class="add" data-add="c.chars">＋キャラクターを追加<small>${a.length}/6</small></button>`:'');
+}
+function cMobs(){
+  const a=K().c.mobs;
+  return a.map((m,i)=>`<div class="ch">${a.length>1?`<div class="chh"><span class="sp"></span><button class="x" data-del="c.mobs.${i}" aria-label="${i+1}つ目を消す">×</button></div>`:''}
+    <div class="grid2">${inp('c.mobs.'+i+'.name',20,'名前')}${inp('c.mobs.'+i+'.kana',30,'よみがな')}</div>${txt('c.mobs.'+i+'.detail',120,'役割・主人公との関係など',2)}</div>`).join('')
+  
+}
+function cParts(){
+  const a=K().c.parts;
+  return a.map((e,i)=>`<div class="ep pt"><span class="epn">第${i+1}部</span>${txt('c.parts.'+i+'.t',150,i===0?'例：主人公と相棒の出会い。事件が起き、二人で動き出すまで':'このパートで描く展開',3)}<div class="pgw"><label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.parts.${i}.p" value="${esc(e.p)}" aria-label="第${i+1}部のページ数"><span>P</span></label><button class="hrt" data-hrt="${i}" aria-pressed="${e.h==='1'}" aria-label="第${i+1}部のページ数にハートを付ける" title="PDFでページ数にハートを付けます">${HEART(18,16,'currentColor')}</button></div>${i>=3&&i===a.length-1?`<button class="x" data-del="c.parts.${i}" aria-label="第${i+1}部を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+  +(a.length<10?`<button class="add" data-add="c.parts">＋部を追加<small>${a.length}/10</small></button>`:'')
+  +`<div class="sum" id="ptsum">${ptSum()}</div>`;
+}
+function ptStat(parts){const pg=parts.map(x=>parseInt(x.p)||0),tot=pg.reduce((s,v)=>s+v,0),hs=parts.reduce((s,x,i)=>s+(x.h==='1'?pg[i]:0),0);return {pg,tot,hs,any:parts.some(x=>x.h==='1'),pct:tot?Math.round(hs/tot*1000)/10:0}}
+function ptSum(){const S=ptStat(K().c.parts);return `<div class="tot"><span>全${S.pg.length}部 合計</span><span class="tr">${S.any?`<em class="hpc">${HEART(16,14,'currentColor')} 小計 ${S.hs}P／全体の${S.pct}%</em>`:''}<b>${S.tot}P</b></span></div>`}
+const epUnit=()=>{const u=K().c.epU;return u==='5'?5:u==='6'?6:0};
+const epGroups=(n,u)=>{const o=[];if(u)for(let s=0;s<n;s+=u)o.push([s,Math.min(s+u,n)]);return o};
+const epRange=(s,e)=>e-s>1?`${s+1}〜${e}話`:`${e}話`;
+function cEps(){
+  const a=K().c.eps;
+  const u=K().c.epU;
+  return `<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-epu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-epu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`+a.map((e,i)=>`<div class="ep"><span class="epn">${i+1}話</span>${txt('c.eps.'+i+'.t',100,i===0?'例：主人公と相棒が最悪の出会い。互いの秘密に気づかないまま、店を賭けた勝負が始まる':'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.eps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}話のページ数"><span>P</span></label>${i>=5&&i===a.length-1?`<button class="x" data-del="c.eps.${i}" aria-label="${i+1}話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+  +(a.length<30?`<button class="add" data-add="c.eps">＋話を追加<small>${a.length}/30</small></button>`:'')
+  +`<div class="sum" id="epsum">${epSum()}</div>`;
+}
+function epSum(){
+  const e=K().c.eps,n=e.length,pg=e.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),u=epUnit(),o=[];
+  epGroups(n,u).forEach(([s,t])=>o.push(`<div><span>${epRange(s,t)}</span><b>${sm(pg.slice(s,t))}P</b></div>`));
+  o.push(`<div class="tot"><span>全${n}話 合計</span><b>${sm(pg)}P</b></div>`);
+  return o.join('')+(u?'':'<p class="hint" style="margin:6px 0 0">上の「5話ごと」「6話ごと」にチェックすると小計が出ます</p>');
+}
+function renderC(){
+  const k=K();
+  $('p2').innerHTML=authSec()+labSec()+fmtSec()
+  +sec('タイトル案','',`<span class="lab">タイトル</span>${inp('c.title',30,'例：恋はスパイスより辛い')}<span class="lab">副題</span><div class="row sub"><span>〜</span>${inp('c.subtitle',30,'例：となりの厨房の天敵')}<span>〜</span></div><span class="lab">ジャンル</span><div class="f"><select class="sel" data-p="c.genre" aria-label="ジャンル"><option value="">分類を選ぶ</option>${GEN.map(g=>`<option${k.c.genre===g?' selected':''}>${g}</option>`).join('')}</select></div>`)
+  +sec('メインキャラクター','主人公・ヒーロー・ヒロインなどのラベルを貼れます（複数可）',cChars())
+  +sec('比較的重要なモブ','',cMobs())
+  +sec('その他に等しいモブ','',list('c.extras',1,30,['例：クラスメイトA'],'モブ'))
+  +sec('舞台','世界設定',`<div class="grid2"><div><span class="lab">時代</span><div class="f">${opt('c.when',['現代','過去','未来'])}</div></div><div><span class="lab">場所</span><div style="margin-top:8px">${seg('c.where',['日本','日本以外'])}</div></div></div><span class="lab">世界設定</span>${inp('c.place',30,'例：架空の学園都市')}`)
+  +sec('おおまかなあらすじ','',txt('c.synopsis',800,'',10))
+  +(k.format==='読切'?sec('台割構成','読切のページ配分。各パートの展開を簡潔に（150字）。右にページ数、その下の♥でPDFのページ数にハートが付きます',cParts()):sec('話数構成','各話で消化する課題や展開を簡潔に（100字）。右にページ数',cEps()))
+  +sec('作品メモ','',txt('c.memo',240,'',4));
+}
+const opt=(p,arr)=>`<select class="sel" data-p="${p}">${arr.map(o=>`<option${get(p)===o?' selected':''}>${o}</option>`).join('')}</select>`;
+
+function render(){
+  const k=K();
+  $('form').innerHTML=
+   authSec()+labSec()
+  +fmtSec()
+  +sec('企画概要','ひと目で「オッ！」と食い付くフックのある言葉で、短く',txt('overview',200,'例：余命1年の天才料理人が、異世界の食堂で「最後の一皿」を探す',3))
+  +sec('タイトル案','',list('titles',3,40,['タイトル案'],'タイトル案'))
+  +sec('キャッチコピー','単行本の帯に載る文言のつもりで',txt('catch',80,'例：その一皿で、世界の運命が変わる。',2))
+  +sec('作品のウリ','取引先に売り込むための商品価値',txt('selling',300,'例：飯テロ×タイムリミット／1話完結で読みやすい／アニメ化で映える料理シーン',4))
+  +sec('連載中想定読者','連載を追いかけてくれる層。レバーを左右に動かして男女比を調整',gauge('serial'))
+  +sec('販売時想定購入者','単行本・合冊版が出たときに買ってくれそうな層',gauge('buyer'))
+  +sec('読者履修済み想定作品','今作の読者が好きそうな作品（漫画以外も可）',list('works',6,0,['作品名'],'作品'))
+  +sec('企画詳細','',
+     `<div class="grid2"><div><span class="lab"><em>いつ</em></span><div class="f">${opt('when',['現代','過去','未来'])}</div></div>
+      <div><span class="lab"><em>どこで</em></span><div class="row" style="margin-top:8px"><div style="flex:none;width:120px">${opt('whereSel',['日本','日本以外'])}</div>${inp('where',15,'例：港町の商店街')}</div></div></div>
+      <span class="lab"><em>誰が</em></span>${inp('who',15,'例：味覚を失った料理人')}
+      <span class="lab"><em>なんのために</em></span>${list('why',1,25,['例：失った味覚を取り戻すため'],'目的')}
+      <span class="lab"><em>なにをしたか</em></span>${list('what',1,25,['例：100人の客に料理を振る舞う'],'行動')}
+      <span class="lab"><em>予備情報</em></span>${inp('yobi',25,'例：舞台は実在の下町商店街がモデル')}`)
+  +sec('テーマ・ジャンル','',
+     `<div class="grid2"><div><span class="lab">大テーマ<span class="hint" style="font-weight:400"> 完結まで貫く</span></span>${inp('big',8,'例：赦し')}</div>
+      <div><span class="lab">小テーマ<span class="hint" style="font-weight:400"> 飽きさせない仕掛け</span></span>${inp('small',8,'例：師弟の継承')}</div></div>
+      <span class="lab">ジャンル</span><div class="row li"><span class="num">1</span><div class="f" style="margin-top:0"><select class="sel" data-p="genreCat" aria-label="ジャンル1（分類）"><option value="">分類を選ぶ</option>${GEN.map(g=>`<option${k.genreCat===g?' selected':''}>${g}</option>`).join('')}</select></div></div>${list('genres',2,5,['例：グルメ','例：異世界'],'ジャンル',1)}`)
+  +sec('キャラクター','いちばん上のキャラが主人公になります',chars())
+  +sec('あらすじ','1話目のプロットの雰囲気で、簡潔に',txt('synopsis',400,'',8))
+  ;
+  renderC();
+  if(curTab==='rel')renderRel();
+}
+function renderPick(){
+  $('pick').innerHTML=ids().map(id=>`<option value="${id}"${id===cur?' selected':''}>${esc(nameOf(store[id]))}</option>`).join('');
+}
+
+/* ---- 入力 ---- */
+const form=document.querySelector('main');
+form.addEventListener('input',e=>{
+  const el=e.target,p=el.dataset.p;if(!p)return;
+  let v=el.value;
+  if(el.type==='range'||/\.(min|max)$/.test(p))v=+v;
+  set(p,v);
+  const c=form.querySelector(`[data-c="${p}"]`);
+  if(c){const n=len(v),m=+c.dataset.m;c.textContent=n+'/'+m;c.classList.toggle('full',n>=m)}
+  if(el.type==='range'){const g=p.split('.')[0];form.querySelector(`[data-gm="${g}"]`).textContent=v+'%';form.querySelector(`[data-gw="${g}"]`).textContent=(100-v)+'%';form.querySelector(`[data-gf="${g}"]`).style.width=v+'%'}
+  if(/\.(min|max)$/.test(p)){const g=K()[p.split('.')[0]];if(g.min>g.max){if(p.endsWith('min'))g.max=g.min;else g.min=g.max;render()}}
+  if(/^c\.eps\.\d+\.p$/.test(p))$('epsum').innerHTML=epSum();
+  if(/^c\.parts\.\d+\.p$/.test(p))$('ptsum').innerHTML=ptSum();
+  if(p.startsWith('titles')||p==='c.title'|/^c\.chars\.\d+\.name$/.test(p))renderPick();
+  touch();
+});
+form.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const k=K();
+  if(b.dataset.add){const key=b.dataset.add,a=get(key);a.push(NEW[key]?NEW[key]():'');render();const n=a.length-1;form.querySelector(`[data-p="${key}.${n}"],[data-p^="${key}.${n}."]`)?.focus()}
+  else if(b.dataset.del){const d=b.dataset.del,j=d.lastIndexOf('.');get(d.slice(0,j)).splice(+d.slice(j+1),1);render()}
+  else if(b.dataset.up){const i=+b.dataset.up;[k.chars[i-1],k.chars[i]]=[k.chars[i],k.chars[i-1]];render()}
+  else if(b.dataset.set){const [p,v]=b.dataset.set.split('|');set(p,get(p)===v?'':v);render()}
+  else if(b.dataset.tag){const [i,t]=b.dataset.tag.split('|'),a=k.c.chars[+i].tags,x=a.indexOf(t);x<0?a.push(t):a.splice(x,1);render()}
+  else if(b.dataset.rst){k[b.dataset.rst].male=50;render()}
+  else if(b.dataset.hrt){const e=k.c.parts[+b.dataset.hrt];if(!e)return;e.h=e.h==='1'?'':'1';b.setAttribute('aria-pressed',e.h==='1');$('ptsum').innerHTML=ptSum()}
+  else return;
+  renderPick();touch();
+});
+
+form.addEventListener('change',e=>{const u=e.target.dataset&&e.target.dataset.epu;if(!u)return;K().c.epU=e.target.checked?u:'';render();form.querySelector(`[data-epu="${u}"]`)?.focus();touch()});
+/* ---- 保存 ---- */
+let tm=null,chain=Promise.resolve();
+const stat=t=>$('stat').textContent=t;
+function touch(){store[cur].updated=Date.now();stat('保存中…');clearTimeout(tm);tm=setTimeout(saveNow,600)}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+function saveNow(){
+  saveLocal();
+  if(!DB){stat('この端末に保存しました');return}
+  const p=store[cur],data=JSON.parse(JSON.stringify(p));
+  chain=chain.then(()=>DB.doc(p.id).set(data)).then(()=>stat('クラウドに保存しました（自分だけが見られます）')).catch(()=>stat('この端末に保存しました（クラウド保存に失敗）'));
+}
+function switchTo(id){cur=id;render();renderPick();window.scrollTo({top:0})}
+$('pick').addEventListener('change',e=>switchTo(e.target.value));
+$('newP').addEventListener('click',()=>{const o=K(),id=make();store[id].k.author=o.author;store[id].k.email=o.email;store[id].k.tel=o.tel;store[id].updated=Date.now();cur=id;touch();switchTo(id)});
+$('dupP').addEventListener('click',()=>{const k=JSON.parse(JSON.stringify(K()));if(k.titles[0])k.titles[0]+='（コピー）';else k.titles[0]='無題の企画（コピー）';const id=make(k);cur=id;touch();switchTo(id)});
+const del=$('delP');let armT=null;
+del.addEventListener('click',()=>{
+  if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='本当に削除？';clearTimeout(armT);armT=setTimeout(()=>{del.classList.remove('arm');del.textContent='削除'},3000);return}
+  clearTimeout(armT);del.classList.remove('arm');del.textContent='削除';
+  const id=cur;delete store[id];if(DB)chain=chain.then(()=>DB.doc(id).delete()).catch(()=>{});
+  saveLocal();switchTo(ids()[0]||make());stat('削除しました');
+});
+
+/* ---- 書き出し ---- */
+function toText(){
+  if(curTab==='p2')return toTextC();
+  if(curTab==='rel')return toTextR();
+  const k=K(),L=[],h=t=>L.push('','■'+t),f=a=>a.filter(s=>String(s).trim());
+  const rd=g=>`男性${g.male}%／女性${100-g.male}%　${g.min}〜${g.max}${g.max==80?'+':''}才`;
+  L.push('【漫画原案企画書（企画型）】');
+  if(k.author)L.push('作家名：'+k.author);if(k.email)L.push('メール：'+k.email);if(k.tel)L.push('電話番号：'+k.tel);
+  h('想定レーベル');f(k.labels).forEach(s=>L.push('・'+s));
+  h('掲載形式');L.push(k.format);
+  h('企画概要');L.push(k.overview);
+  h('タイトル案');f(k.titles).forEach((s,i)=>L.push(`${i+1}. ${s}`));
+  h('キャッチコピー');L.push(k.catch);
+  h('作品のウリ');L.push(k.selling);
+  h('連載中想定読者');L.push(rd(k.serial));
+  h('販売時想定購入者');L.push(rd(k.buyer));
+  h('読者履修済み想定作品');f(k.works).forEach(s=>L.push('・'+s));
+  h('企画詳細');L.push('いつ：'+k.when,'どこで：'+k.whereSel+(k.where?'／'+k.where:''),'誰が：'+k.who);
+  f(k.why).forEach(s=>L.push('なんのために：'+s));f(k.what).forEach(s=>L.push('なにをしたか：'+s));if(k.yobi.trim())L.push('予備情報：'+k.yobi);
+  h('大テーマ');L.push(k.big);h('小テーマ');L.push(k.small);
+  h('ジャンル');L.push(f([k.genreCat,...k.genres]).join('／'));
+  h('キャラクター');k.chars.forEach((c,i)=>{if(!(c.name||c.detail))return;L.push(`${i===0?'【主人公】':'・'}${c.name}${c.kana?'（'+c.kana+'）':''}${c.age?'　'+c.age+(/才|歳/.test(c.age)?'':'才'):''}`);if(c.detail)L.push(c.detail);if(f(c.refs||[]).length)L.push('リファレンス：'+f(c.refs).join('、'))});
+  h('あらすじ');L.push(k.synopsis);
+  return L.join('\n').trim()+'\n';
+}
+function toTextC(){
+  const k=K(),c=k.c,L=[],h=t=>L.push('','■'+t),f=a=>a.filter(s=>String(s).trim());
+  L.push('【漫画原案企画書（キャラ型）】');
+  if(k.author)L.push('作家名：'+k.author);if(k.email)L.push('メール：'+k.email);if(k.tel)L.push('電話番号：'+k.tel);
+  h('想定レーベル');f(k.labels).forEach(s=>L.push('・'+s));
+  h('掲載形式');L.push(k.format);
+  h('タイトル案');if(c.title)L.push(c.title);if(c.subtitle)L.push('〜'+c.subtitle+'〜');
+  h('ジャンル');L.push(c.genre);
+  h('メインキャラクター');c.chars.forEach((x,i)=>{L.push('',`◆${x.tags.length?'【'+x.tags.join('・')+'】':'キャラ'+(i+1)} ${x.name}${x.kana?'（'+x.kana+'）':''}${x.age?'　'+x.age+(/才|歳/.test(x.age)?'':'才'):''}`);
+    if(f(x.look).length)L.push('容姿：'+f(x.look).join('、'));if(f(x.pers).length)L.push('性格：'+f(x.pers).join('、'));if(x.detail)L.push('詳細：'+x.detail);
+    L.push(`一人称：${f(x.fp).join('、')}　二人称（相方以外）：${f(x.sp).join('、')}　相手の呼び方：${f(x.call).join('、')}`);if(f(x.refs||[]).length)L.push('リファレンス：'+f(x.refs).join('、'))});
+  h('比較的重要なモブ');c.mobs.forEach(m=>{if(m.name||m.detail)L.push(`・${m.name}${m.kana?'（'+m.kana+'）':''}${m.detail?'：'+m.detail:''}`)});
+  h('その他に等しいモブ');f(c.extras).forEach(s=>L.push('・'+s));
+  h('舞台');L.push([c.when,c.where,c.place].filter(Boolean).join('／'));
+  h('おおまかなあらすじ');L.push(c.synopsis);
+  if(k.format==='読切'){h('台割構成');const S=ptStat(c.parts);c.parts.forEach((e,i)=>L.push(`第${i+1}部（${S.pg[i]}P${e.h==='1'?'♥':''}）：${e.t}`));L.push(`全${c.parts.length}部 合計${S.tot}P`+(S.any?`（♥小計${S.hs}P／全体の${S.pct}%）`:''))}else{
+  h('話数構成');c.eps.forEach((e,i)=>L.push(`${i+1}話（${parseInt(e.p)||0}P）：${e.t}`));
+  {const pg=c.eps.map(e=>parseInt(e.p)||0),n=pg.length,sm=a=>a.reduce((s,v)=>s+v,0);epGroups(n,epUnit()).forEach(([s,t])=>L.push(`${epRange(s,t)} 計${sm(pg.slice(s,t))}P`));L.push(`全${n}話 合計${sm(pg)}P`)}}
+  h('作品メモ');L.push(c.memo);
+  return L.join('\n').trim()+'\n';
+}
+$('expP').addEventListener('click',()=>{$('outT').value=toText();$('dstat').textContent='';$('ov').hidden=false;$('cpy').focus()});
+$('cls').addEventListener('click',()=>{$('ov').hidden=true});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').hidden=true});
+$('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('outT').value);$('dstat').textContent='コピーしました'}catch(e){$('outT').select();$('dstat').textContent='選択しました。長押し／Ctrl+Cでコピーしてください'}});
+const expName=()=>{const c=K().c;return (curTab==='p2'&&c.title.trim())?c.title.trim():nameOf(store[cur])};
+const fname=ext=>expName().replace(/[\\/:*?"<>|&#']/g,'').slice(0,60)+'_'+(curTab==='p2'?'キャラ型':curTab==='rel'?'相関図':'企画型')+'【企画書】.'+ext;
+const ERR={declined:'保存をキャンセルしました',host_unavailable:'このアプリでは保存できません。ブラウザかパソコンで開いてください',rate_limited:'少し待ってからもう一度押してください'};
+async function save(ext,data){try{await dl.save({filename:fname(ext),data});stat('保存しました：'+fname(ext))}catch(e){stat(ERR[e&&e.code]||'保存できませんでした')}}
+$('txtP').addEventListener('click',()=>{if(dl)save('txt',toText())});
+/* PDF: 印刷用レイアウトをA4に組んで画像化 */
+const lib=src=>new Promise((ok,ng)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ng;document.head.appendChild(t)});
+const NIL='<span class="nil">—</span>';
+const V=s=>String(s??'').trim()?esc(String(s).trim()):NIL;
+const FL=a=>(a||[]).filter(x=>String(x).trim());
+const J=(a,sep)=>FL(a).length?FL(a).map(esc).join(sep):NIL;
+const ymd=()=>{const d=new Date();return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
+const box=(l,c,np)=>`<div class="sh-b"><div class="sh-l">${l}</div><div class="sh-c${np?' np':''}">${c}</div></div>`;
+const row=(cols,html,cl)=>`<div class="sh-row ${cl||''}" style="grid-template-columns:${cols}">${html}</div>`;
+const age=a=>String(a||'').trim()?esc(a)+(/[才歳?？不明齢]/.test(a)?'':'才'):'';
+function head(typ,title,sub,alt,k,extra){
+  return `<div class="sh-h"><div class="sh-tone"></div><div class="sh-hl"><div class="sh-tags"><span class="sh-tag r">${typ}</span>${k.format?`<span class="sh-tag">${esc(k.format)}</span>`:''}${extra||''}</div>
+  <div class="sh-title">${String(title||'').trim()?esc(title):'（タイトル未定）'}</div>${sub}${alt}</div>
+  <div class="sh-hr"><table class="sh-meta"><tr><th>作家名</th><td>${V(k.author)}</td></tr><tr><th>メール</th><td>${V(k.email)}</td></tr><tr><th>電話番号</th><td>${V(k.tel)}</td></tr><tr><th>想定レーベル</th><td>${J(k.labels,'<br>')}</td></tr><tr><th>作成日</th><td>${ymd()}</td></tr></table></div></div>`;
+}
+const foot=t=>`<div class="sh-f"><span><b>漫画 原案企画書</b>　${esc(t)}</span><span>CONFIDENTIAL</span></div>`;
+function gaugeP(l,g){const m=g.male,w=100-m;return `<div class="sh-g"><div class="sh-gl"><b>${l}</b><span>${g.min}〜${g.max}${g.max==80?'+':''}才</span></div><div class="sh-gb"><i style="width:${m}%">${m>=16?'男性 '+m+'%':''}</i><em>${w>=16?'女性 '+w+'%':''}</em></div></div>`}
+function sheetK(){
+  const k=K(),t=FL(k.titles);
+  const genre=[k.genreCat,...FL(k.genres)].filter(Boolean);
+  const chars=k.chars.filter(c=>c.name.trim()||c.detail.trim());
+  return head('企画型',t[0],'',t.length>1?`<div class="sh-alt">別案：${t.slice(1).map(esc).join('　／　')}</div>`:'',k,genre.length?`<span class="sh-tag">${genre.map(esc).join(' × ')}</span>`:'')
+  +(k.catch.trim()?`<div class="sh-catch">${esc(k.catch)}</div>`:'')
+  +`<div class="sh-body">`
+  +row('minmax(0,1.6fr) minmax(0,1fr)',box('企画概要',V(k.overview))+box('テーマ',`<table class="sh-t" style="margin:-6px -10px -8px;width:calc(100% + 20px)"><tr><th style="border-top:0;width:82px">大テーマ</th><td style="border-top:0">${V(k.big)}</td></tr><tr><th>小テーマ</th><td>${V(k.small)}</td></tr></table>`))
+  +row('minmax(0,1fr)',box('作品のウリ',V(k.selling)))
+  +row('minmax(0,1fr) minmax(0,1fr)',box('想定読者',gaugeP('連載中に追いかける層',k.serial)+gaugeP('単行本を買う層',k.buyer))+box('読者履修済み想定作品',FL(k.works).length?`<ul class="sh-list">${FL(k.works).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:NIL))
+  +row('minmax(0,1fr)',box('企画詳細',`<table class="sh-t"><tr><th style="border-top:0;width:96px">いつ</th><td style="border-top:0">${V(k.when)}</td><th style="border-top:0;width:70px">どこで</th><td style="border-top:0">${esc(k.whereSel)}${k.where.trim()?'／'+esc(k.where):''}</td></tr>
+     <tr><th>誰が</th><td colspan="3">${V(k.who)}</td></tr><tr><th>なんのために</th><td colspan="3">${J(k.why,'<br>')}</td></tr><tr><th>なにをしたか</th><td colspan="3">${J(k.what,'<br>')}</td></tr><tr><th>予備情報</th><td colspan="3">${V(k.yobi)}</td></tr></table>`,1))
+  +row('minmax(0,1fr)',box('キャラクター',`<table class="sh-t"><thead><tr><th style="width:150px">名前</th><th style="width:56px">年齢</th><th>詳細</th></tr></thead>${chars.length?chars.map(c=>`<tr><td>${k.chars.indexOf(c)===0?'<span class="sh-role">主人公</span><br>':''}<b>${V(c.name)}</b>${c.kana.trim()?`<br><span style="font-size:.88em;color:#555">${esc(c.kana)}</span>`:''}</td><td>${age(c.age)||NIL}</td><td>${V(c.detail)}${FL(c.refs).length?`<div style="margin-top:3px;font-size:.9em"><b>リファレンス：</b>${FL(c.refs).map(esc).join('、')}</div>`:''}</td></tr>`).join(''):`<tr><td colspan="3">${NIL}</td></tr>`}</table>`,1))
+  +row('minmax(0,1fr)',box('あらすじ',`<div class="sh-big">${V(k.synopsis)}</div>`),'grow sh-syn mv')
+  +`</div>`+foot(t[0]||'');
+}
+function sheetC(){
+  const k=K(),c=k.c,n=c.chars.length;
+  const card=x=>`<div class="sh-cc"><div class="sh-cch${x.tags.includes('主人公')?' hero':''}">${x.tags.map(t=>`<span class="sh-role">${esc(t)}</span>`).join('')}<div class="sh-cn">${V(x.name)}</div><div class="sh-ck">${esc(x.kana)}${x.kana.trim()&&x.age.trim()?'　':''}${age(x.age)}</div></div>
+    <table class="sh-t"><tr><th style="border-top:0">容姿</th><td style="border-top:0">${J(x.look,'、')}</td></tr><tr><th>性格</th><td>${J(x.pers,'、')}</td></tr></table><table class="sh-t sh-3"><tr><td><small>一人称</small>${J(x.fp,'、')}</td><td><small>二人称</small>${J(x.sp,'、')}</td><td><small>呼び方</small>${J(x.call,'、')}</td></tr></table><table class="sh-t sh-3"><tr><td><small>既存作品のリファレンスキャラクター</small>${J(x.refs,'、')}</td></tr></table>
+    <div class="sh-cd">${V(x.detail)}</div></div>`;
+  const pg=c.eps.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),m=pg.length;
+  let sub='';epGroups(m,epUnit()).forEach(([s,t])=>{sub+=`<tr><th>小計</th><td>${epRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
+  const PS=ptStat(c.parts),ppg=PS.pg;
+  const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':NIL;return e.h==='1'?`<span class="sh-hp">${HEART(36,32,'#ffb8c6')}<b>${t}</b></span>`:t};
+  const parts=`<table class="sh-t sheps pts">${c.parts.map((e,i)=>`<tr><th${i?'':' style="border-top:0"'}>第${i+1}部</th><td${i?'':' style="border-top:0"'}>${V(e.t)}</td><td class="p"${i?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}<tfoot><tr class="tot"><th>合計</th><td>全${ppg.length}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot></table>`;
+  const eps=`<table class="sh-t sheps">${c.eps.map((e,i)=>`<tr><th${i?'':' style="border-top:0"'}>${i+1}話</th><td${i?'':' style="border-top:0"'}>${V(e.t)}</td><td class="p"${i?'':' style="border-top:0"'}>${pg[i]?pg[i]+'P':NIL}</td></tr>`).join('')}<tfoot>${sub}<tr class="tot"><th>合計</th><td>全${m}話</td><td class="p">${sm(pg)}P</td></tr></tfoot></table>`;
+  const mobs=c.mobs.filter(x=>x.name.trim()||x.detail.trim());
+  return head('キャラ型',c.title,c.subtitle.trim()?`<div class="sh-sub">〜${esc(c.subtitle)}〜</div>`:'','',k,c.genre?`<span class="sh-tag">${esc(c.genre)}</span>`:'')
+  +`<div class="sh-body">`
+  +(()=>{const cols=n<=3?n:n===4?2:3;let h='';for(let i=0;i<n;i+=cols)h+=row(`repeat(${cols},minmax(0,1fr))`,c.chars.slice(i,i+cols).map(card).join(''),'grow');return h})()
+  +row('minmax(0,1fr) minmax(0,1.5fr)',box('舞台',`<table class="sh-t"><tr><th style="border-top:0;width:66px">時代</th><td style="border-top:0">${V(c.when)}</td></tr><tr><th>場所</th><td>${V(c.where)}</td></tr><tr><th>世界設定</th><td>${V(c.place)}</td></tr></table>`,1)
+     +box('サブキャラクター',`<table class="sh-t">${mobs.map((x,i)=>`<tr><th style="width:110px;${i?'':'border-top:0'}">${V(x.name)}${x.kana.trim()?`<br><span style="font-weight:400;font-size:.9em">${esc(x.kana)}</span>`:''}</th><td${i?'':' style="border-top:0"'}>${V(x.detail)}</td></tr>`).join('')}<tr><th style="width:110px${mobs.length?'':';border-top:0'}">その他</th><td${mobs.length?'':' style="border-top:0"'}>${J(c.extras,'、')}</td></tr></table>`,1),'eqh')
+  +row('minmax(0,1fr)',box('おおまかなあらすじ',V(c.synopsis)),'grow sh-syn')
+  +row('minmax(0,1fr)',k.format==='読切'?box('台割構成',parts,1):box('話数構成',eps,1),'mv')
+  +row('minmax(0,1fr)',box('作品メモ',V(c.memo)),'mv')
+  +`</div>`+foot(c.title||nameOf(store[cur]));
+}
+async function makePDF(){
+  if(!window.html2canvas||!window.jspdf)await Promise.all([lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+  const host=document.createElement('div');host.className='pdfhost';document.body.appendChild(host);
+  const mk=html=>{const d=document.createElement('div');d.className='sheet';d.innerHTML=html;host.appendChild(d);return d};
+  if(curTab==='rel'){const im=await relImage();const sh=mk(sheetR(im));try{await document.fonts.ready;await new Promise(r=>setTimeout(r,150))}catch(e){}const cv=await html2canvas(sh,{scale:2,backgroundColor:'#ffffff',logging:false});const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});const H=Math.min(sh.scrollHeight,1123);pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,H*210/794);host.remove();return pdf.output('blob')}
+  const sh=mk(curTab==='p2'?sheetC():sheetK());
+  try{await document.fonts.ready;await new Promise(r=>setTimeout(r,150));await document.fonts.ready}catch(e){}
+  const A4=1123,S=2,sheets=[sh];
+  /* 2ページ目からの見出し：タイトルは1行に収まる大きさまで縮め、副題は2行目にタイトルの半分の大きさで入れる */
+  const typ=curTab==='p2'?'キャラ型':'企画型',ttl=sh.querySelector('.sh-title').textContent,subT=sh.querySelector('.sh-sub')?.textContent.trim()||'';
+  const hd2=()=>`<div class="sh-h2"><span class="sh-tag r">${typ}</span><div class="sh-h2t"><b>${esc(ttl)}</b>${subT?`<i>${esc(subT)}</i>`:''}</div><span class="sh-cont">00 / 00</span></div>`;
+  const fitH2=el=>{const b=el.querySelector('.sh-h2t b'),i=el.querySelector('.sh-h2t i');let f=20;b.style.fontSize=f+'px';
+    while(f>8&&b.scrollWidth>b.clientWidth+.5){f-=.5;b.style.fontSize=f+'px'}
+    if(i){let g=f/2;i.style.fontSize=g+'px';while(g>5&&i.scrollWidth>i.clientWidth+.5){g-=.5;i.style.fontSize=g+'px'}}};
+  const hs=mk(hd2());fitH2(hs);hs.style.minHeight='0';const HH=hs.querySelector('.sh-h2').offsetHeight;
+  const planSheet=one=>{
+    const H=one.scrollHeight,fits=H<=A4+2,top=one.getBoundingClientRect().top;
+    /* 切れ目にしてよいのは「段」の頭と、1列だけの段にある表の行（見出し行と1行目は除く） */
+    const safe=[...one.querySelectorAll('.sh-row,.sh-catch')].map(e=>[e,6]);
+    one.querySelectorAll('.sh-row').forEach(row=>{if(getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length!==1)return;
+      row.querySelectorAll('.sh-t tbody tr, .sh-t > tr').forEach(tr=>{if(tr.parentElement.tagName!=='THEAD'&&tr.previousElementSibling)safe.push([tr,1])});
+      row.querySelectorAll('.sh-t tfoot tr').forEach(tr=>safe.push([tr,1]))});
+    const cuts=[...new Set(safe.map(([e,o])=>Math.round(e.getBoundingClientRect().top-top-o)))].filter(y=>y>0).sort((a,b)=>a-b);cuts.push(H);
+    const parts=[];let s=0,first=true;
+    while(s<H-1){const pad=first?0:HH+16,lim=s+A4-pad-24;if(!first&&H-s<70)break;let e=fits?H:(cuts.filter(y=>y>s+40&&y<=lim).pop()||Math.min(lim,H)),soft=false;
+      /* 次の切れ目まで1ページに入りきらない大きな項目が続くときは、このページを空けずに埋めて途中で分ける */
+      if(!fits){const nx=cuts.find(y=>y>e);if(e-s<(lim-s)*0.5&&nx!==undefined&&nx-e>A4-HH-40){e=Math.min(lim,H);soft=true}else if(!cuts.includes(e))soft=true}
+      if(H-e<70&&H-s<=A4-pad){e=H;soft=false}
+      parts.push({s,h:Math.min(e-s,A4),pad,first,soft});s=e;first=false}
+    return parts;
+  };
+  /* 相関図を付ける場合は、最後の項目として足しておく */
+  const body0=sh.querySelector('.sh-body');
+  if($('relInc')?.checked&&isPC()&&relMade()){
+    const img=await relImage();body0.insertAdjacentHTML('beforeend',relBlock(img));
+    try{await body0.lastElementChild.querySelector('img').decode()}catch(e){}
+  }
+  /* 1枚に収まらないときは、項目のまとまりを上から順に詰めていく。
+     そのページに入りきる項目は分けずに置き、入りきらない項目は丸ごと次のページへ送る。
+     1ページより大きい項目だけは、あとで表の行の区切りで分ける。文字は縮めない。 */
+  if(sh.scrollHeight>A4+2){
+    sh.querySelector('.sh-h')?.classList.add('haspg');
+    const blocks=[...body0.children];blocks.forEach(b=>b.remove());
+    let cur=sh;
+    for(const b of blocks){
+      let body=cur.querySelector('.sh-body');const big=cur.scrollHeight>A4+2,before=big?planSheet(cur).length:1;body.appendChild(b);
+      /* 1ページより大きい項目のあとでも、最後のページの空きに入るならそのまま続けて置く */
+      if(big&&planSheet(cur).length===before)continue;
+      /* 表の行で分けられる大きな項目（1ページの半分以上）は、次のページへ送らずその場から続けて分ける */
+      const rowSplit=b.querySelectorAll('.sh-t tr').length>3&&getComputedStyle(b).gridTemplateColumns.trim().split(/\s+/).length===1&&b.offsetHeight>A4*0.45;
+      if(cur.scrollHeight>A4+2&&body.children.length>1&&!rowSplit){
+        b.remove();b.classList.remove('grow');
+        cur=mk(hd2()+`<div class="sh-body"></div>`+foot(ttl));fitH2(cur);
+        sheets.push(cur);cur.querySelector('.sh-body').appendChild(b);
+      }
+    }
+  }
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});let firstPage=true;
+  const addPage=c=>{if(!firstPage)pdf.addPage();firstPage=false;pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297)};
+  /* 先に全ページの切れ目を決めて、総ページ数を出す（2ページ以上になるなら、1ページ目のページ番号の場所を先に空けてから測る） */
+  if(sheets.length>1||sh.scrollHeight>A4+2){const hh=sh.querySelector('.sh-h');if(hh)hh.classList.add('haspg')}
+  const plans=sheets.map(one=>({one,parts:planSheet(one)}));
+  const N=plans.reduce((t,p)=>t+p.parts.length,0);let no=0;
+  if(N<=1)sh.querySelector('.sh-h')?.classList.remove('haspg');
+  if(N>1)plans.forEach((p,i)=>{const pg=no+1;no+=p.parts.length;
+    if(i===0){const h=p.one.querySelector('.sh-h');if(h){h.insertAdjacentHTML('beforeend',`<span class="sh-cont sh-pg1">${pg} / ${N}</span>`)}}
+    else{const c=p.one.querySelector('.sh-cont');if(c)c.textContent=`${pg} / ${N}`}});
+  no=0;
+  for(const {one,parts} of plans){
+    const H1=one.scrollHeight,SS=Math.max(1,Math.min(S,Math.sqrt(15e6/(794*H1))));   /* 縦に長すぎる紙はブラウザの上限を超えないよう解像度を下げる */
+    const cv=await html2canvas(one,{scale:SS,backgroundColor:'#ffffff',logging:false,windowHeight:Math.max(innerHeight,H1)});
+    /* 区切りのない場所で分けるときは、文字の行を切らないよう少し上の行間へずらす */
+    {const cg=cv.getContext('2d',{willReadFrequently:true});for(let i=0;i<parts.length-1;i++){const pt=parts[i],nx=parts[i+1];if(!pt.soft)continue;const end=pt.s+pt.h;let best=end,bv=1e9;
+      for(let y=end;y>=end-28&&y>pt.s+40;y--){const d=cg.getImageData(0,Math.min(cv.height-1,Math.round(y*SS)),cv.width,1).data;let k=0;for(let j=0;j<d.length;j+=4)if(d[j]+d[j+1]+d[j+2]<600)k++;if(k<bv){bv=k;best=y}if(!k)break}
+      const dl=end-best;if(dl>0&&nx.h+dl<=A4-nx.pad){pt.h-=dl;nx.s-=dl;nx.h+=dl}}}
+    for(const pt of parts){no++;
+      const pc=document.createElement('canvas');pc.width=794*S;pc.height=A4*S;const g=pc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pc.width,pc.height);
+      g.drawImage(cv,0,pt.s*SS,794*SS,pt.h*SS,0,pt.pad*S,794*S,pt.h*S);
+      if(!pt.first){hs.querySelector('.sh-cont').textContent=`${no} / ${N}`;const hc=await html2canvas(hs.querySelector('.sh-h2'),{scale:S,backgroundColor:null,logging:false});g.drawImage(hc,0,0,794*S,HH*S)}
+      addPage(pc)}
+  }
+  host.remove();return pdf.output('blob');
+}
+$('pdfP').addEventListener('click',async()=>{if(curTab==='rel'&&!isPC()){stat('相関図のPDFはPC版で保存してください');return}if(!dl)return;const b=$('pdfP');b.disabled=true;b.textContent='PDFを作成中…';stat('PDFを作成しています…');
+  try{const blob=await makePDF();await save('pdf',blob)}catch(e){stat('PDFを作成できませんでした')}finally{b.disabled=false;b.textContent='PDFで保存'}});
+
+/* ---- バックアップと復元 ---- */
+function norm(v,t){
+  if(Array.isArray(t)){if(!Array.isArray(v))return JSON.parse(JSON.stringify(t));const it=t[0];return v.slice(0,30).map(x=>it===undefined||typeof it==='string'?(typeof x==='string'?x:String(x??'')):norm(x,it))}
+  if(t&&typeof t==='object'){const o={};const src=v&&typeof v==='object'&&!Array.isArray(v)?v:{};for(const key in t)o[key]=norm(src[key],t[key]);return o}
+  if(typeof t==='number'){const n=Number(v);return Number.isFinite(n)?n:t}
+  return typeof v==='string'?v:(v==null?t:String(v));
+}
+const tplK=()=>{const b=blank();b.c.chars=[bc()];b.c.mobs=[bm()];b.c.eps=[{t:'',p:''}];b.c.parts=[{t:'',p:'',h:''}];return b};
+function cleanItem(p){
+  if(!p||typeof p!=='object'||!p.k||typeof p.k!=='object')return null;
+  const k=norm(p.k,tplK()),d=blank();k.rel=cleanRel(p.k.rel);
+  if(!(p.k.c&&typeof p.k.c==='object'&&'epU' in p.k.c))k.c.epU=autoU(k.c.eps.length);
+  if(!['5','6',''].includes(k.c.epU))k.c.epU='';
+  [...k.chars,...k.c.chars].forEach(c=>{if(!c.refs.length)c.refs=['']});
+  for(const key of ['labels','titles','works','why','what','genres','chars'])if(!k[key].length)k[key]=d[key];
+  for(const key of ['chars','mobs','extras','eps','parts'])if(!k.c[key].length)k.c[key]=d.c[key];
+  if(k.c.chars.length<2)k.c.chars.push(bc());
+  const id=typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)?p.id:newId();
+  return {id,updated:Number.isFinite(+p.updated)?+p.updated:Date.now(),k};
+}
+const pad2=n=>String(n).padStart(2,'0');
+$('bkP').addEventListener('click',async()=>{if(!dl)return;const d=new Date(),items=Object.values(store).filter(p=>p.updated);
+  if(!items.length){stat('まだ保存された企画書がありません');return}
+  const fn=`漫画原案企画書_バックアップ_${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}.json`;
+  try{await dl.save({filename:fn,data:JSON.stringify({app:'manga-kikaku',version:1,exported:d.toISOString(),items},null,1)});stat(`${items.length}件の企画書をバックアップしました：${fn}`)}catch(e){stat('バックアップを保存できませんでした')}});
+let pending=null;
+$('rsP').addEventListener('click',()=>{$('rsF').value='';$('rsF').click()});
+$('rsF').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    if(f.size>20e6)throw 0;
+    const j=JSON.parse(await f.text());
+    const raw=Array.isArray(j)?j:Array.isArray(j.items)?j.items:(j&&typeof j==='object'?Object.values(j):[]);
+    pending=raw.map(cleanItem).filter(Boolean);
+    if(!pending.length)throw 0;
+    $('rsI').textContent=`「${f.name}」に${pending.length}件の企画書が見つかりました。`;
+    $('rsL').innerHTML=pending.slice(0,30).map(p=>`<li>${esc(nameOf(p))}</li>`).join('')+(pending.length>30?`<li>ほか${pending.length-30}件</li>`:'');
+    $('rsR').classList.remove('arm');$('rsR').textContent='すべて置き換え';
+    $('rsD').hidden=false;$('rsM').focus();
+  }catch(err){pending=null;stat('このファイルは読み込めませんでした。バックアップで保存した .json ファイルを選んでください')}
+});
+function applyRestore(replace){
+  if(!pending)return;const old=Object.keys(store);
+  if(replace){store={};if(DB)old.forEach(id=>{chain=chain.then(()=>DB.doc(id).delete()).catch(()=>{})})}
+  let n=0;for(const p of pending){if(!store[p.id]||(store[p.id].updated||0)<=p.updated){store[p.id]=p;n++}}
+  for(const id in store)if(!store[id].updated&&Object.keys(store).length>1)delete store[id];
+  saveLocal();if(DB)pending.forEach(p=>{if(store[p.id]===p)chain=chain.then(()=>DB.doc(p.id).set(JSON.parse(JSON.stringify(p)))).catch(()=>{})});
+  pending=null;$('rsD').hidden=true;cur=ids()[0]||make();render();renderPick();window.scrollTo({top:0});
+  stat(replace?`バックアップの内容に置き換えました（${n}件）`:`${n}件の企画書を復元しました`);
+}
+$('rsM').addEventListener('click',()=>applyRestore(false));
+$('rsR').addEventListener('click',()=>{const b=$('rsR');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='本当に置き換える？';return}applyRestore(true)});
+$('rsC').addEventListener('click',()=>{pending=null;$('rsD').hidden=true});
+$('rsD').addEventListener('click',e=>{if(e.target.id==='rsD'){pending=null;$('rsD').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rsD').hidden){pending=null;$('rsD').hidden=true}});
+/* ---- 出力見本 ---- */
+const SMP={kikaku:['企画型 出力見本','sample/kikaku.jpg'],chara:['キャラ型 出力見本','sample/chara.jpg']};
+let smFrom=null;
+const smClose=()=>{$('smD').hidden=true;smFrom?.focus?.()};
+document.querySelectorAll('[data-smp]').forEach(b=>b.addEventListener('click',()=>{const [t,src]=SMP[b.dataset.smp];smFrom=b;$('smT').textContent=t;$('smI').alt=t+'（A4）';$('smI').src=src;$('smD').hidden=false;$('smX').focus()}));
+$('smX').addEventListener('click',smClose);
+$('smD').addEventListener('click',e=>{if(e.target.id==='smD')smClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('smD').hidden)smClose()});
+/* ---- カラーモード ---- */
+function setCM(m){document.documentElement.dataset.cm=m;document.querySelectorAll('.cmo').forEach(b=>b.setAttribute('aria-checked',b.dataset.cm===m));try{localStorage.setItem(LS+'.cm',m)}catch(e){}}
+const cmM=$('cmM'),cmB=$('cmBtn');
+const cmClose=()=>{cmM.hidden=true;cmB.setAttribute('aria-expanded','false')};
+cmB.addEventListener('click',e=>{e.stopPropagation();const o=cmM.hidden;cmM.hidden=!o;cmB.setAttribute('aria-expanded',String(o));if(o)(cmM.querySelector('[aria-checked=true]')||cmM.querySelector('.cmo')).focus()});
+cmM.addEventListener('click',e=>{const b=e.target.closest('.cmo');if(!b)return;setCM(b.dataset.cm);cmClose();cmB.focus()});
+document.addEventListener('click',e=>{if(!cmM.hidden&&!e.target.closest('.cmw'))cmClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cmM.hidden){cmClose();cmB.focus()}});
+setCM(document.documentElement.dataset.cm||'hc');
+/* ---- 相関図 ---- */
+const isPC=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:768px)').matches;
+const RF={w:820,h:580};let relK=1;let relSel=null,relEdge=-1,relDrag=null,relCentered=false,relUpAt=0;
+const RICON={ab:['→','A→B'],ba:['←','B→A'],both:['↔','両方'],line:['─','線'],dash:['┄','点線']};
+/* 人物の一覧：key は位置と線の記録に使う（企画書の人物＝名前、追加した人物＝x:id） */
+function relPeople(){
+  const k=K(),R=k.rel,main=[],mob=[],cus=[],seen=new Set();let hero='';
+  const add=(arr,n,sub,kind)=>{n=String(n||'').trim();if(!n||seen.has(n))return;seen.add(n);arr.push({key:n,n,sub,kind})};
+  if(k.chars[0]&&k.chars[0].name.trim())hero=k.chars[0].name.trim();
+  if(!hero){const h=k.c.chars.find(c=>c.tags.includes('主人公')&&c.name.trim());if(h)hero=h.name.trim()}
+  k.chars.forEach((c,i)=>add(main,c.name,i===0?'主人公':'','main'));
+  k.c.chars.forEach(c=>add(main,c.name,c.tags.join('・'),'main'));
+  if(!hero&&main[0])hero=main[0].n;
+  main.forEach(p=>{if(p.n===hero&&!p.sub.includes('主人公'))p.sub='主人公'+(p.sub?'・'+p.sub:'')});
+  main.forEach(p=>{const v=R.sub[p.key];if(typeof v==='string')p.sub=v});
+  k.c.mobs.forEach(m=>add(mob,m.name,'モブ','mob'));
+  k.c.extras.forEach(x=>add(mob,x,'その他','mob'));
+  mob.forEach(p=>{const v=R.sub[p.key];if(typeof v==='string')p.sub=v});
+  R.extra.forEach(x=>cus.push({key:'x:'+x.id,n:x.name,sub:x.desc,kind:'cus',id:x.id}));
+  return {main,mob,cus,hero,all:[...main,...mob,...cus]};
+}
+const relName=key=>{const p=relPeople().all.find(q=>q.key===key);return p?(p.n||'（名前なし）'):key};
+function relLayout(force){
+  const R=K().rel,{main,mob,cus,hero}=relPeople(),cx=RF.w/2,cy=RF.h/2;
+  if(force){const keep={};R.pos=keep}
+  if(hero&&!R.pos[hero])R.pos[hero]={x:cx,y:cy};
+  const others=main.filter(p=>p.n!==hero);
+  others.forEach((p,i)=>{if(R.pos[p.key])return;const a=-Math.PI/2+i*2*Math.PI/Math.max(others.length,1)+(others.length===1?Math.PI/2:0);R.pos[p.key]={x:Math.round(cx+Math.cos(a)*220),y:Math.round(cy+Math.sin(a)*160)}});
+  mob.forEach((p,i)=>{if(R.pos[p.key])return;const a=Math.PI*0.25+i*Math.PI*0.5/Math.max(mob.length,1);R.pos[p.key]={x:Math.round(Math.min(RF.w-70,cx+Math.cos(a)*330)),y:Math.round(Math.min(RF.h-40,cy+Math.sin(a)*250))}});
+  cus.forEach((p,i)=>{if(R.pos[p.key])return;R.pos[p.key]={x:110+(i%5)*130,y:60+Math.floor(i/5)*70}});
+}
+const relEl=key=>$('relF').querySelector(`.rn[data-n="${CSS.escape(key)}"]`);
+function relFit(){
+  const B=$('relBox'),W=$('relWrap'),F=$('relF');if(!B||!W||!F)return;const bw=B.clientWidth;if(bw<100)return;
+  let w=Math.min(bw-4,RF.w*1.15),h=w*RF.h/RF.w;const mh=Math.max(300,innerHeight*0.72);if(h>mh){h=mh;w=h*RF.w/RF.h}
+  w=Math.floor(w);h=Math.floor(h);relK=w/RF.w;
+  F.style.width=w+'px';F.style.height=h+'px';W.style.width=w+'px';W.style.height=h+'px';
+}
+let relRz=null;addEventListener('resize',()=>{if($('rel').hidden)return;clearTimeout(relRz);relRz=setTimeout(()=>renderRel(),120)});
+function relSize(key){const el=relEl(key);return el?{w:el.offsetWidth,h:el.offsetHeight}:{w:110,h:40}}
+function edgePt(c,o,sz){const dx=o.x-c.x,dy=o.y-c.y;if(!dx&&!dy)return {x:c.x,y:c.y};const t=Math.min((sz.w/2)/Math.abs(dx||1e-9),(sz.h/2)/Math.abs(dy||1e-9));return {x:c.x+dx*Math.min(t,1),y:c.y+dy*Math.min(t,1)}}
+function arrow(p,from,k=1){const a=Math.atan2(p.y-from.y,p.x-from.x),L=14*k,W=7*k;const bx=p.x-Math.cos(a)*L,by=p.y-Math.sin(a)*L;return `<polygon class="ra" points="${p.x},${p.y} ${bx+Math.sin(a)*W},${by-Math.cos(a)*W} ${bx-Math.sin(a)*W},${by+Math.cos(a)*W}"/>`}
+function relEdges(){
+  const R=K().rel;let svg='',labs='';
+  R.edges.forEach((e,i)=>{
+    if(!R.pos[e.a]||!R.pos[e.b]||!relEl(e.a)||!relEl(e.b))return;const A0={x:R.pos[e.a].x*relK,y:R.pos[e.a].y*relK},B0={x:R.pos[e.b].x*relK,y:R.pos[e.b].y*relK};
+    const len0=Math.hypot(B0.x-A0.x,B0.y-A0.y)||1,ux=(B0.x-A0.x)/len0,uy=(B0.y-A0.y)/len0,nx=-uy,ny=ux;
+    const rev=R.edges.some(f=>f.a===e.b&&f.b===e.a),off=rev?9:0;
+    const A={x:A0.x+nx*off,y:A0.y+ny*off},B={x:B0.x+nx*off,y:B0.y+ny*off};
+    const p1=edgePt(A,B,relSize(e.a)),p2=edgePt(B,A,relSize(e.b));
+    const end=e.type==='ab'||e.type==='both'?arrow(p2,p1,e.bold?1.6:1):'',start=e.type==='ba'||e.type==='both'?arrow(p1,p2,e.bold?1.6:1):'';
+    const ak=e.bold?1.6:1,shorten=(p,q,on)=>{if(!on)return p;const a=Math.atan2(p.y-q.y,p.x-q.x);return {x:p.x-Math.cos(a)*10*ak,y:p.y-Math.sin(a)*10*ak}};
+    const s1=shorten(p1,p2,!!start),s2=shorten(p2,p1,!!end);
+    svg+=`<g class="rg${e.c||0}${e.bold?' bold':''}${i===relEdge?' on':''}"><line class="rl${e.type==='dash'?' dash':''}" x1="${s1.x}" y1="${s1.y}" x2="${s2.x}" y2="${s2.y}"/>${end}${start}<line class="rh" data-e="${i}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"/></g>`;
+    if(e.label.trim()){
+      let ang=Math.atan2(uy,ux)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+      let sx=nx,sy=ny;if(!rev&&sy>0){sx=-sx;sy=-sy}            /* 1本だけなら上側、2本なら外側に置く */
+      const d=rev?16:13,mx=(p1.x+p2.x)/2+sx*d,my=(p1.y+p2.y)/2+sy*d;
+      labs+=`<div class="rlab rg${e.c||0}" data-e="${i}" style="left:${mx}px;top:${my}px;transform:translate(-50%,-50%) rotate(${ang}deg)">${esc(e.label)}</div>`}
+  });
+  $('relSvg').innerHTML=svg;$('relLabs').innerHTML=labs;
+}
+function relStatus(){const R=K().rel,n=R.extra.length;$('relSt').textContent=relSel?`「${relName(relSel)}」を選択中。つなげたい相手をタップしてください（もう一度タップで解除）`:R.edges.length?`線 ${R.edges.length}本`:'';$('relAdd').disabled=n>=10;$('relAdd').innerHTML=`＋人物を追加<small> ${n}/10</small>`}
+const nodeInner=p=>`${p.kind==='cus'&&!p.n?'<span class="ph">名前を入力</span>':esc(p.n)}${p.sub?`<small>${esc(p.sub)}</small>`:''}`;
+function renderRel(show){
+  const F=$('relF');if(!F)return;const {main,mob,cus,hero}=relPeople();
+  relFit();relLayout(false);const R=K().rel;
+  Object.values(R.pos).forEach(p=>{p.x=Math.max(50,Math.min(RF.w-50,p.x));p.y=Math.max(24,Math.min(RF.h-24,p.y))});
+  R.groups.forEach(g=>{g.w=Math.min(g.w,RF.w);g.h=Math.min(g.h,RF.h);g.x=Math.max(0,Math.min(RF.w-g.w,g.x));g.y=Math.max(0,Math.min(RF.h-g.h,g.y))});
+  const node=p=>{const q=R.pos[p.key];const cls=p.kind==='main'?(p.n===hero?'hero':''):p.kind;return `<div class="rn ${cls}${p.key===relSel?' sel':''}" data-n="${esc(p.key)}" style="left:${q.x*relK}px;top:${q.y*relK}px" role="button" tabindex="0" aria-label="${esc(p.n||'名前なし')}">${nodeInner(p)}</div>`};
+  const empty=!main.length&&!mob.length&&!cus.length?'<div class="rempty">企画型かキャラ型のキャラクター欄に名前を入れると、ここに人物の箱が並びます。<br>「＋人物を追加」で、企画書にない人物も置けます。</div>':'';
+  F.innerHTML=`<div id="relGrps"></div><svg id="relSvg" aria-hidden="true"></svg><div id="relLabs"></div>${empty}`+[...main,...mob,...cus].map(node).join('')+'';
+  $('relPan').hidden=true;$('relNode').hidden=true;
+  relGroups();relEdges();relStatus();if(relEdge>=0)openEdge(relEdge);else if(relSel)openNode(relSel);else if(relG)openGroup(relG);
+  relFit();
+}
+function placePanel(){}
+function openEdge(i){
+  const R=K().rel,e=R.edges[i],P=$('relPan');if(!e||!P){relEdge=-1;return}
+  closeNode(true);relEdge=i;const A=R.pos[e.a],B=R.pos[e.b],na=relName(e.a),nb=relName(e.b);
+  P.innerHTML=`<h3>${esc(na)} → ${esc(nb)} の線</h3><div class="rtypes">${RTYPES.map(t=>`<button aria-pressed="${e.type===t}" data-rt="${t}" title="${RICON[t][1]}">${RICON[t][0]}<small>${t==='ab'?esc(na.slice(0,3))+'→':t==='ba'?'←'+esc(na.slice(0,3)):RICON[t][1]}</small></button>`).join('')}</div>
+   <div class="rcols">色${[0,1,2,3,4].map(c=>`<button class="rg${c}" data-rc="${c}" aria-pressed="${(e.c||0)===c}" aria-label="色${c+1}"></button>`).join('')}<button class="rbold" data-rb aria-pressed="${!!e.bold}" title="線を2倍の太さにする">太</button></div>
+   <div class="f"><input id="relLbl" maxlength="10" value="${esc(e.label)}" placeholder="関係（例：幼なじみ）"><span class="cnt" id="relCnt">${len(e.label)}/10</span></div>
+   <div class="row"><button class="btn warn" id="relDel">線を消す</button><button class="btn pri" id="relOk">閉じる</button></div>`;
+  P.hidden=false;placePanel(P,(A.x+B.x)/2,(A.y+B.y)/2,250);
+  $('relF').querySelectorAll('#relSvg g').forEach(g=>g.classList.toggle('on',g.querySelector('.rh')?.dataset.e==String(i)));
+}
+function closeEdge(){relEdge=-1;const P=$('relPan');if(P)P.hidden=true;relEdges()}
+/* 人物を選んだときの編集パネル（モブは肩書き、追加した人物は名前と説明） */
+function openNode(key){
+  const N=$('relNode');if(!N)return;const p=relPeople().all.find(q=>q.key===key);if(!p){closeNode(true);return}
+  const q=K().rel.pos[key];
+  N.innerHTML=p.kind==='cus'
+   ?`<h3>追加した人物</h3><label class="lab">名前</label><div class="f"><input id="rnName" maxlength="10" value="${esc(p.n)}" placeholder="名前（10字まで）"><span class="cnt" id="rnNameC">${len(p.n)}/10</span></div>
+     <label class="lab">説明</label><div class="f"><input id="rnDesc" maxlength="10" value="${esc(p.sub)}" placeholder="例：主人公の姉"><span class="cnt" id="rnDescC">${len(p.sub)}/10</span></div>
+     <p class="hint" style="margin:8px 0 0">つなげたい相手をタップすると線が引けます</p><div class="row"><button class="btn warn" id="rnDel">この人物を消す</button><button class="btn pri" id="rnOk">選択を解除</button></div>`
+   :`<h3>${esc(p.n)}</h3><label class="lab">肩書き</label><div class="f"><input id="rnSub" maxlength="10" value="${esc(p.sub)}" placeholder="${p.kind==='main'?'例：主人公の幼なじみ':'例：ビルのオーナー'}"><span class="cnt" id="rnSubC">${len(p.sub)}/10</span></div>
+     <p class="hint" style="margin:8px 0 0">つなげたい相手をタップすると線が引けます</p><div class="row"><button class="btn" id="rnAuto" title="企画書の内容から自動で付く肩書きに戻します">自動に戻す</button><button class="btn pri" id="rnOk">選択を解除</button></div>`;
+  N.hidden=false;placePanel(N,q.x,q.y,p.kind==='cus'?270:190);
+}
+let relG=null,relGD=null,relDraw=null;
+function relGroups(){
+  const G=$('relGrps');if(!G)return;
+  G.innerHTML=K().rel.groups.map(g=>`<div class="rgp rg${g.c}${g.id===relG?' on':''}" data-g="${g.id}" style="left:${g.x*relK}px;top:${g.y*relK}px;width:${g.w*relK}px;height:${g.h*relK}px"><div class="rgl" data-g="${g.id}">${g.label?esc(g.label):'<span class="ph">グループ名</span>'}</div><div class="rgh" data-g="${g.id}" aria-label="大きさを変える"></div></div>`).join('');
+}
+function openGroup(id){
+  const g=K().rel.groups.find(x=>x.id===id),N=$('relNode');if(!g||!N)return;
+  relG=id;relSel=null;$('relF').querySelectorAll('.rn.sel').forEach(x=>x.classList.remove('sel'));if(relEdge>=0)closeEdge();
+  N.innerHTML=`<h3>グループ</h3><div class="rcols">色${[0,1,2,3,4].map(c=>`<button class="rg${c}" data-gc="${c}" aria-pressed="${g.c===c}" aria-label="色${c+1}"></button>`).join('')}</div>
+   <label class="lab">名前</label><div class="f"><input id="rgName" maxlength="10" value="${esc(g.label)}" placeholder="例：同級生"><span class="cnt" id="rgNameC">${len(g.label)}/10</span></div>
+   <p class="hint" style="margin:8px 0 0">名前をドラッグで移動、右下の丸で大きさを変えられます</p><div class="row"><button class="btn warn" id="rgDel">囲みを消す</button><button class="btn pri" id="rgOk">閉じる</button></div>`;
+  N.hidden=false;relGroups();relStatus();
+}
+function closeGroup(){relG=null;const N=$('relNode');if(N)N.hidden=true;relGroups()}
+function closeNode(keepSel){const N=$('relNode');if(N)N.hidden=true;if(!keepSel){relSel=null;$('relF').querySelectorAll('.rn.sel').forEach(x=>x.classList.remove('sel'));relStatus()}}
+function relTap(key){
+  const R=K().rel;
+  if(relG)closeGroup();
+  if(!relSel){relSel=key;closeEdge();openNode(key)}
+  else if(relSel===key){relSel=null;closeNode(true)}
+  else{let i=R.edges.findIndex(e=>e.a===relSel&&e.b===key);if(i<0){R.edges.push({a:relSel,b:key,type:'ab',c:0,label:''});i=R.edges.length-1;touch()}relSel=null;closeNode(true);relEdge=i}
+  $('relF').querySelectorAll('.rn').forEach(el=>el.classList.toggle('sel',el.dataset.n===relSel));
+  relEdges();relStatus();if(relEdge>=0)openEdge(relEdge);
+}
+function relRefreshNode(key){const el=relEl(key),p=relPeople().all.find(q=>q.key===key);if(el&&p){el.innerHTML=nodeInner(p);el.setAttribute('aria-label',p.n||'名前なし')}relEdges()}
+{
+  const F=$('relF');
+  const fxy=e=>{const b=F.getBoundingClientRect();return {x:(e.clientX-b.left)/relK,y:(e.clientY-b.top)/relK}};
+  F.addEventListener('pointerdown',e=>{
+    if(e.button>0)return;
+    const gh=e.target.closest('.rgl,.rgh');
+    if(gh){const g=K().rel.groups.find(x=>x.id===gh.dataset.g);if(!g)return;relGD={g,mode:gh.classList.contains('rgh')?'size':'move',sx:e.clientX,sy:e.clientY,o:{...g},moved:false,id:e.pointerId};try{gh.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
+    if(!e.target.closest('.rn,.rh,.rlab')&&(e.target===F||e.target.closest('#relSvg,#relGrps'))){const p=fxy(e);relDraw={x0:p.x,y0:p.y,id:e.pointerId,el:null};try{F.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
+  });
+  F.addEventListener('pointermove',e=>{
+    const D=relGD;if(D&&e.pointerId===D.id){const dx=(e.clientX-D.sx)/relK,dy=(e.clientY-D.sy)/relK;if(!D.moved&&Math.hypot(dx,dy)<4)return;D.moved=true;const g=D.g;
+      if(D.mode==='move'){g.x=Math.round(Math.max(0,Math.min(RF.w-g.w,D.o.x+dx)));g.y=Math.round(Math.max(26,Math.min(RF.h-g.h,D.o.y+dy)))}
+      else{g.w=Math.round(Math.max(60,Math.min(RF.w-g.x,D.o.w+dx)));g.h=Math.round(Math.max(44,Math.min(RF.h-g.y,D.o.h+dy)))}
+      const el=F.querySelector(`.rgp[data-g="${g.id}"]`);if(el){el.style.left=g.x*relK+'px';el.style.top=g.y*relK+'px';el.style.width=g.w*relK+'px';el.style.height=g.h*relK+'px'}return}
+    const W=relDraw;if(W&&e.pointerId===W.id){const p=fxy(e),x=Math.max(0,Math.min(W.x0,p.x)),y=Math.max(26,Math.min(W.y0,p.y)),w=Math.min(RF.w-x,Math.abs(p.x-W.x0)),h=Math.min(RF.h-y,Math.abs(p.y-W.y0));
+      if(!W.el){if(w<8&&h<8)return;W.el=document.createElement('div');W.el.className='rgp draft';$('relGrps').appendChild(W.el)}
+      Object.assign(W.el.style,{left:x*relK+'px',top:y*relK+'px',width:w*relK+'px',height:h*relK+'px'});W.r={x,y,w,h}}
+  });
+  const gup=e=>{
+    const D=relGD;if(D&&e.pointerId===D.id){relGD=null;relUpAt=Date.now();if(D.moved)touch();else openGroup(D.g.id);return true}
+    const W=relDraw;if(W&&e.pointerId===W.id){relDraw=null;relUpAt=Date.now();
+      if(W.r&&W.r.w>=40&&W.r.h>=30){const R=K().rel;if(R.groups.length>=30){stat('囲みは30個までです');relGroups();return true}
+        const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);R.groups.push({id,x:Math.round(W.r.x),y:Math.round(W.r.y),w:Math.round(Math.max(60,W.r.w)),h:Math.round(Math.max(44,W.r.h)),label:'',c:2});touch();openGroup(id);setTimeout(()=>$('rgName')?.focus(),30)}
+      else{W.el?.remove();if(relSel)closeNode();if(relEdge>=0)closeEdge();if(relG)closeGroup()}
+      return true}
+    return false};
+  F.addEventListener('pointerup',gup);F.addEventListener('pointercancel',gup);
+  F.addEventListener('pointerdown',e=>{const el=e.target.closest('.rn');if(!el)return;const n=el.dataset.n,p=K().rel.pos[n];if(!p)return;
+    relDrag={el,n,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  F.addEventListener('pointermove',e=>{const d=relDrag;if(!d||e.pointerId!==d.id)return;const dx=(e.clientX-d.sx)/relK,dy=(e.clientY-d.sy)/relK;if(!d.moved&&Math.hypot(dx,dy)<5)return;
+    d.moved=true;d.el.classList.add('drag');const p=K().rel.pos[d.n];const hw=d.el.offsetWidth/2/relK+2,hh=(d.el.offsetHeight/2+3)/relK+2;p.x=Math.round(Math.max(hw,Math.min(RF.w-hw,d.ox+dx)));p.y=Math.round(Math.max(hh,Math.min(RF.h-hh,d.oy+dy)));
+    d.el.style.left=p.x*relK+'px';d.el.style.top=p.y*relK+'px';relEdges()});
+  const up=e=>{const d=relDrag;if(!d||e.pointerId!==d.id)return;relDrag=null;relUpAt=Date.now();d.el.classList.remove('drag');if(d.moved){K().rel.moved=true;touch();if(relEdge>=0)openEdge(relEdge);else if(relSel)openNode(relSel)}else relTap(d.n)};
+  F.addEventListener('pointerup',up);F.addEventListener('pointercancel',up);
+  F.addEventListener('keydown',e=>{const el=e.target.closest('.rn');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();relTap(el.dataset.n)}});
+  const BX=$('relBox');
+  BX.addEventListener('click',e=>{
+    if(e.target.closest('.rn')||(Date.now()-relUpAt<450&&!e.target.closest('.rpan')))return;
+    const h=e.target.closest('.rh,.rlab');if(h){closeNode();if(relG)closeGroup();openEdge(+h.dataset.e);return}
+    if(e.target.closest('[data-rb]')){const ed=K().rel.edges[relEdge];if(ed){ed.bold=!ed.bold;touch();relEdges();openEdge(relEdge)}return}
+    const cb=e.target.closest('[data-rc]');if(cb){const ed=K().rel.edges[relEdge];if(ed){ed.c=+cb.dataset.rc;touch();relEdges();openEdge(relEdge)}return}
+    const t=e.target.closest('[data-rt]');if(t){const ed=K().rel.edges[relEdge];if(ed){ed.type=t.dataset.rt;touch();relEdges();openEdge(relEdge)}return}
+    if(e.target.id==='relDel'){K().rel.edges.splice(relEdge,1);touch();closeEdge();relStatus();return}
+    if(e.target.id==='relOk'){closeEdge();return}
+    if(e.target.id==='rnOk'){closeNode();return}
+    if(e.target.id==='rnAuto'&&relSel){delete K().rel.sub[relSel];touch();relRefreshNode(relSel);openNode(relSel);return}
+    const gc=e.target.closest('[data-gc]');if(gc&&relG){const g=K().rel.groups.find(x=>x.id===relG);if(g){g.c=+gc.dataset.gc;touch();openGroup(relG)}return}
+    if(e.target.id==='rgOk'){closeGroup();return}
+    if(e.target.id==='rgDel'){const R=K().rel;R.groups=R.groups.filter(x=>x.id!==relG);touch();closeGroup();return}
+    if(e.target.id==='rnDel'){const R=K().rel,key=relSel,id=key.slice(2);R.extra=R.extra.filter(x=>x.id!==id);delete R.pos[key];R.edges=R.edges.filter(x=>x.a!==key&&x.b!==key);relSel=null;relEdge=-1;touch();renderRel();return}
+    if(e.target===F||e.target.closest('svg')&&!e.target.closest('.rh')){if(relSel)closeNode();if(relEdge>=0)closeEdge();if(relG)closeGroup()}
+  });
+  BX.addEventListener('input',e=>{
+    const R=K().rel,id=e.target.id,v=e.target.value.slice(0,10),cnt=(c,m)=>{const el=$(c);if(el){el.textContent=len(v)+'/'+m;el.classList.toggle('full',len(v)>=m)}};
+    if(id==='relLbl'){const ed=R.edges[relEdge];if(!ed)return;ed.label=v;cnt('relCnt',10);touch();relEdges();return}
+    if(id==='rgName'){const g=R.groups.find(x=>x.id===relG);if(!g)return;g.label=v;cnt('rgNameC',10);touch();const l=$('relF').querySelector(`.rgl[data-g="${g.id}"]`);if(l)l.innerHTML=v?esc(v):'<span class="ph">グループ名</span>';return}
+    if(!relSel)return;
+    if(id==='rnSub'){R.sub[relSel]=v;cnt('rnSubC',10)}
+    else if(id==='rnName'||id==='rnDesc'){const x=R.extra.find(q=>'x:'+q.id===relSel);if(!x)return;if(id==='rnName'){x.name=v;cnt('rnNameC',10)}else{x.desc=v;cnt('rnDescC',10)}}
+    else return;
+    touch();relRefreshNode(relSel);relStatus();
+  });
+  $('relAdd').addEventListener('click',()=>{const R=K().rel;if(R.extra.length>=10)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),key='x:'+id;
+    R.extra.push({id,name:'',desc:''});const W=$('relWrap');
+    const vx=RF.w/2,vy=RF.h/2,used=Object.values(R.pos),cand=[];
+    for(let y=50;y<=RF.h-40;y+=64)for(let x=90;x<=RF.w-90;x+=140)cand.push({x,y});
+    cand.sort((p,q)=>Math.hypot(p.x-vx,p.y-vy)-Math.hypot(q.x-vx,q.y-vy));
+    R.pos[key]=cand.find(c=>!used.some(u=>Math.abs(u.x-c.x)<130&&Math.abs(u.y-c.y)<58))||{x:vx,y:vy};
+    relSel=key;relEdge=-1;touch();renderRel();setTimeout(()=>$('rnName')?.focus(),30)});
+  $('relBk').addEventListener('click',()=>{const b=$('bkP');if(b&&!b.hidden)b.click();else stat('バックアップは上の「バックアップ」ボタンから取れます')});
+  $('relReset').addEventListener('click',()=>{relLayout(true);K().rel.moved=false;touch();relCentered=false;renderRel(true)});
+  const rc=$('relClear');let rcT=null;
+  rc.addEventListener('click',()=>{if(!rc.classList.contains('arm')){rc.classList.add('arm');rc.textContent='本当に消す？';clearTimeout(rcT);rcT=setTimeout(()=>{rc.classList.remove('arm');rc.textContent='線をすべて消す'},3000);return}
+    clearTimeout(rcT);rc.classList.remove('arm');rc.textContent='線をすべて消す';K().rel.edges=[];touch();relEdge=-1;renderRel()});
+  const gcb=$('relGClear');let gcT=null;
+  gcb.addEventListener('click',()=>{if(!gcb.classList.contains('arm')){gcb.classList.add('arm');gcb.textContent='本当に消す？';clearTimeout(gcT);gcT=setTimeout(()=>{gcb.classList.remove('arm');gcb.textContent='囲いをすべて消す'},3000);return}
+    clearTimeout(gcT);gcb.classList.remove('arm');gcb.textContent='囲いをすべて消す';K().rel.groups=[];relG=null;touch();renderRel()});
+}
+function toTextR(){
+  const k=K(),R=k.rel,{main,mob,cus}=relPeople(),L=['【キャラクター相関図】'];
+  if(k.author)L.push('作家名：'+k.author);
+  L.push('','■人物',...main.map(p=>'・'+p.n+(p.sub?'（'+p.sub+'）':'')),...mob.map(p=>'・'+p.n+'（'+p.sub+'）'),...cus.map(p=>'・'+(p.n||'名前なし')+'（追加'+(p.sub?'：'+p.sub:'')+'）'));
+  if(R.groups.length){L.push('','■グループ');const all=relPeople().all;R.groups.forEach(g=>{const m=all.filter(p=>{const q=R.pos[p.key];return q&&q.x>=g.x&&q.x<=g.x+g.w&&q.y>=g.y&&q.y<=g.y+g.h}).map(p=>p.n||'名前なし');L.push(`・${g.label||'（名前なし）'}${m.length?'：'+m.join('、'):''}`)})}
+  L.push('','■関係');const S={ab:'→',ba:'←',both:'↔',line:'―',dash:'…'};
+  R.edges.filter(e=>R.pos[e.a]&&R.pos[e.b]).forEach(e=>L.push(`${relName(e.a)} ${S[e.type]} ${relName(e.b)}${e.label?'：'+e.label:''}`));
+  if(!R.edges.length)L.push('（まだ線がありません）');
+  return L.join('\n')+'\n';
+}
+async function relImage(){
+  const P=$('rel'),hid=P.hidden;if(hid){P.hidden=false;P.style.cssText='position:absolute;left:-20000px;top:0;width:940px'}
+  renderRel();const F=$('relF'),RW=$('relWrap');const wasSel=relSel,wasEdge=relEdge;relSel=null;relEdge=-1;
+  F.querySelectorAll('.rn.sel').forEach(x=>x.classList.remove('sel'));F.querySelectorAll('.rpan').forEach(p=>p.hidden=true);relEdges();
+  const R=K().rel,ps=Object.entries(R.pos).filter(([n])=>relEl(n));
+  let x0=0,y0=0,x1=RF.w,y1=RF.h;
+  if(ps.length){x0=Math.max(0,Math.min(...ps.map(([,p])=>p.x))-120);x1=Math.min(RF.w,Math.max(...ps.map(([,p])=>p.x))+120);y0=Math.max(0,Math.min(...ps.map(([,p])=>p.y))-70);y1=Math.min(RF.h,Math.max(...ps.map(([,p])=>p.y))+70)}
+  R.groups.forEach(g=>{x0=Math.max(0,Math.min(x0,g.x-10));y0=Math.max(0,Math.min(y0,g.y-34));x1=Math.min(RF.w,Math.max(x1,g.x+g.w+10));y1=Math.min(RF.h,Math.max(y1,g.y+g.h+10))});
+  const wasG=relG;relG=null;relGroups();
+  $('relBox').classList.add('pdfcap');relEdges();
+  const full=await html2canvas(F,{scale:2,backgroundColor:'#ffffff',logging:false,onclone:d=>{d.documentElement.dataset.cm='hc';d.querySelectorAll('.rn .ph').forEach(e=>e.textContent='（名前なし）');const st=d.createElement('style');st.textContent=[['0','20,20,20'],['1','217,43,28'],['2','31,79,184'],['3','47,143,78'],['4','123,63,181']].map(([i,c])=>`.rgp.rg${i}{background:rgba(${c},.13)!important;border-color:rgba(${c},.35)!important}`).join('')+'.rn.cus{background:#e6ebf6!important;color:#1b3b7e!important}.rgl .ph,.rgh{display:none}';d.head.appendChild(st)},scrollX:0,scrollY:0});
+  $('relBox').classList.remove('pdfcap');
+  const cv=document.createElement('canvas'),k2=2*relK;cv.width=Math.max(1,Math.round((x1-x0)*k2));cv.height=Math.max(1,Math.round((y1-y0)*k2));const cg=cv.getContext('2d');cg.fillStyle='#fff';cg.fillRect(0,0,cv.width,cv.height);cg.drawImage(full,Math.round(x0*k2),Math.round(y0*k2),cv.width,cv.height,0,0,cv.width,cv.height);
+  relSel=wasSel;relEdge=wasEdge;relG=wasG;if(hid){P.hidden=true;P.style.cssText=''}renderRel();return cv.toDataURL('image/png');
+}
+function sheetR(img){
+  const k=K(),t=expName();
+  return head('相関図',t,'','',k,'')+`<div class="sh-body"><div class="sh-row" style="grid-template-columns:minmax(0,1fr)"><div class="sh-b"><div class="sh-l">キャラクター相関図</div><div class="sh-c np"><img src="${img}" style="display:block;width:100%;height:auto;max-height:860px;object-fit:contain"></div></div></div></div>`+foot(t);
+}
+/* ---- 相関図をPDFに含める ---- */
+try{$('relInc').checked=localStorage.getItem(LS+'.relinc')==='1'}catch(e){}
+$('relInc').addEventListener('change',e=>{try{localStorage.setItem(LS+'.relinc',e.target.checked?'1':'0')}catch(_){}stat(e.target.checked?'企画書のPDFに相関図を含めます（相関図を作ってある場合）':'企画書のPDFに相関図を含めません')});
+function relMade(){const R=K().rel;return !!(R.edges.length||R.groups.length||R.extra.length||Object.values(R.sub).some(Boolean)||R.moved)}
+function relBlock(img){
+  return `<div class="sh-row relpdf" style="grid-template-columns:minmax(0,1fr)">${box('キャラクター相関図',`<img src="${img}" style="display:block;width:100%;height:auto;max-height:620px;object-fit:contain">`,1)}</div>`;
+}
+/* ---- 相関図のみPDF ---- */
+$('relPdf').addEventListener('click',()=>{if(!dl){stat('この画面ではファイルを保存できません');return}if(curTab!=='rel')tab('rel');$('pdfP').click()});
+/* ---- 相関図 How to ---- */
+{const H=$('relHow');let from=null;const close=()=>{H.hidden=true;from?.focus?.()};
+ $('relHowB').addEventListener('click',()=>{from=$('relHowB');H.hidden=false;$('rhX').focus()});
+ $('rhX').addEventListener('click',close);H.addEventListener('click',e=>{if(e.target===H)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!H.hidden)close()});}
+/* ---- 使い方 ---- */
+const hw=$('howto');let hwFrom=null;
+function openHelp(){hwFrom=document.activeElement;hw.hidden=false;hw.scrollTop=0;document.body.style.overflow='hidden';$('hwX').focus()}
+function closeHelp(){hw.hidden=true;document.body.style.overflow='';hwFrom?.focus?.()}
+$('qBtn').addEventListener('click',openHelp);$('hwX').addEventListener('click',closeHelp);$('hwX2').addEventListener('click',closeHelp);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hw.hidden)closeHelp()});
+hw.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hw.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}));
+/* ---- タブ ---- */
+let curTab='kikaku';
+function tab(t){if(curTab!==t&&$('form').innerHTML)render();curTab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('form').hidden=t!=='kikaku';$('p2').hidden=t!=='p2';$('rel').hidden=t!=='rel';if(t==='rel')renderRel(true);try{localStorage.setItem(LS+'.tab',t)}catch(e){}}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+let t0='kikaku';try{t0=localStorage.getItem(LS+'.tab')||'kikaku'}catch(e){}
+
+render();renderPick();tab(t0);
+
+/* ---- クラウド同期（使える環境のみ） ---- */
+if(!(window.claude&&claude.use)){
+  /* Claudeの外（GitHub Pagesなど）で開いたとき：保存はこのブラウザだけ、書き出しは通常のダウンロード */
+  dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:/\.json$/.test(filename)?'application/json':'text/plain;charset=utf-8'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+  ['pdfP','txtP','bkP'].forEach(i=>{$(i).hidden=false});stat('このブラウザに保存しています');
+}else{
+  claude.use('downloads').then(d=>{if(d){dl=d;$('pdfP').hidden=false;$('txtP').hidden=false;$('bkP').hidden=false}}).catch(()=>{});
+  (async()=>{try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+    const uid=await user.id();const col=db.collection('data/users/'+uid);
+    const to=setTimeout(()=>stat('クラウドへの接続に時間がかかっています。この端末には保存されています'),10000);
+    const snap=await col.get();clearTimeout(to);
+    const remote={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.k)remote[v.id]=JSON.parse(JSON.stringify(v))});
+    for(const id in remote){if(!store[id]||(store[id].updated||0)<(remote[id].updated||0))store[id]=fix(remote[id])}
+    if(!snap.metadata||snap.metadata.fromCache===false){for(const id in store){const p=store[id];if(p.updated&&(!remote[id]||remote[id].updated<p.updated))chain=chain.then(()=>col.doc(id).set(JSON.parse(JSON.stringify(p)))).catch(()=>{})}}
+    for(const id in store){if(!store[id].updated&&Object.keys(store).length>1)delete store[id]}
+    if(!store[cur])cur=ids()[0]||make();
+    DB=col;saveLocal();render();renderPick();stat('クラウドに保存しています（自分だけが見られます）');
+  }catch(e){}})();
+}
+}
+</script>
+</body></html>
