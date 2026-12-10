@@ -908,7 +908,7 @@ function toTextK(both){
   h('企画詳細');if(T(k.where)||T(k.who)||f(k.why).length||f(k.what).length||T(k.yobi)){L.push('いつ：'+k.when,'どこで：'+k.whereSel+(T(k.where)?'／'+T(k.where):''));if(T(k.who))L.push('誰が：'+T(k.who));f(k.why).forEach(s=>L.push('なんのために：'+s));f(k.what).forEach(s=>L.push('なにをしたか：'+s));if(T(k.yobi))L.push('予備情報：'+T(k.yobi))}
   h('大テーマ');P(k.big);h('小テーマ');P(k.small);
   h('ジャンル');P(f([k.genreCat,...k.genres]).join('／'));
-  h('キャラクター');k.chars.forEach((c,i)=>{if(!kcHas(c))return;L.push(`${i===0?'【主人公】':'・'}${T(c.name)||'（名前未定）'}${T(c.kana)?'（'+T(c.kana)+'）':''}${T(c.age)?'　'+T(c.age)+(/才|歳|不明|齢/.test(c.age)?'':'才'):''}`);if(T(c.detail))L.push(T(c.detail));if(f(c.refs).length)L.push('リファレンス：'+f(c.refs).join('、'))});
+  if(!(both&&k.c.chars.some(ccHas))){h('キャラクター');k.chars.forEach((c,i)=>{if(!kcHas(c))return;L.push(`${i===0?'【主人公】':'・'}${T(c.name)||'（名前未定）'}${T(c.kana)?'（'+T(c.kana)+'）':''}${T(c.age)?'　'+T(c.age)+(/才|歳|不明|齢/.test(c.age)?'':'才'):''}`);if(T(c.detail))L.push(T(c.detail));if(f(c.refs).length)L.push('リファレンス：'+f(c.refs).join('、'))});}
   if(!both){h('あらすじ');P(k.synopsis);epText(k,L,h)}
   return tidyL(L);
 }
@@ -966,7 +966,8 @@ function sheetK(o){
   /* o.both：キャラ型もいっしょに出力するときは、あらすじと話数（台割）構成をキャラ型に任せて、ここでは出さない */
   const k=K(),t=FL(k.titles),both=!!(o&&o.both);
   const genre=[k.genreCat,...FL(k.genres)].filter(x=>T(x));
-  const chars=k.chars.filter(kcHas);
+  /* キャラ型もいっしょに出力するときは、キャラクターもキャラ型に任せる（キャラ型のキャラが未記入のときだけ企画型のを出す） */
+  const chars=both&&k.c.chars.some(ccHas)?[]:k.chars.filter(kcHas);
   let b='';
   /* 1段目：企画概要とテーマを横並び。企画概要と作品のウリは12ptで大きめに */
   const ov=T(k.overview),thR=[['大テーマ',k.big],['小テーマ',k.small]].filter(r=>T(r[1])),wk=FL(k.works);
