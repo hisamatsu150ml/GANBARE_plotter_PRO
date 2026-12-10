@@ -400,9 +400,9 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .sh-t.sheps td.p{width:66px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sh-t.sheps tfoot td,.sh-t.sheps tfoot th{border-top:1.5px solid var(--pk);font-weight:700;background:var(--pp)}
 .sh-t.sheps tfoot .tot td{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--pr);font-size:1.15em}
-.sh-hp{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:32px;vertical-align:top}
-.sh-hp svg{position:absolute;left:2px;top:0}
-.sh-hp b{position:relative;font-weight:900}
+.sh-hp{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:38px;padding:0 3px;vertical-align:top;margin:-3px 0}
+.sh-hp svg{position:absolute;left:50%;top:50%;margin:-20px 0 0 -24px}
+.sh-hp b{position:relative;top:-2px;font-weight:900}
 .sh-hpc{float:right;font-size:.8em;color:var(--pr);white-space:nowrap}
 .sh-hpc svg{vertical-align:-1px}
 .sh-h2{display:flex;align-items:center;gap:12px;background:var(--phd);color:#fff;padding:14px 32px;background-image:radial-gradient(#ffffff38 1.6px,transparent 1.8px);background-size:8px 8px}
@@ -622,7 +622,7 @@ function syncFrom(p,v){
   el.value=nv;const c=document.querySelector(`main [data-c="${q}"]`);if(c){const n=len(nv),mm=+c.dataset.m;c.textContent=n+'/'+mm;c.classList.toggle('full',n>=mm)}
 }
 
-const HEART=(w,h,fill)=>`<svg viewBox="0 0 32 29" width="${w}" height="${h}" aria-hidden="true"><path fill="${fill}" d="M16 28.5C6 21 0 15.5 0 8.5 0 3.6 3.8 0 8.6 0c3.2 0 5.8 1.7 7.4 4.3C17.6 1.7 20.2 0 23.4 0 28.2 0 32 3.6 32 8.5c0 7-6 12.5-16 20z"/></svg>`;
+const HEART=(w,h,fill,vb='0 0 32 29')=>`<svg viewBox="${vb}" width="${w}" height="${h}" aria-hidden="true"><path fill="${fill}" d="M16 28.5C6 21 0 15.5 0 8.5 0 3.6 3.8 0 8.6 0c3.2 0 5.8 1.7 7.4 4.3C17.6 1.7 20.2 0 23.4 0 28.2 0 32 3.6 32 8.5c0 7-6 12.5-16 20z"/></svg>`;
 let store={},cur=null,DB=null,dl=null;
 try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -989,7 +989,7 @@ function epBox(k){
   if(k.format==='読切'){
     const pn=lastIdx(c.parts),pa=c.parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!prows.length)return '';
     const allP=prows.every(([e,i])=>ppg[i]>0);
-    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(36,32,'#ffb8c6')}<b>${t}</b></span>`:t};
+    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(48,41,'#ffb8c6','-1.5 -1.5 35 32')}<b>${t}</b></span>`:t};
     return box('台割構成',`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+1}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${allP&&PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>全${pn}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
   }
   const en=lastIdx(c.eps),ep=c.eps.slice(0,en),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),erows=ep.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!erows.length)return '';
