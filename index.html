@@ -397,12 +397,12 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .sh-t.sheps th{width:44px;text-align:center;color:var(--pr);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900}
 .sh-t.sheps.pts th{width:64px}
 .sh-t.sheps.pts td{padding-top:5px;padding-bottom:5px;line-height:1.6}
-.sh-t.sheps td.p{width:66px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-t.sheps td.p{width:74px;text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;padding-left:4px;padding-right:4px}
 .sh-t.sheps tfoot td,.sh-t.sheps tfoot th{border-top:1.5px solid var(--pk);font-weight:700;background:var(--pp)}
 .sh-t.sheps tfoot .tot td{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;color:var(--pr);font-size:1.15em}
-.sh-hp{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:38px;padding:0 3px;vertical-align:top;margin:-3px 0}
-.sh-hp svg{position:absolute;left:50%;top:50%;margin:-20px 0 0 -24px}
-.sh-hp b{position:relative;top:-2px;font-weight:900}
+.sh-hp{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:38px;padding:0 3px;vertical-align:middle;margin:-3px 0}
+.sh-hp svg{position:absolute;left:50%;top:50%;margin:-19px 0 0 -23px}
+.sh-hp b{position:relative;top:-2px;font-weight:inherit}
 .sh-hpc{float:right;font-size:.8em;color:var(--pr);white-space:nowrap}
 .sh-hpc svg{vertical-align:-1px}
 .sh-h2{display:flex;align-items:center;gap:12px;background:var(--phd);color:#fff;padding:14px 32px;background-image:radial-gradient(#ffffff38 1.6px,transparent 1.8px);background-size:8px 8px}
@@ -989,7 +989,7 @@ function epBox(k){
   if(k.format==='読切'){
     const pn=lastIdx(c.parts),pa=c.parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!prows.length)return '';
     const allP=prows.every(([e,i])=>ppg[i]>0);
-    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(48,41,'#ffb8c6','-1.5 -1.5 35 32')}<b>${t}</b></span>`:t};
+    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(46,38,'#ffb8c6','-1.5 -1.5 35 32')}<b>${t}</b></span>`:t};
     return box('台割構成',`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+1}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${allP&&PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>全${pn}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
   }
   const en=lastIdx(c.eps),ep=c.eps.slice(0,en),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),erows=ep.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!erows.length)return '';
