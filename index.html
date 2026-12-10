@@ -1101,7 +1101,17 @@ async function makePDF(sel){
     if(sh.scrollHeight>A4+2){
       const blocks=[...body0.children];blocks.forEach(b=>b.remove());
       let cur=sh;
-      for(const b of blocks){
+      for(let bi=0;bi<blocks.length;bi++){let b=blocks[bi];
+        /* 「話数構成・台割構成」がこのページに丸ごと入らず、相関図なら入るときは、相関図を先に置く。
+           どちらも入らないときは元の順（相関図がいちばん最後）のままページを分ける。
+           1ページより長い表は、その場から行で分けたほうがページが少なくなるので入れ替えない */
+        if(b.querySelector('.sheps')&&cur.scrollHeight<=A4+2){const ri=blocks.findIndex((x,i)=>i>bi&&x.classList.contains('relpdf'));
+          if(ri>0){const bd=cur.querySelector('.sh-body'),rel=blocks[ri],im=rel.querySelector('img');
+            bd.appendChild(b);const epsFits=cur.scrollHeight<=A4+2,epsBig=b.offsetHeight>A4-d.HH-100;b.remove();
+            if(!epsFits&&!epsBig){bd.appendChild(rel);let relFits=cur.scrollHeight<=A4+2;
+              if(!relFits&&im){const h=Math.min(620,rel.offsetHeight-(cur.scrollHeight-A4)-6-40);if(h>=360){im.style.maxHeight=h+'px';relFits=cur.scrollHeight<=A4+2}}
+              if(im)im.style.maxHeight='';rel.remove();
+              if(relFits){blocks.splice(ri,1);blocks.splice(bi,0,rel);b=rel}}}}
         let body=cur.querySelector('.sh-body');const big=cur.scrollHeight>A4+2,before=big?planSheet(cur,d.HH).length:1,isRel=b.classList.contains('relpdf');
         /* 相関図は、ページの残りが十分あるなら図を少し縮めてそのページに収める（次のページへ送って大きな空きを作らない） */
         const fitRel=avail=>{const im=b.querySelector('img'),h=Math.min(620,avail-40);if(!im||h<360)return false;im.style.maxHeight=h+'px';return true};
