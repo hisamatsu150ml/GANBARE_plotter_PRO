@@ -372,11 +372,17 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .sh-cc{border:1.5px solid var(--pk);min-width:0;display:flex;flex-direction:column}
 .sh-cch{padding:8px 10px 6px;border-bottom:1.5px solid var(--pk)}
 .sh-cch.hero{background:var(--phero)}
+.sh-cch{display:flex;align-items:center;gap:8px}
+.sh-cchl{flex:1;min-width:0}
+.sh-ca{flex:none;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;font-size:16px;white-space:nowrap}
+.sh-cc .sh-lb{table-layout:fixed}
+.sh-cc .sh-lb th{width:auto;background:var(--pth);font-size:.8em;font-weight:700;color:#333;padding:2px 8px;text-align:left}
+.sh-cc .sh-lb td{padding:4px 8px 6px;vertical-align:top}
 .sh-cn{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px;line-height:1.2;margin-top:2px}
 .sh-ck{font-size:.92em;color:#555}
 .sh-cc .sh-t th{width:66px}
 .sh-cd{padding:6px 10px 8px;border-top:1px solid var(--pk);white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-height:84px}
-.sh-cd::before{content:"詳細";display:block;font-size:.85em;font-weight:700;color:#777;margin-bottom:2px}
+.sh-cd::before{content:"詳細";display:block;font-size:.8em;font-weight:700;color:#333;background:var(--pth);margin:-6px -10px 5px;padding:2px 8px;border-bottom:1px solid var(--pk)}
 .sh-3 td{padding:4px 8px 5px}
 .sh-3 small{display:block;font-size:.8em;font-weight:700;color:#777;line-height:1.3}
 .sh-body{flex:1}
@@ -1000,10 +1006,13 @@ function epBox(k){
 function sheetC(){
   const k=K(),c=k.c,cs=c.chars.filter(ccHas),n=cs.length;
   const card=x=>{const lp=[['容姿',x.look],['性格',x.pers]].filter(r=>FL(r[1]).length),p3=[['一人称',x.fp],['二人称',x.sp],['呼び方',x.call]].filter(r=>FL(r[1]).length);
-    return `<div class="sh-cc"><div class="sh-cch${x.tags.includes('主人公')?' hero':''}">${x.tags.map(t=>`<span class="sh-role">${esc(t)}</span>`).join('')}<div class="sh-cn">${T(x.name)?esc(T(x.name)):'（名前未定）'}</div>${T(x.kana)||T(x.age)?`<div class="sh-ck">${esc(T(x.kana))}${T(x.kana)&&T(x.age)?'　':''}${age(T(x.age))}</div>`:''}</div>`
+    /* 年齢は名前の右側に「（24）」の形で。才・歳は付けない */
+    const ag=T(x.age).replace(/\s*[才歳]$/,'');
+    return `<div class="sh-cc"><div class="sh-cch${x.tags.includes('主人公')?' hero':''}"><div class="sh-cchl">${x.tags.map(t=>`<span class="sh-role">${esc(t)}</span>`).join('')}<div class="sh-cn">${T(x.name)?esc(T(x.name)):'（名前未定）'}</div>${T(x.kana)?`<div class="sh-ck">${esc(T(x.kana))}</div>`:''}</div>${ag?`<div class="sh-ca">（${esc(ag)}）</div>`:''}</div>`
     +(lp.length?`<table class="sh-t">${lp.map((r,i)=>`<tr><th${i?'':' style="border-top:0"'}>${r[0]}</th><td${i?'':' style="border-top:0"'}>${J(r[1],'、')}</td></tr>`).join('')}</table>`:'')
-    +(p3.length?`<table class="sh-t sh-3"${lp.length?'':' style="margin-top:-1px"'}><tr>${p3.map(r=>`<td><small>${r[0]}</small>${J(r[1],'、')}</td>`).join('')}</tr></table>`:'')
-    +(FL(x.refs).length?`<table class="sh-t sh-3"><tr><td><small>既存作品のリファレンスキャラクター</small>${J(x.refs,'、')}</td></tr></table>`:'')
+    /* 一人称・二人称・呼び方とリファレンスは、色付きの見出し行＋中身の行にして、ラベルと入力内容を見分けやすくする */
+    +(p3.length?`<table class="sh-t sh-lb"${lp.length?'':' style="margin-top:-1px"'}><tr>${p3.map(r=>`<th>${r[0]}</th>`).join('')}</tr><tr>${p3.map(r=>`<td>${J(r[1],'、')}</td>`).join('')}</tr></table>`:'')
+    +(FL(x.refs).length?`<table class="sh-t sh-lb"><tr><th>既存作品のリファレンスキャラクター</th></tr><tr><td>${J(x.refs,'、')}</td></tr></table>`:'')
     +(T(x.detail)?`<div class="sh-cd">${esc(T(x.detail))}</div>`:'<div style="flex:1"></div>')+`</div>`};
   const mobs=c.mobs.filter(x=>T(x.name)||T(x.detail)),ex=FL(c.extras);
   const subR=[...mobs.map(x=>[`${T(x.name)?esc(T(x.name)):'（名前未定）'}${T(x.kana)?`<br><span style="font-weight:400;font-size:.9em">${esc(T(x.kana))}</span>`:''}`,T(x.detail)?esc(T(x.detail)):'']),...(ex.length?[['その他',ex.map(esc).join('、')]]:[])];
@@ -1013,7 +1022,7 @@ function sheetC(){
   let b='';
   if(n){const cols=n<=3?n:n===4?2:3;for(let i=0;i<n;i+=cols)b+=row(`repeat(${cols},minmax(0,1fr))`,cs.slice(i,i+cols).map(card).join(''),'grow')}
   if(stB&&subB)b+=row('minmax(0,1fr) minmax(0,1.5fr)',stB+subB,'eqh');else if(stB||subB)b+=row('minmax(0,1fr)',stB||subB);
-  if(T(c.synopsis))b+=row('minmax(0,1fr)',box('おおまかなあらすじ',esc(T(c.synopsis))),'grow sh-syn');
+  if(T(c.synopsis))b+=row('minmax(0,1fr)',box('おおまかなあらすじ',`<div class="sh-12">${esc(T(c.synopsis))}</div>`),'grow sh-syn');
   {const eb=epBox(k);if(eb)b+=row('minmax(0,1fr)',eb,'mv')}
   if(T(c.memo))b+=row('minmax(0,1fr)',box('作品メモ',esc(T(c.memo))),'mv');
   return head('キャラ型',c.title,T(c.subtitle)?`<div class="sh-sub">〜${esc(T(c.subtitle))}〜</div>`:'','',k,T(c.genre)?`<span class="sh-tag">${esc(T(c.genre))}</span>`:'')
