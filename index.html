@@ -264,7 +264,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .rfield .bold .rl{stroke-width:5}.rfield .bold.on .rl{stroke-width:7}
 .rcols .rbold{width:auto;min-width:44px;height:34px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;margin-left:6px;padding:0 10px}
 .rcols .rbold[aria-pressed=true]{background:var(--ink);color:var(--paper);outline:none}
-.rn{position:absolute;transform:translate(-50%,-50%);min-width:96px;max-width:170px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;font-weight:700;font-size:15px;line-height:1.3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;overflow-wrap:anywhere}
+.rn{position:absolute;transform:translate(-50%,-50%);width:max-content;min-width:96px;max-width:170px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 var(--ink);text-align:center;font-weight:700;font-size:15px;line-height:1.3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;overflow-wrap:anywhere}
 .rn small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
 .rn.hero{border-color:var(--red);box-shadow:0 3px 0 var(--red)}
 .rn.hero small{color:var(--red)}
@@ -539,7 +539,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
   <div class="rhow">
    <figure><img src="howto/rel-1.jpg" alt="人物の箱をドラッグして動かす"><figcaption><b>1. 動かす</b>人物の箱をドラッグすると、好きな場所に動かせます。</figcaption></figure>
    <figure><img src="howto/rel-2.jpg" alt="2人をつづけてタップして線でつなぐ"><figcaption><b>2. つなぐ</b>人物を2人つづけてタップすると、矢印の線が引けます。逆の順でタップすると反対向きの線がもう1本引けます。</figcaption></figure>
-   <figure><img src="howto/rel-3.jpg" alt="線の設定パネル"><figcaption><b>3. 線を設定する</b>線をタップすると、矢印の向き・色（5色）・太さ（「太」で2倍）・関係のメモ（10字）を設定できます。</figcaption></figure>
+   <figure><img src="howto/rel-3.jpg" alt="線の設定パネル"><figcaption><b>3. 線を設定する</b>線をタップすると、矢印の向き・色（5色）・太さ（「太」で2倍）・関係のメモ（15字）を設定できます。</figcaption></figure>
    <figure><img src="howto/rel-4.jpg" alt="何もないところをドラッグして囲む"><figcaption><b>4. 囲む</b>何もないところをドラッグすると囲みができます。「同級生」など名前（10字）と色を付けられます。「囲いをすべて消す」でまとめて消せます。</figcaption></figure>
    <figure><img src="howto/rel-5.jpg" alt="人物の追加ボタン"><figcaption><b>5. 人物を足す</b>「＋人物を追加」で企画書にない人物を10人まで置けます。人物の箱を選ぶと肩書きも書き換えられます。</figcaption></figure>
    <figure><img src="howto/rel-6.jpg" alt="出力対象のチェックボックス"><figcaption><b>6. 企画書PDFに入れる</b>上の「出力対象」で「相関図」にチェックすると、PDFの最後に相関図が付きます。</figcaption></figure>
@@ -577,7 +577,7 @@ const RTYPES=['ab','ba','both','line','dash'];
 function cleanRel(v){
   const o={pos:{},edges:[],extra:[],sub:{},groups:[],moved:!!(v&&v.moved)};if(!v||typeof v!=='object')return o;
   if(v.pos&&typeof v.pos==='object')Object.keys(v.pos).slice(0,200).forEach(n=>{const p=v.pos[n];if(p&&Number.isFinite(+p.x)&&Number.isFinite(+p.y))o.pos[String(n).slice(0,40)]={x:+p.x,y:+p.y}});
-  if(Array.isArray(v.edges))v.edges.slice(0,300).forEach(e=>{if(e&&typeof e.a==='string'&&typeof e.b==='string'&&e.a!==e.b)o.edges.push({a:e.a.slice(0,40),b:e.b.slice(0,40),type:RTYPES.includes(e.type)?e.type:'line',c:[0,1,2,3,4].includes(e.c)?e.c:0,bold:e.bold===true,label:typeof e.label==='string'?e.label.slice(0,10):''})});
+  if(Array.isArray(v.edges))v.edges.slice(0,300).forEach(e=>{if(e&&typeof e.a==='string'&&typeof e.b==='string'&&e.a!==e.b)o.edges.push({a:e.a.slice(0,40),b:e.b.slice(0,40),type:RTYPES.includes(e.type)?e.type:'line',c:[0,1,2,3,4].includes(e.c)?e.c:0,bold:e.bold===true,label:typeof e.label==='string'?e.label.slice(0,15):''})});
   if(Array.isArray(v.groups))v.groups.slice(0,30).forEach(g=>{if(g&&typeof g.id==='string'&&/^[\w-]{1,30}$/.test(g.id)&&[g.x,g.y,g.w,g.h].every(n=>Number.isFinite(+n)))o.groups.push({id:g.id,x:+g.x,y:+g.y,w:Math.max(40,+g.w),h:Math.max(40,+g.h),label:typeof g.label==='string'?g.label.slice(0,10):'',c:[0,1,2,3,4].includes(g.c)?g.c:2})});
   if(Array.isArray(v.extra))v.extra.slice(0,10).forEach(x=>{if(x&&typeof x.id==='string'&&/^[\w-]{1,30}$/.test(x.id))o.extra.push({id:x.id,name:typeof x.name==='string'?x.name.slice(0,10):'',desc:typeof x.desc==='string'?x.desc.slice(0,10):''})});
   if(v.sub&&typeof v.sub==='object')Object.keys(v.sub).slice(0,100).forEach(n=>{if(typeof v.sub[n]==='string')o.sub[String(n).slice(0,40)]=v.sub[n].slice(0,10)});
@@ -1022,7 +1022,7 @@ function sheetC(){
   let b='';
   if(n){const cols=n<=3?n:n===4?2:3;for(let i=0;i<n;i+=cols)b+=row(`repeat(${cols},minmax(0,1fr))`,cs.slice(i,i+cols).map(card).join(''),'grow')}
   if(stB&&subB)b+=row('minmax(0,1fr) minmax(0,1.5fr)',stB+subB,'eqh');else if(stB||subB)b+=row('minmax(0,1fr)',stB||subB);
-  if(T(c.synopsis))b+=row('minmax(0,1fr)',box('おおまかなあらすじ',`<div class="sh-12">${esc(T(c.synopsis))}</div>`),'grow sh-syn');
+  if(T(c.synopsis))b+=row('minmax(0,1fr)',box('おおまかなあらすじ',`<div class="sh-12 sh-synf" style="font-size:14.93px">${esc(T(c.synopsis))}</div>`),'grow sh-syn');
   {const eb=epBox(k);if(eb)b+=row('minmax(0,1fr)',eb,'mv')}
   if(T(c.memo))b+=row('minmax(0,1fr)',box('作品メモ',esc(T(c.memo))),'mv');
   return head('キャラ型',c.title,T(c.subtitle)?`<div class="sh-sub">〜${esc(T(c.subtitle))}〜</div>`:'','',k,T(c.genre)?`<span class="sh-tag">${esc(T(c.genre))}</span>`:'')
@@ -1069,6 +1069,28 @@ async function makePDF(sel){
     return parts;
   };
   /* 2ページ以上になりそうなら、1枚目のページ番号の場所を先に空けてから測る */
+  /* キャラ型の「おおまかなあらすじ」はふだん11.2pt。少し小さくすれば（下限10.3pt）枠がページをまたがずに収まり、
+     ページ数が減るときだけ文字を小さくする。項目の枠は途中で切らずにページへ詰める前提で数える */
+  for(const d of docs){
+    const syn=d.sh.querySelector('.sh-synf');if(!syn)continue;
+    if(docs.length>1||d.sh.scrollHeight>A4+2)d.sh.querySelector('.sh-h')?.classList.add('haspg');
+    /* 実際の割り付けと同じやり方（項目をページへ順に入れ、はみ出したら次のページへ）を試しに行って数える */
+    const body=d.sh.querySelector('.sh-body'),blocks=[...body.children],probe=mk(d.hd2()+`<div class="sh-body"></div>`+foot(d.ttl));fitH2(probe);const pb=probe.querySelector('.sh-body');
+    const sim=()=>{blocks.forEach(b=>b.remove());let cur=sh0,pages=1,sp=0,ep=0;
+      for(const b of blocks){const cb=cur===sh0?body:pb;cb.appendChild(b);
+        if(cur.scrollHeight>A4+2&&cb.children.length>1){
+          if(b.offsetHeight>A4-d.HH-100){const cap=A4-d.HH-40;let over=cur.scrollHeight-A4;
+            if(b.offsetHeight-over<A4*0.3){pages++;b.remove();pb.innerHTML='';pb.appendChild(b);over=Math.max(0,probe.scrollHeight-A4)}
+            if(b.querySelector('.sh-synf'))sp=pages;if(b.querySelector('.sheps'))ep=pages;
+            pages+=Math.ceil(over/cap);b.remove();pb.innerHTML='';const sp_=document.createElement('div');sp_.style.height=(over%cap)+'px';pb.appendChild(sp_);cur=probe;continue}
+          else{pages++;b.remove();[...pb.children].forEach(x=>x!==b&&x.remove());pb.appendChild(b);cur=probe}}
+        if(b.querySelector('.sh-synf'))sp=pages;if(b.querySelector('.sheps'))ep=pages}
+      blocks.forEach(b=>{b.style.display='';body.appendChild(b)});pb.innerHTML='';
+      return pages*10000+sp*100+ep};
+    const sh0=d.sh;
+    let best=null;for(let t=112;t>=103;t--){const pt=t/10;syn.style.fontSize=(pt*4/3).toFixed(2)+'px';const n=sim();if(!best||n<best.n)best={n,pt}}
+    syn.style.fontSize=(best.pt*4/3).toFixed(2)+'px';probe.remove();
+  }
   const multi=docs.length>1||docs.some(d=>d.sh.scrollHeight>A4+2);
   for(const d of docs){
     const sh=d.sh,body0=sh.querySelector('.sh-body');
@@ -1089,8 +1111,10 @@ async function makePDF(sel){
         if(big&&planSheet(cur,d.HH).length===before)continue;
         if(big&&isRel&&fitRel(availBig)&&planSheet(cur,d.HH).length===before)continue;
         if(!big&&isRel&&cur.scrollHeight>A4+2&&fitRel(b.offsetHeight-(cur.scrollHeight-A4)-6)&&cur.scrollHeight<=A4+2)continue;
-        /* 表の行で分けられる大きな項目（1ページの半分以上）は、次のページへ送らずその場から続けて分ける */
-        const rowSplit=b.querySelectorAll('.sh-t tr').length>3&&getComputedStyle(b).gridTemplateColumns.trim().split(/\s+/).length===1&&b.offsetHeight>A4*0.45;
+        /* 1ページに入りきらない大きな表だけは、次のページへ送らずその場から表の行で分ける（それ以外の項目は途中で切らない） */
+        const rowSplit=b.querySelectorAll('.sh-t tr').length>3&&getComputedStyle(b).gridTemplateColumns.trim().split(/\s+/).length===1&&b.offsetHeight>A4-d.HH-100
+          /* ただし、そのページの残りが少なく（3割未満）表の頭だけが載ってしまうときは、次のページから始める */
+          &&!(cur.scrollHeight>A4+2&&b.offsetHeight-(cur.scrollHeight-A4)<A4*0.3);
         if(cur.scrollHeight>A4+2&&body.children.length>1&&!rowSplit){
           b.remove();b.classList.remove('grow');
           cur=mk(d.hd2()+`<div class="sh-body"></div>`+foot(d.ttl));fitH2(cur);
@@ -1285,7 +1309,7 @@ function openEdge(i){
   closeNode(true);relEdge=i;const A=R.pos[e.a],B=R.pos[e.b],na=relName(e.a),nb=relName(e.b);
   P.innerHTML=`<h3>${esc(na)} → ${esc(nb)} の線</h3><div class="rtypes">${RTYPES.map(t=>`<button aria-pressed="${e.type===t}" data-rt="${t}" title="${RICON[t][1]}">${RICON[t][0]}<small>${t==='ab'?esc(na.slice(0,3))+'→':t==='ba'?'←'+esc(na.slice(0,3)):RICON[t][1]}</small></button>`).join('')}</div>
    <div class="rcols">色${[0,1,2,3,4].map(c=>`<button class="rg${c}" data-rc="${c}" aria-pressed="${(e.c||0)===c}" aria-label="色${c+1}"></button>`).join('')}<button class="rbold" data-rb aria-pressed="${!!e.bold}" title="線を2倍の太さにする">太</button></div>
-   <div class="f"><input id="relLbl" maxlength="10" value="${esc(e.label)}" placeholder="関係（例：幼なじみ）"><span class="cnt" id="relCnt">${len(e.label)}/10</span></div>
+   <div class="f"><input id="relLbl" maxlength="15" value="${esc(e.label)}" placeholder="関係（例：幼なじみ）"><span class="cnt" id="relCnt">${len(e.label)}/15</span></div>
    <div class="row"><button class="btn warn" id="relDel">線を消す</button><button class="btn pri" id="relOk">閉じる</button></div>`;
   P.hidden=false;placePanel(P,(A.x+B.x)/2,(A.y+B.y)/2,250);
   $('relF').querySelectorAll('#relSvg g').forEach(g=>g.classList.toggle('on',g.querySelector('.rh')?.dataset.e==String(i)));
@@ -1381,8 +1405,8 @@ function relRefreshNode(key){const el=relEl(key),p=relPeople().all.find(q=>q.key
     if(e.target===F||e.target.closest('svg')&&!e.target.closest('.rh')){if(relSel)closeNode();if(relEdge>=0)closeEdge();if(relG)closeGroup()}
   });
   BX.addEventListener('input',e=>{
-    const R=K().rel,id=e.target.id,v=e.target.value.slice(0,10),cnt=(c,m)=>{const el=$(c);if(el){el.textContent=len(v)+'/'+m;el.classList.toggle('full',len(v)>=m)}};
-    if(id==='relLbl'){const ed=R.edges[relEdge];if(!ed)return;ed.label=v;cnt('relCnt',10);touch();relEdges();return}
+    const R=K().rel,id=e.target.id,v=e.target.value.slice(0,e.target.id==='relLbl'?15:10),cnt=(c,m)=>{const el=$(c);if(el){el.textContent=len(v)+'/'+m;el.classList.toggle('full',len(v)>=m)}};
+    if(id==='relLbl'){const ed=R.edges[relEdge];if(!ed)return;ed.label=v;cnt('relCnt',15);touch();relEdges();return}
     if(id==='rgName'){const g=R.groups.find(x=>x.id===relG);if(!g)return;g.label=v;cnt('rgNameC',10);touch();const l=$('relF').querySelector(`.rgl[data-g="${g.id}"]`);if(l)l.innerHTML=v?esc(v):'<span class="ph">グループ名</span>';return}
     if(!relSel)return;
     if(id==='rnSub'){R.sub[relSel]=v;cnt('rnSubC',10)}
