@@ -92,6 +92,9 @@ h1 span{background:var(--paper);padding:0 .15em;box-decoration-break:clone;-webk
 .tab{flex:1 1 0;height:48px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill,var(--bg));font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:900;font-size:17px}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .ep.xe{grid-template-columns:78px minmax(0,1fr) 96px 44px}
+.ep.xe.xp{grid-template-columns:94px minmax(0,1fr) 96px 44px}.xp .xst input{width:48px}
+@media(max-width:600px){.ep.xe.xp{grid-template-columns:86px minmax(0,1fr) 84px 44px}.xp .xst input{width:42px}}
+.xmode{margin:0 0 14px}.seg.xmode button[aria-checked=true]{background:var(--red);color:#fff}
 .xst{display:flex;align-items:center;gap:3px}
 .xst input{width:54px;min-height:36px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);padding:0 4px;font:inherit;font-weight:900;color:var(--red);text-align:right}
 @media(max-width:600px){.ep.xe{grid-template-columns:70px minmax(0,1fr) 84px 44px}}
@@ -136,7 +139,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 .hint{margin:0 0 12px;color:var(--sub);font-size:14px}
 .f{position:relative;margin-top:8px}
 .f input,.f textarea,.f select,.sel{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:6px;padding:10px 12px;font-size:16px;min-height:44px}
-.f textarea{min-height:110px;resize:vertical;line-height:1.7;padding-bottom:26px}
+.f textarea{min-height:110px;resize:none;line-height:1.7;padding-bottom:26px}
 .f input{padding-right:64px}
 .f input:focus,.f textarea:focus,.sel:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--tone)}
 .cnt{position:absolute;right:10px;bottom:8px;font-size:13px;color:var(--sub);pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -484,6 +487,7 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 
   <section class="st" id="hw3"><div><h3><i>3</i>入力のしかた</h3>
    <ul><li>各欄の右下（右端）の数字は<b>いまの文字数／上限</b>です。上限に届くと赤くなり、それ以上は入りません。</li>
+   <li>文章の欄は、<b>書いた量に合わせて自動で伸びます</b>。</li>
    <li><kbd>＋〇〇を追加</kbd> で欄を増やせます。横の小さな数字は「いまの数／最大数」です。</li>
    <li><kbd>×</kbd> でその欄を消せます。最後の1つは消えません。</li>
    <li>連載／読切などのボタンは、<b>もう一度押すと選択が外れます</b>。</li></ul></div>
@@ -506,11 +510,12 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
   <section class="st" id="hw6"><div><h3><i>6</i>各話の展開とページ数（キャラ型）</h3>
    <ul><li>最初は1〜5話。<kbd>＋話を追加</kbd> で最大30話まで増やせます。</li>
    <li>話数構成（読切では台割構成）は<b>企画型のタブにもあり、キャラ型と同じ内容</b>です。どちらで書いても両方に入ります。</li>
-   <li>30話を超えるときなどは、相関図の右の<b>「追加データ」タブ</b>に別の話数構成を書けます。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます（最初は10話分、＋でさらに20話分まで）。5話・6話ごとの小計と合計が出ます。タブの中のボタンで、追加データだけをPDF・テキストに書き出せます（上の全体の出力には入りません）。</li>
-   <li>各話の欄には<b>その話で消化する課題や展開</b>を100字以内で簡潔に。タイトルではなく「何が起きるか」を書くのがコツです。</li>
+   <li>30話を超えるときなどは、相関図の右の<b>「追加データ」タブ</b>に別の話数構成を書けます。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます（最初は10話分、＋でさらに20話分まで）。各話の展開は300字まで書けます。5話・6話ごとの小計と合計が出ます。タブの中のボタンで、追加データだけをPDF・テキストに書き出せます（上の全体の出力には入りません）。</li>
+   <li>「追加データ」のいちばん上の<b>「話数・台割」</b>を切り替えると、<b>台割構成</b>も書けます。「第□部」に始まりの部を入れられ、最大30部、各350字まで。ページ数の合計と、♥を付けた部の小計・割合（％）が出ます。PDF・テキストには、いま選んでいるほうだけが出ます（もう片方に書いた内容も残ります）。</li>
+   <li>各話の欄には<b>その話で消化する課題や展開</b>を250字以内で簡潔に。タイトルではなく「何が起きるか」を書くのがコツです。</li>
    <li>右（スマホでは下）にページ数を入れると、<b>合計が自動で計算</b>されます。</li>
    <li>「5話ごと」「6話ごと」のチェックで、小計の単位を選べます（チェックなしなら小計は出ません）。</li>
-   <li>上で<b>「読切」を選ぶと「台割構成」に切り替わります</b>。第1部〜第3部（最大第10部）に各150字以内で展開を書き、ページ数の合計が出ます。</li>
+   <li>上で<b>「読切」を選ぶと「台割構成」に切り替わります</b>。第1部〜第3部（最大第10部）に各250字以内で展開を書き、ページ数の合計が出ます。</li>
    <li>台割のページ数の下の<kbd>♥</kbd>を押すと、PDFでその部のページ数にハートが付きます。ハートを付けた部のページ数の小計と、全体に占める割合（％）が合計の横に出ます。</li></ul></div>
    <figure class="shot"><img src="howto/7-eps.jpg" alt="各話の入力欄とページ数の合計表示" loading="lazy"><figcaption>全10話・合計264ページの例</figcaption></figure></section>
 
@@ -537,12 +542,12 @@ main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 80px}
 <div class="ov" id="relHow" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rhT" style="max-width:760px">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 id="rhT" style="flex:1;margin:0">相関図の使い方</h2><button class="btn" id="rhX">✕ 閉じる</button></div>
   <div class="rhow">
-   <figure><img src="howto/rel-1.jpg" alt="人物の箱をドラッグして動かす"><figcaption><b>1. 動かす</b>人物の箱をドラッグすると、好きな場所に動かせます。</figcaption></figure>
-   <figure><img src="howto/rel-2.jpg" alt="2人をつづけてタップして線でつなぐ"><figcaption><b>2. つなぐ</b>人物を2人つづけてタップすると、矢印の線が引けます。逆の順でタップすると反対向きの線がもう1本引けます。</figcaption></figure>
-   <figure><img src="howto/rel-3.jpg" alt="線の設定パネル"><figcaption><b>3. 線を設定する</b>線をタップすると、矢印の向き・色（5色）・太さ（「太」で2倍）・関係のメモ（15字）を設定できます。</figcaption></figure>
-   <figure><img src="howto/rel-4.jpg" alt="何もないところをドラッグして囲む"><figcaption><b>4. 囲む</b>何もないところをドラッグすると囲みができます。「同級生」など名前（10字）と色を付けられます。「囲いをすべて消す」でまとめて消せます。</figcaption></figure>
-   <figure><img src="howto/rel-5.jpg" alt="人物の追加ボタン"><figcaption><b>5. 人物を足す</b>「＋人物を追加」で企画書にない人物を10人まで置けます。人物の箱を選ぶと肩書きも書き換えられます。</figcaption></figure>
-   <figure><img src="howto/rel-6.jpg" alt="出力対象のチェックボックス"><figcaption><b>6. 企画書PDFに入れる</b>上の「出力対象」で「相関図」にチェックすると、PDFの最後に相関図が付きます。</figcaption></figure>
+   <figure><img src="howto/rel-1.jpg" loading="lazy" alt="人物の箱をドラッグして動かす"><figcaption><b>1. 動かす</b>人物の箱をドラッグすると、好きな場所に動かせます。</figcaption></figure>
+   <figure><img src="howto/rel-2.jpg" loading="lazy" alt="2人をつづけてタップして線でつなぐ"><figcaption><b>2. つなぐ</b>人物を2人つづけてタップすると、矢印の線が引けます。逆の順でタップすると反対向きの線がもう1本引けます。</figcaption></figure>
+   <figure><img src="howto/rel-3.jpg" loading="lazy" alt="線の設定パネル"><figcaption><b>3. 線を設定する</b>線をタップすると、矢印の向き・色（5色）・太さ（「太」で2倍）・関係のメモ（15字）を設定できます。</figcaption></figure>
+   <figure><img src="howto/rel-4.jpg" loading="lazy" alt="何もないところをドラッグして囲む"><figcaption><b>4. 囲む</b>何もないところをドラッグすると囲みができます。「同級生」など名前（10字）と色を付けられます。「囲いをすべて消す」でまとめて消せます。</figcaption></figure>
+   <figure><img src="howto/rel-5.jpg" loading="lazy" alt="人物の追加ボタン"><figcaption><b>5. 人物を足す</b>「＋人物を追加」で企画書にない人物を10人まで置けます。人物の箱を選ぶと肩書きも書き換えられます。</figcaption></figure>
+   <figure><img src="howto/rel-6.jpg" loading="lazy" alt="出力対象のチェックボックス"><figcaption><b>6. 企画書PDFに入れる</b>上の「出力対象」で「相関図」にチェックすると、PDFの最後に相関図が付きます。</figcaption></figure>
   </div>
 </div></div>
 <div class="ov" id="smD" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="smT" style="max-width:760px">
@@ -572,7 +577,7 @@ const TAGS=['主人公','ヒーロー','ヒロイン','相棒','攻め','受け'
 const bc=()=>({tags:[],name:'',kana:'',age:'',look:[''],pers:[''],detail:'',fp:[''],sp:[''],call:[''],refs:['']});
 const bm=()=>({name:'',kana:'',detail:''});
 const blankC=()=>({title:'',subtitle:'',genre:'',chars:[bc(),bc()],mobs:[bm()],extras:[''],when:'現代',where:'日本',place:'',synopsis:'',parts:Array.from({length:3},()=>({t:'',p:'',h:''})),eps:Array.from({length:5},()=>({t:'',p:''})),epU:'',memo:''});
-const NEW={chars:()=>({name:'',kana:'',age:'',detail:'',refs:['']}),'c.chars':bc,'c.mobs':bm,'c.eps':()=>({t:'',p:''}),xeps:()=>({t:'',p:''}),'c.parts':()=>({t:'',p:'',h:''})};
+const NEW={chars:()=>({name:'',kana:'',age:'',detail:'',refs:['']}),'c.chars':bc,'c.mobs':bm,'c.eps':()=>({t:'',p:''}),xeps:()=>({t:'',p:''}),xparts:()=>({t:'',p:'',h:''}),'c.parts':()=>({t:'',p:'',h:''})};
 const RTYPES=['ab','ba','both','line','dash'];
 function cleanRel(v){
   const o={pos:{},edges:[],extra:[],sub:{},groups:[],moved:!!(v&&v.moved)};if(!v||typeof v!=='object')return o;
@@ -583,7 +588,7 @@ function cleanRel(v){
   if(v.sub&&typeof v.sub==='object')Object.keys(v.sub).slice(0,100).forEach(n=>{if(typeof v.sub[n]==='string')o.sub[String(n).slice(0,40)]=v.sub[n].slice(0,10)});
   return o;
 }
-const blank=()=>({xStart:'31',xeps:Array.from({length:10},()=>({t:'',p:''})),xepU:'',rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
+const blank=()=>({xMode:'eps',xpStart:'1',xparts:Array.from({length:10},()=>({t:'',p:'',h:''})),xStart:'31',xeps:Array.from({length:10},()=>({t:'',p:''})),xepU:'',rel:{pos:{},edges:[],extra:[],sub:{},groups:[]},cut:{},yobi:'',author:'',email:'',tel:'',c:blankC(),labels:[''],format:'',genreCat:'',overview:'',titles:[''],catch:'',selling:'',serial:{male:50,min:12,max:25},buyer:{male:50,min:18,max:35},works:[''],when:'現代',whereSel:'日本',where:'',who:'',why:[''],what:[''],big:'',small:'',genres:[''],chars:[{name:'',kana:'',age:'',detail:'',refs:['']}],synopsis:'',notes:''});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const len=s=>[...String(s||'')].length;
@@ -634,7 +639,7 @@ try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function make(k){const id=newId();store[id]={id,updated:0,k:k||blank()};return id}
 const autoU=n=>(n===10||n===15)?'5':(n===12||n===18)?'6':'';
-function fix(p){const b=blank();p.k=Object.assign(b,p.k||{});p.k.rel=cleanRel(p.k.rel);const oc=p.k.c||{};p.k.c=Object.assign(blankC(),oc);if(!('epU' in oc))p.k.c.epU=autoU(p.k.c.eps.length);[...p.k.chars,...p.k.c.chars].forEach(c=>{if(c&&!Array.isArray(c.refs))c.refs=['']});markCuts(p.k);{const x=p.k.xeps;while(x.length>10&&!T(x[x.length-1].t)&&!T(x[x.length-1].p))x.pop()}return p}
+function fix(p){const b=blank();p.k=Object.assign(b,p.k||{});p.k.rel=cleanRel(p.k.rel);const oc=p.k.c||{};p.k.c=Object.assign(blankC(),oc);if(!('epU' in oc))p.k.c.epU=autoU(p.k.c.eps.length);[...p.k.chars,...p.k.c.chars].forEach(c=>{if(c&&!Array.isArray(c.refs))c.refs=['']});markCuts(p.k);if(!Array.isArray(p.k.xparts)||!p.k.xparts.length)p.k.xparts=blank().xparts;[p.k.xeps,p.k.xparts].forEach(x=>{while(x.length>10&&!T(x[x.length-1].t)&&!T(x[x.length-1].p))x.pop()});return p}
 /* 省略して写した欄（末尾が「……」で、もう片方の長い文章の書き出しと同じもの）に印を付ける。印のある欄は書き直しても、もう片方へ写さない */
 function markCuts(k){const c=k.cut&&typeof k.cut==='object'&&!Array.isArray(k.cut)?k.cut:{},L=s=>[...String(s||'')].length,cutOf=(sh,lo,max)=>{sh=String(sh||'');lo=String(lo||'');return sh.endsWith('……')&&L(lo)>max&&lo.startsWith(sh.slice(0,-2))};
   const o={};Object.keys(c).forEach(x=>{if(c[x]===true&&/^(c\.title|synopsis|chars\.\d+\.detail)$/.test(x))o[x]=true});
@@ -704,7 +709,7 @@ function cMobs(){
 }
 function cParts(){
   const a=K().c.parts;
-  return a.map((e,i)=>`<div class="ep pt"><span class="epn">第${i+1}部</span>${txt('c.parts.'+i+'.t',150,i===0?'例：主人公と相棒の出会い。事件が起き、二人で動き出すまで':'このパートで描く展開',3)}<div class="pgw"><label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.parts.${i}.p" value="${esc(e.p)}" aria-label="第${i+1}部のページ数"><span>P</span></label><button class="hrt" data-hrt="${i}" aria-pressed="${e.h==='1'}" aria-label="第${i+1}部のページ数にハートを付ける" title="PDFでページ数にハートを付けます">${HEART(18,16,'currentColor')}</button></div>${i>=3&&i===a.length-1?`<button class="x" data-del="c.parts.${i}" aria-label="第${i+1}部を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+  return a.map((e,i)=>`<div class="ep pt"><span class="epn">第${i+1}部</span>${txt('c.parts.'+i+'.t',250,i===0?'例：主人公と相棒の出会い。事件が起き、二人で動き出すまで':'このパートで描く展開',3)}<div class="pgw"><label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.parts.${i}.p" value="${esc(e.p)}" aria-label="第${i+1}部のページ数"><span>P</span></label><button class="hrt" data-hrt="${i}" aria-pressed="${e.h==='1'}" aria-label="第${i+1}部のページ数にハートを付ける" title="PDFでページ数にハートを付けます">${HEART(18,16,'currentColor')}</button></div>${i>=3&&i===a.length-1?`<button class="x" data-del="c.parts.${i}" aria-label="第${i+1}部を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
   +(a.length<10?`<button class="add" data-add="c.parts">＋部を追加<small>${a.length}/10</small></button>`:'')
   +`<div class="sum" data-sum="pt">${ptSum()}</div>`;
 }
@@ -716,7 +721,7 @@ const epRange=(s,e)=>e-s>1?`${s+1}〜${e}話`:`${e}話`;
 function cEps(){
   const a=K().c.eps;
   const u=K().c.epU;
-  return `<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-epu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-epu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`+a.map((e,i)=>`<div class="ep"><span class="epn">${i+1}話</span>${txt('c.eps.'+i+'.t',100,i===0?'例：主人公と相棒が最悪の出会い。互いの秘密に気づかないまま、店を賭けた勝負が始まる':'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.eps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}話のページ数"><span>P</span></label>${i>=5&&i===a.length-1?`<button class="x" data-del="c.eps.${i}" aria-label="${i+1}話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+  return `<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-epu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-epu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`+a.map((e,i)=>`<div class="ep"><span class="epn">${i+1}話</span>${txt('c.eps.'+i+'.t',250,i===0?'例：主人公と相棒が最悪の出会い。互いの秘密に気づかないまま、店を賭けた勝負が始まる':'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="c.eps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}話のページ数"><span>P</span></label>${i>=5&&i===a.length-1?`<button class="x" data-del="c.eps.${i}" aria-label="${i+1}話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
   +(a.length<30?`<button class="add" data-add="c.eps">＋話を追加<small>${a.length}/30</small></button>`:'')
   +`<div class="sum" data-sum="ep">${epSum()}</div>`;
 }
@@ -735,7 +740,7 @@ function renderC(){
   +sec('その他に等しいモブ','',list('c.extras',1,30,['例：クラスメイトA'],'モブ'))
   +sec('舞台','世界設定',`<div class="grid2"><div><span class="lab">時代</span><div class="f">${opt('c.when',['現代','過去','未来'])}</div></div><div><span class="lab">場所</span><div style="margin-top:8px">${seg('c.where',['日本','日本以外'])}</div></div></div><span class="lab">世界設定</span>${inp('c.place',30,'例：架空の学園都市')}`)
   +sec('おおまかなあらすじ','',txt('c.synopsis',800,'',10))
-  +(k.format==='読切'?sec('台割構成','読切のページ配分。各パートの展開を簡潔に（150字）。右にページ数、その下の♥でPDFのページ数にハートが付きます',cParts()):sec('話数構成','各話で消化する課題や展開を簡潔に（100字）。右にページ数',cEps()))
+  +(k.format==='読切'?sec('台割構成','読切のページ配分。各パートの展開を簡潔に（250字）。右にページ数、その下の♥でPDFのページ数にハートが付きます',cParts()):sec('話数構成','各話で消化する課題や展開を簡潔に（250字）。右にページ数',cEps()))
   +sec('作品メモ','',txt('c.memo',240,'',4));
 }
 const opt=(p,arr)=>`<select class="sel" data-p="${p}">${arr.map(o=>`<option${get(p)===o?' selected':''}>${o}</option>`).join('')}</select>`;
@@ -765,15 +770,29 @@ function renderK(){
       <span class="lab">ジャンル</span><div class="row li"><span class="num">1</span><div class="f" style="margin-top:0"><select class="sel" data-p="genreCat" aria-label="ジャンル1（分類）"><option value="">分類を選ぶ</option>${GEN.map(g=>`<option${k.genreCat===g?' selected':''}>${g}</option>`).join('')}</select></div></div>${list('genres',2,5,['例：グルメ','例：異世界'],'ジャンル',1)}`)
   +sec('キャラクター','いちばん上のキャラが主人公になります',chars())
   +sec('あらすじ','1話目のプロットの雰囲気で、簡潔に',txt('synopsis',400,'',8))
-  +(k.format==='読切'?sec('台割構成','キャラ型の台割構成と共通です（どちらで書いても両方に入ります）。各パートの展開を簡潔に（150字）。右にページ数',cParts()):sec('話数構成','キャラ型の話数構成と共通です（どちらで書いても両方に入ります）。各話の展開を簡潔に（100字）。右にページ数',cEps()))
+  +(k.format==='読切'?sec('台割構成','キャラ型の台割構成と共通です（どちらで書いても両方に入ります）。各パートの展開を簡潔に（250字）。右にページ数',cParts()):sec('話数構成','キャラ型の話数構成と共通です（どちらで書いても両方に入ります）。各話の展開を簡潔に（250字）。右にページ数',cEps()))
   ;
 }
-function render(){renderK();renderC();renderX();if(curTab==='rel')renderRel()}
-/* ---- 追加データ：始まりの話数を決めて書ける話数構成（10話分＋追加で20話分。全体の出力には入れない） ---- */
+function render(){renderK();renderC();renderX();if(curTab==='rel')renderRel();grow()}
+/* 複数行の入力欄を、書いた文字がすべて見える高さまで伸ばす（元の高さより小さくはしない）。
+   隠れているタブの欄は測れないので、タブを開いたときに測る */
+function grow(els){
+  const a=(els||[...document.querySelectorAll('main textarea[data-p]')]).filter(e=>e.offsetParent);if(!a.length)return;
+  const y=window.scrollY;a.forEach(e=>{e.style.height=''});
+  const h=a.map(e=>e.scrollHeight>e.clientHeight?e.scrollHeight+e.offsetHeight-e.clientHeight+1:0);
+  a.forEach((e,i)=>{if(h[i])e.style.height=h[i]+'px'});
+  if(window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});
+}
+{let w=innerWidth,t=null;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(()=>grow(),120)});document.fonts?.ready?.then(()=>grow());document.fonts?.addEventListener?.('loadingdone',()=>grow())}
+/* ---- 追加データ：始まりの番号を決めて書ける話数構成と台割構成（10行＋追加で20行。上のボタンで切り替え。全体の出力には入れない） ---- */
+const xPt=()=>K().xMode==='parts';
+const xName=()=>xPt()?'台割構成':'話数構成';
+const xps=()=>{const n=parseInt(K().xpStart);return n>=1&&n<=999?n:1};
+const xpRange=n=>{const o=xps();return n>1?`第${o}部〜第${n+o-1}部`:`第${o}部`};
 const xs=()=>{const n=parseInt(K().xStart);return n>=1&&n<=999?n:31};
 const xRange=(s,t)=>{const o=xs();return t-s>1?`${s+o}〜${t+o-1}話`:`${t+o-1}話`};
 const xUnit=()=>{const u=K().xepU;return u==='5'?5:u==='6'?6:0};
-const xHas=()=>K().xeps.some(e=>T(e.t)||T(e.p));
+const xHas=()=>(xPt()?K().xparts:K().xeps).some(e=>T(e.t)||T(e.p));
 /* 1話からの通算は、追加データがふつうの話数構成のすぐ次の話から始まるときだけ出す */
 const xCont=()=>xs()===K().c.eps.length+1;
 /* 小計の区切りの中に、書いてある話が1つでもあるか（全部空の区切りは出力しない） */
@@ -785,25 +804,40 @@ function xSum(){
   if(xCont())out.push(`<div><span>1〜${n+o-1}話 通算<small style="font-weight:400;color:var(--sub)">（話数構成の${k.c.eps.length}話分を含む）</small></span><b>${mp+sm(pg)}P</b></div>`);
   return out.join('')+(u?'':'<p class="hint" style="margin:6px 0 0">上の「5話ごと」「6話ごと」にチェックすると小計が出ます</p>');
 }
+function xpSum(){const S=ptStat(K().xparts);return `<div class="tot"><span>${xpRange(S.pg.length)} 合計</span><span class="tr">${S.any?`<em class="hpc">${HEART(16,14,'currentColor')} 小計 ${S.hs}P／全体の${S.pct}%</em>`:''}<b>${S.tot}P</b></span></div>`}
+function xpRefresh(){const o=xps();document.querySelectorAll('#ext [data-xpi]').forEach(el=>{el.textContent='第'+(o+ +el.dataset.xpi)+'部'});document.querySelectorAll('[data-sum=xpt]').forEach(x=>x.innerHTML=xpSum())}
+function xParts(){
+  const k=K(),a=k.xparts,o=xps();
+  return a.map((e,i)=>`<div class="ep xe xp"><span class="epn">${i?`<span data-xpi="${i}">第${o+i}部</span>`:`<label class="xst">第<input type="number" inputmode="numeric" min="1" max="999" data-p="xpStart" value="${esc(k.xpStart)}" aria-label="始まりの部">部</label>`}</span>${txt('xparts.'+i+'.t',350,'このパートで描く展開',3)}<div class="pgw"><label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xparts.${i}.p" value="${esc(e.p)}" aria-label="${i+1}つ目の部のページ数"><span>P</span></label><button class="hrt" data-xhrt="${i}" aria-pressed="${e.h==='1'}" aria-label="${i+1}つ目の部のページ数にハートを付ける" title="PDFでページ数にハートを付けます">${HEART(18,16,'currentColor')}</button></div>${i>=10&&i===a.length-1?`<button class="x" data-del="xparts.${i}" aria-label="いちばん下の部を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+    +(a.length<30?`<button class="add" data-add="xparts">＋部を追加<small>${a.length}/30</small></button>`:'')
+    +`<div class="sum" data-sum="xpt">${xpSum()}</div>`;
+}
 function xRefresh(){const o=xs();document.querySelectorAll('#ext [data-xi]').forEach(el=>{el.textContent=(o+ +el.dataset.xi)+'話'});document.querySelectorAll('[data-sum=xep]').forEach(x=>x.innerHTML=xSum())}
 function renderX(){
-  const k=K(),a=k.xeps,u=k.xepU,o=xs();
-  $('ext').innerHTML=sec('追加データ：話数構成','30話を超えるときなどに使う、別の話数構成です。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます。最初は10話分が並び、＋でさらに20話分（計30話分）まで増やせます。上の「PDFで保存」「テキストで保存」には入りません。',
-    `<div class="relbar" style="margin:0 0 10px"><button class="btn" data-xout="pdf">追加データのみPDF出力</button><button class="btn" data-xout="txt">追加データのみテキスト出力</button></div>`
-    +`<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-xepu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-xepu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`
-    +a.map((e,i)=>`<div class="ep xe"><span class="epn">${i?`<span data-xi="${i}">${o+i}話</span>`:`<label class="xst"><input type="number" inputmode="numeric" min="1" max="999" data-p="xStart" value="${esc(k.xStart)}" aria-label="始まりの話数">話</label>`}</span>${txt('xeps.'+i+'.t',200,'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xeps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}つ目の話のページ数"><span>P</span></label>${i>=10&&i===a.length-1?`<button class="x" data-del="xeps.${i}" aria-label="いちばん下の話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
+  const k=K(),a=k.xeps,u=k.xepU,o=xs(),pt=xPt();
+  const sw=`<div class="seg xmode" role="radiogroup" aria-label="話数・台割の切り替え">${[['eps','話数'],['parts','台割']].map(([v,l])=>`<button role="radio" aria-checked="${(v==='parts')===pt}" data-xmode="${v}">${l}</button>`).join('')}</div>`;
+  const xb=`<div class="relbar" style="margin:0 0 10px"><button class="btn" data-xout="pdf">追加データのみPDF出力</button><button class="btn" data-xout="txt">追加データのみテキスト出力</button></div>`;
+  if(pt){$('ext').innerHTML=sw+sec('追加データ：台割構成','本体とは別の台割構成です。いちばん上の「第□部」に始まりの部を入れると、その次から1部ずつ番号が付きます。最初は10部が並び、＋でさらに20部（計30部）まで増やせます。♥でPDFのページ数にハートが付きます。上の「PDFで保存」「テキストで保存」には入りません。',xb+xParts());return}
+  $('ext').innerHTML=sw+sec('追加データ：話数構成','30話を超えるときなどに使う、別の話数構成です。いちばん上の「□話」に始まりの話数を入れると、その次から1話ずつ番号が付きます。最初は10話分が並び、＋でさらに20話分（計30話分）まで増やせます。上の「PDFで保存」「テキストで保存」には入りません。',
+    xb+`<div class="epu"><span>小計の単位</span><label><input type="checkbox" data-xepu="5"${u==='5'?' checked':''}> 5話ごと</label><label><input type="checkbox" data-xepu="6"${u==='6'?' checked':''}> 6話ごと</label></div>`
+    +a.map((e,i)=>`<div class="ep xe"><span class="epn">${i?`<span data-xi="${i}">${o+i}話</span>`:`<label class="xst"><input type="number" inputmode="numeric" min="1" max="999" data-p="xStart" value="${esc(k.xStart)}" aria-label="始まりの話数">話</label>`}</span>${txt('xeps.'+i+'.t',300,'この話で消化する課題・展開',3)}<label class="pg"><input type="number" inputmode="numeric" min="0" max="999" data-p="xeps.${i}.p" value="${esc(e.p)}" aria-label="${i+1}つ目の話のページ数"><span>P</span></label>${i>=10&&i===a.length-1?`<button class="x" data-del="xeps.${i}" aria-label="いちばん下の話を消す">×</button>`:'<span class="xs"></span>'}</div>`).join('')
     +(a.length<30?`<button class="add" data-add="xeps">＋話を追加<small>${a.length}/30話分</small></button>`:'')
     +`<div class="sum" data-sum="xep">${xSum()}</div>`);
 }
 function toTextX(){
   const k=K(),L=[],e=k.xeps,o=xs(),n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
   L.push('【漫画原案企画書（追加データ）】','タイトル：'+nameOf(store[cur]));if(T(k.author))L.push('作家名：'+T(k.author));
+  if(xPt()){const m=lastIdx(k.xparts),pa=k.xparts.slice(0,m),S=ptStat(pa),q=xps(),has=x=>T(x.t)||T(x.p);
+    L.push('',`■台割構成（第${q}部〜）`);pa.forEach((x,i)=>{if(has(x))L.push(`第${i+q}部（${S.pg[i]?S.pg[i]+'P':'-'}${x.h==='1'&&S.pg[i]?'♥':''}）${T(x.t)?'：'+T(x.t):''}`)});
+    if(pa.every((x,i)=>!has(x)||S.pg[i]>0)&&S.tot)L.push(`${xpRange(m)} 合計${S.tot}P`+(S.any?`（♥小計${S.hs}P／全体の${S.pct}%）`:''));
+    return L.join('\n').trim()+'\n'}
   L.push('',`■話数構成（${o}話〜）`);const allP=ep.every((x,i)=>!(T(x.t)||T(x.p))||pg[i]>0);/* 書いた話すべてにページ数があるときだけ小計・合計を出す */
   ep.forEach((x,i)=>{if(!(T(x.t)||T(x.p)))return;L.push(`${i+o}話（${pg[i]?pg[i]+'P':'-'}）${T(x.t)?'：'+T(x.t):''}`)});
   if(allP&&sm(pg)){epGroups(n,xUnit()).forEach(([s,t])=>{if(xGrpHas(s,t))L.push(`${xRange(s,t)} 計${sm(pg.slice(s,t))}P`)});L.push(`${n>1?`${o}〜${n+o-1}話`:`${o}話`} 合計${sm(pg)}P`);if(xCont()&&mp)L.push(`1〜${n+o-1}話 通算${mp+sm(pg)}P（話数構成の${k.c.eps.length}話分を含む）`)}
   return L.join('\n').trim()+'\n';
 }
 function sheetX(){
+  if(xPt()){const t=nameOf(store[cur]);return head('追加データ',t,'','',K(),'')+`<div class="sh-body">${row('minmax(0,1fr)',ptBox(K().xparts,xps(),`台割構成（第${xps()}部〜）`,xpRange),'mv')}</div>`+foot(t)}
   const k=K(),e=k.xeps,o=xs(),n=lastIdx(e),ep=e.slice(0,n),pg=ep.map(x=>parseInt(x.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),rows=ep.map((x,i)=>[x,i]).filter(([x])=>T(x.t)||T(x.p)),mp=sm(k.c.eps.map(x=>parseInt(x.p)||0));
   const allP=rows.every(([x,i])=>pg[i]>0);/* 書いた話すべてにページ数があるときだけ小計・合計を出す */
   let sub='';if(allP&&sm(pg))epGroups(n,xUnit()).forEach(([s,t])=>{if(xGrpHas(s,t))sub+=`<tr><th>小計</th><td>${xRange(s,t)}</td><td class="p">${sm(pg.slice(s,t))}P</td></tr>`});
@@ -813,11 +847,11 @@ function sheetX(){
 }
 async function xOut(kind,btn){
   if(!dl){stat('この画面ではファイルを保存できません');return}
-  if(!xHas()){stat('追加データの話数構成に、まだ何も書いていません');return}
-  const nm=nameOf(store[cur]);
-  if(kind==='txt'){save('txt',toTextX(),'追加データ',nm);return}
+  if(!xHas()){stat(`追加データの${xName()}に、まだ何も書いていません`);return}
+  const nm=nameOf(store[cur]),lb=xPt()?'追加データ-台割構成':'追加データ';
+  if(kind==='txt'){save('txt',toTextX(),lb,nm);return}
   if(btn.disabled)return;const t0=btn.textContent;btn.disabled=true;btn.textContent='PDFを作成中…';stat('PDFを作成しています…');
-  try{const blob=await makePDF({x:true});if(!blob){stat('追加データの話数構成に、まだ何も書いていません');return}await save('pdf',blob,'追加データ',nm)}catch(e){stat('PDFを作成できませんでした')}finally{btn.disabled=false;btn.textContent=t0}
+  try{const blob=await makePDF({x:true});if(!blob){stat(`追加データの${xName()}に、まだ何も書いていません`);return}await save('pdf',blob,lb,nm)}catch(e){stat('PDFを作成できませんでした')}finally{btn.disabled=false;btn.textContent=t0}
 }
 function renderPick(){
   $('pick').innerHTML=ids().map(id=>`<option value="${id}"${id===cur?' selected':''}>${esc(nameOf(store[id]))}</option>`).join('');
@@ -837,6 +871,9 @@ form.addEventListener('input',e=>{
   if(/^c\.eps\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=ep]').forEach(x=>x.innerHTML=epSum());
   if(/^(c\.eps|xeps)\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=xep]').forEach(x=>x.innerHTML=xSum());
   if(p==='xStart')xRefresh();
+  if(p==='xpStart')xpRefresh();
+  if(/^xparts\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=xpt]').forEach(x=>x.innerHTML=xpSum());
+  if(el.tagName==='TEXTAREA')grow([el]);
   if(/^c\.parts\.\d+\.p$/.test(p))document.querySelectorAll('[data-sum=pt]').forEach(x=>x.innerHTML=ptSum());
   if(p.startsWith('titles')||p==='c.title'|/^c\.chars\.\d+\.name$/.test(p))renderPick();
   touch();
@@ -849,13 +886,15 @@ form.addEventListener('click',e=>{
   else if(b.dataset.set){const [p,v]=b.dataset.set.split('|');set(p,get(p)===v?'':v);syncFrom(p,get(p));render()}
   else if(b.dataset.tag){const [i,t]=b.dataset.tag.split('|'),a=k.c.chars[+i].tags,x=a.indexOf(t);x<0?a.push(t):a.splice(x,1);render()}
   else if(b.dataset.rst){k[b.dataset.rst].male=50;render()}
+  else if(b.dataset.xmode){if(k.xMode===b.dataset.xmode)return;k.xMode=b.dataset.xmode;renderX();grow();$('ext').querySelector(`[data-xmode="${k.xMode}"]`)?.focus()}
+  else if(b.dataset.xhrt){const e=k.xparts[+b.dataset.xhrt];if(!e)return;e.h=e.h==='1'?'':'1';b.setAttribute('aria-pressed',e.h==='1');document.querySelectorAll('[data-sum=xpt]').forEach(x=>x.innerHTML=xpSum())}
   else if(b.dataset.xout){xOut(b.dataset.xout,b);return}
   else if(b.dataset.hrt){const e=k.c.parts[+b.dataset.hrt];if(!e)return;e.h=e.h==='1'?'':'1';b.setAttribute('aria-pressed',e.h==='1');document.querySelectorAll('[data-sum=pt]').forEach(x=>x.innerHTML=ptSum())}
   else return;
   renderPick();touch();
 });
 
-form.addEventListener('change',e=>{const xu=e.target.dataset&&e.target.dataset.xepu;if(xu){K().xepU=e.target.checked?xu:'';renderX();$('ext').querySelector(`[data-xepu="${xu}"]`)?.focus();touch();return}const u=e.target.dataset&&e.target.dataset.epu;if(!u)return;const pane=$(e.target.closest('[role=tabpanel]')?.id)||form;K().c.epU=e.target.checked?u:'';render();pane.querySelector(`[data-epu="${u}"]`)?.focus();touch()});
+form.addEventListener('change',e=>{const xu=e.target.dataset&&e.target.dataset.xepu;if(xu){K().xepU=e.target.checked?xu:'';renderX();grow();$('ext').querySelector(`[data-xepu="${xu}"]`)?.focus();touch();return}const u=e.target.dataset&&e.target.dataset.epu;if(!u)return;const pane=$(e.target.closest('[role=tabpanel]')?.id)||form;K().c.epU=e.target.checked?u:'';render();pane.querySelector(`[data-epu="${u}"]`)?.focus();touch()});
 /* ---- 保存 ---- */
 let tm=null,chain=Promise.resolve();
 const stat=t=>$('stat').textContent=t;
@@ -989,15 +1028,20 @@ function sheetK(o){
   +(T(k.catch)?`<div class="sh-catch">${esc(T(k.catch))}</div>`:'')
   +`<div class="sh-body">${b}</div>`+foot(t[0]||'');
 }
+/* 台割構成の表。本体と追加データで共通（o：始まりの部、range：合計の行に出す範囲の書き方） */
+function ptBox(parts,o,title,range){
+  const has=e=>T(e.t)||T(e.p);
+  const pn=lastIdx(parts),pa=parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!prows.length)return '';
+  const allP=prows.every(([e,i])=>ppg[i]>0);
+  const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(46,38,'#ffb8c6','-1.5 -1.5 35 32')}<b>${t}</b></span>`:t};
+  return box(title,`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+o}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${allP&&PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>${range(pn)}${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
+}
 /* 話数構成（連載）または台割構成（読切）の表。企画型とキャラ型で共通 */
 function epBox(k){
   /* ページ数のない話・部は「-」。書いた話・部すべてにページ数があるときだけ小計・合計を出す（追加データと同じ決まり） */
   const c=k.c,has=e=>T(e.t)||T(e.p);
   if(k.format==='読切'){
-    const pn=lastIdx(c.parts),pa=c.parts.slice(0,pn),PS=ptStat(pa),ppg=PS.pg,prows=pa.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!prows.length)return '';
-    const allP=prows.every(([e,i])=>ppg[i]>0);
-    const pcell=(e,i)=>{const t=ppg[i]?ppg[i]+'P':'-';return e.h==='1'&&ppg[i]?`<span class="sh-hp">${HEART(46,38,'#ffb8c6','-1.5 -1.5 35 32')}<b>${t}</b></span>`:t};
-    return box('台割構成',`<table class="sh-t sheps pts">${prows.map(([e,i],j)=>`<tr><th${j?'':' style="border-top:0"'}>第${i+1}部</th><td${j?'':' style="border-top:0"'}>${T(e.t)?esc(T(e.t)):''}</td><td class="p"${j?'':' style="border-top:0"'}>${pcell(e,i)}</td></tr>`).join('')}${allP&&PS.tot?`<tfoot><tr class="tot"><th>合計</th><td>全${pn}部${PS.any?`<span class="sh-hpc">${HEART(13,12,'#d92b1c')} 小計 ${PS.hs}P／全体の${PS.pct}%</span>`:''}</td><td class="p">${PS.tot}P</td></tr></tfoot>`:''}</table>`,1);
+    return ptBox(c.parts,1,'台割構成',n=>`全${n}部`);
   }
   const en=lastIdx(c.eps),ep=c.eps.slice(0,en),pg=ep.map(e=>parseInt(e.p)||0),sm=a=>a.reduce((s,v)=>s+v,0),erows=ep.map((e,i)=>[e,i]).filter(([e])=>has(e));if(!erows.length)return '';
   const allP=erows.every(([e,i])=>pg[i]>0);
@@ -1181,7 +1225,7 @@ function cleanItem(p){
   markCuts(k);
   for(const key of ['labels','titles','works','why','what','genres','chars'])if(!k[key].length)k[key]=d[key];
   for(const key of ['chars','mobs','extras','eps','parts'])if(!k.c[key].length)k.c[key]=d.c[key];
-  if(!k.xeps.length)k.xeps=d.xeps;if(!['5','6',''].includes(k.xepU))k.xepU='';
+  if(!k.xeps.length)k.xeps=d.xeps;if(!k.xparts.length)k.xparts=d.xparts;if(k.xMode!=='parts')k.xMode='eps';if(!['5','6',''].includes(k.xepU))k.xepU='';
   if(k.c.chars.length<2)k.c.chars.push(bc());
   const id=typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)?p.id:newId();
   return {id,updated:Number.isFinite(+p.updated)?+p.updated:Date.now(),k};
@@ -1492,7 +1536,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hw.hidden)closeHel
 hw.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hw.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}));
 /* ---- タブ ---- */
 let curTab='kikaku';
-function tab(t){if(curTab!==t&&$('form').innerHTML)render();curTab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('form').hidden=t!=='kikaku';$('p2').hidden=t!=='p2';$('rel').hidden=t!=='rel';$('ext').hidden=t!=='ext';if(t==='rel')renderRel(true);try{localStorage.setItem(LS+'.tab',t)}catch(e){}}
+function tab(t){if(curTab!==t&&$('form').innerHTML)render();curTab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('form').hidden=t!=='kikaku';$('p2').hidden=t!=='p2';$('rel').hidden=t!=='rel';$('ext').hidden=t!=='ext';if(t==='rel')renderRel(true);grow();try{localStorage.setItem(LS+'.tab',t)}catch(e){}}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
 let t0='kikaku';try{t0=localStorage.getItem(LS+'.tab')||'kikaku'}catch(e){}
 
